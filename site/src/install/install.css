@@ -1,47 +1,65 @@
+/* Compact: the label and back button overlay the frame so the icons are all it holds */
+.panel.install {
+  position: relative;
+  padding: 1.6rem 0.75rem 0.6rem;
+  gap: 0;
+  overflow: hidden;
+}
+
+.install-label {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.install-back {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  border: none;
+  background: none;
+  color: var(--imm-cyan, #61dafb);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .install-platforms {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   justify-content: center;
-  flex-wrap: wrap;
 }
 
 .install-platform {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 104px;
-  padding: 14px 8px 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid var(--imm-line, #333);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--imm-surface, #1b1b1f);
   color: inherit;
-  font: inherit;
+  font-size: 20px;
   cursor: pointer;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow 0.2s ease;
 }
 
-.install-platform:hover,
-.install-platform.active {
-  transform: translateY(-2px);
-  box-shadow: 0 0 12px rgba(97, 218, 251, 0.6);
-}
-
-.install-icon {
-  font-size: 32px;
-  line-height: 1;
-}
-
-.install-detail {
-  margin-top: 16px;
-  text-align: left;
+.install-platform:hover {
+  box-shadow: 0 0 10px rgba(97, 218, 251, 0.6);
 }
 
 .install-command {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 8px;
   border-radius: 8px;
   background: #0d0d10;
   border: 1px solid var(--imm-line, #333);
@@ -49,9 +67,11 @@
 
 .install-command code {
   flex: 1;
-  overflow-x: auto;
-  white-space: nowrap;
-  font-size: 0.85rem;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.7rem;
+  text-align: left;
 }
 
 .install-command button {
@@ -59,10 +79,5 @@
   background: none;
   color: var(--imm-cyan, #61dafb);
   cursor: pointer;
-  font-size: 1.1rem;
-}
-
-.install-note {
-  font-size: 0.85rem;
-  opacity: 0.75;
+  font-size: 1rem;
 }

@@ -1,6 +1,6 @@
 /**
- * The install panel: Windows, macOS and Linux buttons, each opening the one-line install command
- * from the imm_stack_install repo with a copy button.
+ * The compact install panel: Windows, macOS and Linux icons; picking one swaps them for its one-line
+ * install command (from imm_stack_install) with a copy button and a back button.
  *
  * @module install/Install
  * @example
@@ -9,7 +9,7 @@
  * ```
  */
 import { useState } from "react";
-import { AppleFilled, CheckOutlined, CopyOutlined, WindowsFilled } from "@ant-design/icons";
+import { AppleFilled, CheckOutlined, CopyOutlined, RollbackOutlined, WindowsFilled } from "@ant-design/icons";
 import "./install.css";
 
 const RAW = "https://raw.githubusercontent.com/Macioa/imm_stack_install/main";
@@ -67,29 +67,28 @@ export const Install = () => {
 
   return (
     <section className="panel install" id="install">
-      <h2 className="panel-title">Install</h2>
-      <div className="install-platforms">
-        {PLATFORMS.map(({ key, label, icon }) => (
-          <button
-            key={key}
-            type="button"
-            className={`install-platform ${open === key ? "active" : ""}`}
-            aria-expanded={open === key}
-            onClick={() => setOpen(open === key ? null : key)}
-          >
-            <span className="install-icon">{icon}</span>
-            {label}
-          </button>
-        ))}
-      </div>
+      <span className="install-label">Install</span>
       {selected && (
-        <div className="install-detail">
-          <p>Run in {selected.shell}:</p>
-          <CopyLine command={selected.command} />
-          <p className="install-note">
-            Installs <code>imm_stack_install</code> and streams the toolchain. Then run{" "}
-            <code>imm_stack_install -init my_app</code>.
-          </p>
+        <button type="button" className="install-back" aria-label="Back" onClick={() => setOpen(null)}>
+          <RollbackOutlined />
+        </button>
+      )}
+      {selected ? (
+        <CopyLine command={selected.command} />
+      ) : (
+        <div className="install-platforms">
+          {PLATFORMS.map(({ key, label, icon }) => (
+            <button
+              key={key}
+              type="button"
+              className="install-platform"
+              aria-label={label}
+              title={label}
+              onClick={() => setOpen(key)}
+            >
+              {icon}
+            </button>
+          ))}
         </div>
       )}
     </section>
