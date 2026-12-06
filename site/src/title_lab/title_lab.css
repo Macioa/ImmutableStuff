@@ -1,0 +1,222 @@
+/* Temporary title picker. Every variant keeps .immutable's gradient and move-background cycle. */
+.title-lab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  width: 100%;
+  padding: 4rem 0 6rem;
+}
+
+.title-lab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-lab-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--imm-orange);
+}
+
+.title-lab .immutable {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  font-size: clamp(1.35rem, 6.4vw, 4rem);
+}
+
+/* Pseudo copies of the text sit behind or over it; they opt out of the transparent fill */
+.title-lab .immutable::before,
+.title-lab .immutable::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 1. Neon glow pulse: coloured drop-shadows that breathe */
+.title-lab .tv1 {
+  animation: move-background 25s ease infinite, tv1-glow 3s ease-in-out infinite;
+}
+.title-lab .tv1::before,
+.title-lab .tv1::after {
+  content: none !important;
+}
+@keyframes tv1-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(97, 218, 251, 0.5)) drop-shadow(0 0 14px rgba(179, 0, 255, 0.35)); }
+  50% { filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.9)) drop-shadow(0 0 28px rgba(255, 69, 0, 0.55)); }
+}
+
+/* 2. 3D extrusion: a dark stepped copy behind gives depth */
+.title-lab .tv2 {
+  animation: move-background 25s ease infinite;
+  /* Each drop-shadow repeats the shadowed result, stacking into a solid extrusion */
+  filter: drop-shadow(1px 1px 0 #2b1f52) drop-shadow(1px 1px 0 #241a45) drop-shadow(1px 1px 0 #1d1538)
+    drop-shadow(1px 1px 0 #1d1538) drop-shadow(2px 2px 0 #120d22) drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.6));
+}
+.title-lab .tv2::before,
+.title-lab .tv2::after {
+  content: none !important;
+}
+
+/* 3. Outline echo: hollow copies drift out from behind */
+.title-lab .tv3 {
+  animation: move-background 25s ease infinite;
+}
+.title-lab .tv3::before,
+.title-lab .tv3::after {
+  z-index: -1;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(97, 218, 251, 0.45);
+  animation: tv3-echo 4s ease-in-out infinite;
+}
+.title-lab .tv3::after {
+  -webkit-text-stroke-color: rgba(255, 69, 0, 0.4);
+  animation-delay: -2s;
+}
+@keyframes tv3-echo {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  50% { transform: translate(6px, 6px); opacity: 1; }
+}
+
+/* 4. Shine sweep: a bright band crosses the letters every few seconds */
+.title-lab .tv4 {
+  animation: move-background 25s ease infinite;
+}
+.title-lab .tv4::after {
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tv4-shine 4s ease-in-out infinite;
+}
+.title-lab .tv4::before {
+  content: none;
+}
+@keyframes tv4-shine {
+  0% { background-position: 150% 0; }
+  60%, 100% { background-position: -60% 0; }
+}
+
+/* 5. Breathing tracking: letter-spacing opens and closes */
+.title-lab .tv5 {
+  font-family: var(--imm-font-display);
+  animation: move-background 25s ease infinite, tv5-breathe 6s ease-in-out infinite;
+}
+.title-lab .tv5::before,
+.title-lab .tv5::after {
+  content: none !important;
+}
+@keyframes tv5-breathe {
+  0%, 100% { letter-spacing: 0.01em; }
+  50% { letter-spacing: 0.12em; }
+}
+
+/* 6. Glitch split: cyan and orange slices jump out briefly */
+.title-lab .tv6 {
+  animation: move-background 25s ease infinite;
+}
+.title-lab .tv6::before,
+.title-lab .tv6::after {
+  -webkit-text-fill-color: currentColor;
+  opacity: 0.8;
+}
+.title-lab .tv6::before {
+  color: var(--imm-cyan);
+  z-index: -1;
+  animation: tv6-a 3.5s steps(1) infinite;
+}
+.title-lab .tv6::after {
+  color: var(--imm-orange);
+  z-index: -1;
+  animation: tv6-b 3.5s steps(1) infinite;
+}
+@keyframes tv6-a {
+  0%, 88%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  90% { clip-path: inset(10% 0 55% 0); transform: translate(-4px, -1px); }
+  94% { clip-path: inset(60% 0 8% 0); transform: translate(3px, 1px); }
+}
+@keyframes tv6-b {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  91% { clip-path: inset(40% 0 30% 0); transform: translate(4px, 0); }
+  95% { clip-path: inset(5% 0 75% 0); transform: translate(-3px, 1px); }
+}
+
+/* 7. Floor reflection: a faded mirror image below */
+.title-lab .tv7 {
+  animation: move-background 25s ease infinite;
+  -webkit-box-reflect: below -0.15em linear-gradient(transparent 45%, rgba(255, 255, 255, 0.3));
+}
+.title-lab .tv7::before,
+.title-lab .tv7::after {
+  content: none !important;
+}
+
+/* 8. Ruled small caps: Cinzel with wide tracking between gradient rules */
+.title-lab .tv8 {
+  font-family: Cinzel, var(--imm-font-display);
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  padding-inline: 3.5rem;
+  animation: move-background 25s ease infinite;
+}
+.title-lab .tv8::before,
+.title-lab .tv8::after {
+  content: "";
+  inset: 50% auto auto;
+  width: 2.75rem;
+  height: 2px;
+  background: var(--imm-rule);
+}
+.title-lab .tv8::before {
+  left: 0;
+}
+.title-lab .tv8::after {
+  right: 0;
+}
+
+/* 9. Perspective tilt: leans back in 3D, straightens on hover */
+.title-lab .tv9 {
+  animation: move-background 25s ease infinite;
+  transform: perspective(500px) rotateX(18deg);
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.6));
+  cursor: default;
+}
+.title-lab .tv9:hover {
+  transform: perspective(500px) rotateX(0deg) scale(1.04);
+}
+.title-lab .tv9::before,
+.title-lab .tv9::after {
+  content: none !important;
+}
+
+/* 10. Holo scanlines: thin dark lines roll over the letters, with a faint flicker */
+.title-lab .tv10 {
+  animation: move-background 25s ease infinite, tv10-flicker 5s linear infinite;
+}
+.title-lab .tv10::after {
+  background: repeating-linear-gradient(transparent 0 2px, rgba(13, 13, 26, 0.55) 2px 3px);
+  background-size: 100% 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tv10-roll 1.2s linear infinite;
+}
+.title-lab .tv10::before {
+  content: none;
+}
+@keyframes tv10-roll {
+  to { background-position: 0 6px; }
+}
+@keyframes tv10-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+  99% { opacity: 0.75; }
+}

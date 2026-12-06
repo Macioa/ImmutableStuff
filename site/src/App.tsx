@@ -21,6 +21,7 @@ import { SiteStore } from "./store";
 import { lazy, Suspense } from "react";
 import { DocsMenu } from "./docs/DocsMenu";
 import { Install } from "./install/Install";
+import { TitleLab } from "./title_lab/TitleLab";
 import "./App.css";
 import "./demo/demo.css";
 
@@ -68,6 +69,8 @@ function App() {
           <Install />
           <main className="sections">
           </main>
+          {/* Title style picker: remove once one is chosen */}
+          <TitleLab />
         </>
     </Provider>
   );
