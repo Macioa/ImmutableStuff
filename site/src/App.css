@@ -187,3 +187,15 @@
     align-items: start;
   }
 }
+
+/* The stack names stay in the page (and its text) for crawlers, but only show while the title
+   area is hovered or focused; opacity keeps their space so nothing shifts */
+.hero .tagline {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero:hover .tagline,
+.hero:focus-within .tagline {
+  opacity: 1;
+}
