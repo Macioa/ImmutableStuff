@@ -1,7 +1,7 @@
 /**
  * Pitch deck utility. <Deck> is a full-window scroller whose <Slide>s each fill the browser; when
- * scrolling settles, the nearest slide is pulled toward centre, fully when close and less the
- * further away it is (nothing past SNAP_RANGE). Each slide carries --p (-1 above centre ... 0 centred ...
+ * scrolling settles, the nearest slide is pulled toward centre: fully when close, more gently the
+ * further away it is. Pulls repeat each time scrolling settles, so any position ends on a slide. Each slide carries --p (-1 above centre ... 0 centred ...
  * 1 below) and --a (its absolute value) as CSS variables, and every <Layer> turns those into its
  * own parallax effect, scaled by its depth. Slides alternate between two close background tones.
  *
@@ -41,15 +41,16 @@ const paint = (deck: HTMLElement) => {
 // Browsers' CSS proximity snapping only engages very close to a snap point, so wheel scrolling
 // rarely triggers it. Instead, once scrolling settles, pull the nearest slide toward centre.
 const SETTLE_MS = 140;
-// Distances in viewport heights: inside FULL_SNAP the slide centres; the pull then fades to
-// nothing at SNAP_RANGE, so free scrolling between slides stays easy
+// Distance in viewport heights: inside FULL_SNAP the slide centres in one pull; further out each
+// pull covers less of the gap, down to MIN_PULL halfway between slides, so it never yanks
 const FULL_SNAP = 0.08;
-const SNAP_RANGE = 0.3;
-// The pull's own smooth scroll must not settle into another pull
-const PULL_MS = 700;
+const MIN_PULL = 0.3;
+const HALF = 0.5;
 
 const pullStrength = (distance: number) =>
-  Math.max(0, Math.min(1, (SNAP_RANGE - distance) / (SNAP_RANGE - FULL_SNAP)));
+  distance <= FULL_SNAP
+    ? 1
+    : Math.max(MIN_PULL, 1 - ((distance - FULL_SNAP) / (HALF - FULL_SNAP)) * (1 - MIN_PULL));
 
 const snapNearest = (deck: HTMLElement) => {
   const viewport = deck.clientHeight,
@@ -59,7 +60,9 @@ const snapNearest = (deck: HTMLElement) => {
         !best || Math.abs(progress(slide, viewport)) < Math.abs(progress(best, viewport)) ? slide : best,
       undefined,
     ),
-    offset = nearest ? nearest.getBoundingClientRect().top + nearest.offsetHeight / 2 - viewport / 2 : 0,
+    box = nearest?.getBoundingClientRect(),
+    // Slides taller than the window line up their top edge instead of their centre
+    offset = !box ? 0 : box.height > viewport ? box.top : box.top + box.height / 2 - viewport / 2,
     pull = offset * pullStrength(Math.abs(offset) / viewport);
   if (Math.abs(pull) < 2) return false;
   deck.scrollBy({ top: pull, behavior: "smooth" });
@@ -72,22 +75,26 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
   // One rAF-throttled scroll and resize listener paints every slide's position
   useEffect(() => {
     const deck = ref.current,
-      state = { frame: 0, settle: 0, pullingUntil: 0 },
-      settle = () => {
-        if (deck && snapNearest(deck)) state.pullingUntil = Date.now() + PULL_MS;
-      },
+      state = { frame: 0, settle: 0 },
+      // A pull's own scrolling settles into the next, smaller pull until the slide is centred
+      settle = () => deck && snapNearest(deck),
+      // scrollend fires once a wheel, drag or smooth pull has fully finished; older browsers
+      // without it fall back to a quiet-period timer
+      hasScrollEnd = "onscrollend" in window,
       schedule = () => {
-        window.clearTimeout(state.settle);
-        if (Date.now() > state.pullingUntil) state.settle = window.setTimeout(settle, SETTLE_MS);
+        if (!hasScrollEnd) window.clearTimeout(state.settle);
+        if (!hasScrollEnd) state.settle = window.setTimeout(settle, SETTLE_MS);
         if (state.frame) return;
         state.frame = requestAnimationFrame(() => ((state.frame = 0), deck && paint(deck)));
       };
     if (!deck) return;
     paint(deck);
     deck.addEventListener("scroll", schedule, { passive: true });
+    deck.addEventListener("scrollend", settle);
     window.addEventListener("resize", schedule);
     return () => {
       deck.removeEventListener("scroll", schedule);
+      deck.removeEventListener("scrollend", settle);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(state.frame);
       window.clearTimeout(state.settle);
