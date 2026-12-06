@@ -1,7 +1,8 @@
 /**
  * The documentation button, pinned top-left to mirror the account button, and its flyout: every
  * section from sections.ts as an expandable group, each page a real link to /docs/<key>/.
- * `root` is the path from the current page back to the site root.
+ * `root` is the path from the current page back to the site root. The flyout starts open when the
+ * URL carries ?docs, which is where /docs/ sends the reader.
  *
  * @module docs/DocsMenu
  * @example
@@ -28,11 +29,14 @@ const menuItems = (root: string) =>
 
 const pageUrl = (root: string, key: string) => `${root}docs/${key}/`;
 
+// /docs/ lands on the home page with ?docs, asking for the flyout open
+const openOnLoad = () => new URLSearchParams(window.location.search).has("docs");
+
 const sectionOf = (pageKey?: string) =>
   DOC_SECTIONS.find(({ pages }) => pages.some(({ key }) => key === pageKey))?.key ?? "what-why";
 
 export const DocsMenu = ({ root, current }: { root: string; current?: string }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(openOnLoad);
 
   return (
     <div className="docs-menu">

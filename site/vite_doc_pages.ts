@@ -2,7 +2,8 @@
  * Vite plugin that gives every docs page its own URL, /docs/<key>/, as real HTML: the page's title,
  * description, canonical link and readable text are written into the document, so crawlers see
  * the content before any script runs. Dev serves docs.html filled in per request; a build writes
- * dist/docs/<key>/index.html for each page, plus sitemap.xml and robots.txt when SITE_URL is set.
+ * dist/docs/<key>/index.html for each page. /docs/ itself sends the reader to the home page with the
+ * docs flyout open (?docs). A build also writes sitemap.xml and robots.txt when SITE_URL is set.
  *
  * @module vite_doc_pages
  * @example
@@ -20,6 +21,12 @@ import { DOC_SECTIONS, findPage, type DocPage } from "./src/docs/sections.ts";
 // Pages live two folders down, so the template's "./" links climb back to the site root
 const ROOT = "../../";
 const PAGE_URL = /^\/docs\/([\w-]+)(\/?)(?:index\.html)?(?:\?.*)?$/;
+
+const DOCS_ROOT = /^\/docs\/?(?:index\.html)?(?:\?.*)?$/;
+
+// dist/docs/index.html: a redirect to the home page with the docs flyout open
+const DOCS_REDIRECT = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><title>Docs | Immutable Stack</title><meta name="robots" content="noindex" /><meta http-equiv="refresh" content="0; url=../?docs" /><script>location.replace("../?docs")</script></head><body><a href="../?docs">Immutable Stack docs</a></body></html>
+`;
 
 const esc = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -77,6 +84,7 @@ export const docPages = (): Plugin => {
     },
     configureServer: (server) => {
       server.middlewares.use(async (req, res, next) => {
+        if (req.url && DOCS_ROOT.test(req.url)) return res.writeHead(302, { Location: "/?docs" }).end();
         const match = req.url?.match(PAGE_URL),
           page = match && findPage(match[1]);
         if (!match || !page) return next();
@@ -102,6 +110,7 @@ export const docPages = (): Plugin => {
         mkdirSync(dir, { recursive: true });
         writeFileSync(path.join(dir, "index.html"), renderDocHtml(template, page, siteUrl, logos));
       });
+      writeFileSync(path.join(outDir, "docs", "index.html"), DOCS_REDIRECT);
       rmSync(built);
       if (!siteUrl) return;
       writeFileSync(path.join(outDir, "sitemap.xml"), sitemap(siteUrl));
