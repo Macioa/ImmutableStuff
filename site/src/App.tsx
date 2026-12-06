@@ -24,6 +24,8 @@ import { Install } from "./install/Install";
 import "./App.css";
 import "./demo/demo.css";
 import { Title } from "./title/Title";
+import { Deck, Slide } from "./deck/Deck";
+import { ExampleSlides } from "./deck/ExampleDeck";
 
 // The account menu brings antd and the auth dialogs; load it after first paint
 const UserMenu = lazy(() =>
@@ -42,7 +44,8 @@ function App() {
         <Suspense fallback={<span className="user-menu user-menu-placeholder" />}>
           <UserMenu />
         </Suspense>
-        <>
+        <Deck label="Immutable Stack">
+          <Slide className="deck-start" label="Home">
           <header className="hero">
             <a
               href="https://github.com/macioa/immutablestack"
@@ -67,9 +70,9 @@ function App() {
           </header>
           <Evolution />
           <Install />
-          <main className="sections">
-          </main>
-        </>
+          </Slide>
+          <ExampleSlides />
+        </Deck>
     </Provider>
   );
 }

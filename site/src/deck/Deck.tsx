@@ -1,6 +1,7 @@
 /**
  * Pitch deck utility. <Deck> is a full-window scroller whose <Slide>s each fill the browser; when
- * scrolling settles, the slide nearest the centre eases into place. Each slide carries --p (-1 above centre ... 0 centred ...
+ * scrolling settles, the nearest slide is pulled toward centre, fully when close and less the
+ * further away it is (nothing past SNAP_RANGE). Each slide carries --p (-1 above centre ... 0 centred ...
  * 1 below) and --a (its absolute value) as CSS variables, and every <Layer> turns those into its
  * own parallax effect, scaled by its depth. Slides alternate between two close background tones.
  *
@@ -38,8 +39,17 @@ const paint = (deck: HTMLElement) => {
 };
 
 // Browsers' CSS proximity snapping only engages very close to a snap point, so wheel scrolling
-// rarely triggers it. Instead, once scrolling settles, centre the nearest slide.
+// rarely triggers it. Instead, once scrolling settles, pull the nearest slide toward centre.
 const SETTLE_MS = 140;
+// Distances in viewport heights: inside FULL_SNAP the slide centres; the pull then fades to
+// nothing at SNAP_RANGE, so free scrolling between slides stays easy
+const FULL_SNAP = 0.08;
+const SNAP_RANGE = 0.3;
+// The pull's own smooth scroll must not settle into another pull
+const PULL_MS = 700;
+
+const pullStrength = (distance: number) =>
+  Math.max(0, Math.min(1, (SNAP_RANGE - distance) / (SNAP_RANGE - FULL_SNAP)));
 
 const snapNearest = (deck: HTMLElement) => {
   const viewport = deck.clientHeight,
@@ -49,8 +59,11 @@ const snapNearest = (deck: HTMLElement) => {
         !best || Math.abs(progress(slide, viewport)) < Math.abs(progress(best, viewport)) ? slide : best,
       undefined,
     ),
-    offset = nearest && nearest.getBoundingClientRect().top + nearest.offsetHeight / 2 - viewport / 2;
-  if (offset && Math.abs(offset) > 2) deck.scrollBy({ top: offset, behavior: "smooth" });
+    offset = nearest ? nearest.getBoundingClientRect().top + nearest.offsetHeight / 2 - viewport / 2 : 0,
+    pull = offset * pullStrength(Math.abs(offset) / viewport);
+  if (Math.abs(pull) < 2) return false;
+  deck.scrollBy({ top: pull, behavior: "smooth" });
+  return true;
 };
 
 export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; label?: string }) => {
@@ -59,10 +72,13 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
   // One rAF-throttled scroll and resize listener paints every slide's position
   useEffect(() => {
     const deck = ref.current,
-      state = { frame: 0, settle: 0 },
+      state = { frame: 0, settle: 0, pullingUntil: 0 },
+      settle = () => {
+        if (deck && snapNearest(deck)) state.pullingUntil = Date.now() + PULL_MS;
+      },
       schedule = () => {
         window.clearTimeout(state.settle);
-        state.settle = window.setTimeout(() => deck && snapNearest(deck), SETTLE_MS);
+        if (Date.now() > state.pullingUntil) state.settle = window.setTimeout(settle, SETTLE_MS);
         if (state.frame) return;
         state.frame = requestAnimationFrame(() => ((state.frame = 0), deck && paint(deck)));
       };

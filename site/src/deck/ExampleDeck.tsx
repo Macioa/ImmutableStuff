@@ -1,18 +1,22 @@
 /**
  * Six example slides for trying the deck utility: each pairs a responsive layout with its own
  * parallax mix (zoom, opposing drift, staggered rise, spin + tilt, blur + zoom, fade + drift).
+ * They follow the home page's start slide.
  *
  * @module deck/ExampleDeck
  * @example
  * ```tsx
- * <ExampleDeck />
+ * <Deck>
+ *   <Slide className="deck-start">...</Slide>
+ *   <ExampleSlides />
+ * </Deck>
  * ```
  */
-import { Deck, Layer, Slide } from "./Deck";
+import { Layer, Slide } from "./Deck";
 import "./example_deck.css";
 
-export const ExampleDeck = () => (
-  <Deck label="Immutable Stack pitch deck">
+export const ExampleSlides = () => (
+  <>
     {/* 1. Start: title zooms in as it centres, orbs rise at three depths */}
     <Slide label="Title">
       <Layer effect="rise" depth={1.2} className="deck-bg">
@@ -108,5 +112,5 @@ export const ExampleDeck = () => (
         <p className="lede">Coming soon. Scroll back up to start again.</p>
       </Layer>
     </Slide>
-  </Deck>
+  </>
 );

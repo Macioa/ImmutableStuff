@@ -25,11 +25,20 @@
 
 /* Alternating tones, close enough to read as one deck */
 .deck-slide:nth-child(odd) {
-  background: var(--imm-navy, #1a1a2e);
+  background: transparent;
 }
 
 .deck-slide:nth-child(even) {
-  background: var(--imm-navy-2, #16213e);
+  background: rgba(22, 33, 62, 0.55);
+}
+
+/* The home page's first screen as the start slide: the old #root column, unchanged */
+.deck-slide.deck-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: clamp(1rem, 4vw, 2rem);
 }
 
 /* Layouts collapse to one column on narrow screens */
