@@ -33,9 +33,15 @@
 
 /* Docs pages: just the logo up top, then the page */
 .doc-hero {
-  padding-block: clamp(1rem, 3vh, 2rem) 0.5rem;
+  /* Top edge lines up with the fixed docs button; the space goes below the logo */
+  padding-block: max(16px, env(safe-area-inset-top)) clamp(1rem, 3vh, 2rem);
 }
 
 .doc-page {
   text-align: left;
+}
+
+/* The page wrapper's top padding would push the logo below the docs button */
+#root:has(.doc-hero) {
+  padding-top: 0;
 }
