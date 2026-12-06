@@ -1,6 +1,6 @@
 /**
- * Pitch deck utility. <Deck> is a full-window scroller whose <Slide>s each fill the browser and
- * snap to centre once they come near it. Each slide carries --p (-1 above centre ... 0 centred ...
+ * Pitch deck utility. <Deck> is a full-window scroller whose <Slide>s each fill the browser; when
+ * scrolling settles, the slide nearest the centre eases into place. Each slide carries --p (-1 above centre ... 0 centred ...
  * 1 below) and --a (its absolute value) as CSS variables, and every <Layer> turns those into its
  * own parallax effect, scaled by its depth. Slides alternate between two close background tones.
  *
@@ -37,14 +37,32 @@ const paint = (deck: HTMLElement) => {
   });
 };
 
+// Browsers' CSS proximity snapping only engages very close to a snap point, so wheel scrolling
+// rarely triggers it. Instead, once scrolling settles, centre the nearest slide.
+const SETTLE_MS = 140;
+
+const snapNearest = (deck: HTMLElement) => {
+  const viewport = deck.clientHeight,
+    slides = [...deck.querySelectorAll<HTMLElement>(".deck-slide")],
+    nearest = slides.reduce<HTMLElement | undefined>(
+      (best, slide) =>
+        !best || Math.abs(progress(slide, viewport)) < Math.abs(progress(best, viewport)) ? slide : best,
+      undefined,
+    ),
+    offset = nearest && nearest.getBoundingClientRect().top + nearest.offsetHeight / 2 - viewport / 2;
+  if (offset && Math.abs(offset) > 2) deck.scrollBy({ top: offset, behavior: "smooth" });
+};
+
 export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; label?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
 
   // One rAF-throttled scroll and resize listener paints every slide's position
   useEffect(() => {
     const deck = ref.current,
-      state = { frame: 0 },
+      state = { frame: 0, settle: 0 },
       schedule = () => {
+        window.clearTimeout(state.settle);
+        state.settle = window.setTimeout(() => deck && snapNearest(deck), SETTLE_MS);
         if (state.frame) return;
         state.frame = requestAnimationFrame(() => ((state.frame = 0), deck && paint(deck)));
       };
@@ -56,6 +74,7 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
       deck.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(state.frame);
+      window.clearTimeout(state.settle);
     };
   }, []);
 

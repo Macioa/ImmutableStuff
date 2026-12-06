@@ -1,10 +1,9 @@
-/* Deck: full-window scroller; slides snap to centre only when they come close (proximity) */
+/* Deck: full-window scroller; Deck.tsx centres the nearest slide once scrolling settles */
 .deck {
   position: fixed;
   inset: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  scroll-snap-type: y proximity;
   scroll-behavior: smooth;
   outline: none;
 }
@@ -17,7 +16,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   padding: clamp(1.5rem, 5vw, 4rem);
-  scroll-snap-align: center;
   overflow: hidden;
   display: grid;
   align-content: center;
