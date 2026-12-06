@@ -67,9 +67,9 @@ export const Install = () => {
 
   return (
     <section className="install" id="install">
-      <h2 className="panel-title install-label">Install</h2>
+      <span className="install-chip install-label">Install</span>
       {selected && (
-        <button type="button" className="install-back" aria-label="Back" onClick={() => setOpen(null)}>
+        <button type="button" className="install-chip install-back" aria-label="Back" onClick={() => setOpen(null)}>
           <RollbackOutlined />
         </button>
       )}
