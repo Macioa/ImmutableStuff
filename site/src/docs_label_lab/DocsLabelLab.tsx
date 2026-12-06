@@ -33,5 +33,13 @@ export const DocsLabelLab = () => (
         </span>
       </div>
     ))}
+    {/* 11: split tone (10) + drifting gradients (1) + neon glow (2) + glitch (7) */}
+    <div className="dl-row" title="Combo: 1 + 2 + 7 + 10">
+      <span className="dl-num">11</span>
+      <span className="dl dl11" data-text="Docs">
+        <span className="dl11-do">Do</span>
+        <span className="dl11-cs">cs</span>
+      </span>
+    </div>
   </aside>
 );
