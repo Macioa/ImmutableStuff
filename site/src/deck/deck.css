@@ -1,4 +1,9 @@
-/* Deck: full-window scroller; Deck.tsx centres the nearest slide once scrolling settles */
+/* Deck: full-window scroller; Deck.tsx pulls the nearest slide into place once scrolling stops.
+
+   RULE: there is no such thing as a tall (or short) slide. Every slide is exactly the window's
+   size. Slide enforces it from code (height/min-height/max-height: 100% !important against the
+   fixed, full-window .deck), so nothing here or in a deck's own CSS can change it. Content that
+   does not fit is clipped: make the content fit the window, never the slide fit the content. */
 .deck {
   position: fixed;
   inset: 0;
@@ -13,8 +18,10 @@
   --a: 0;
   position: relative;
   box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100dvh;
+  /* Window-sized; Slide also forces this from code. Never change these. */
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
   padding: clamp(1.5rem, 5vw, 4rem);
   overflow: hidden;
   display: grid;
