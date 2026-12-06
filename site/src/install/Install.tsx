@@ -66,31 +66,33 @@ export const Install = () => {
     selected = PLATFORMS.find(({ key }) => key === open);
 
   return (
-    <section className="panel install" id="install">
-      <span className="install-label">Install</span>
+    <section className="install" id="install">
+      <h2 className="panel-title install-label">Install</h2>
       {selected && (
         <button type="button" className="install-back" aria-label="Back" onClick={() => setOpen(null)}>
           <RollbackOutlined />
         </button>
       )}
-      {selected ? (
-        <CopyLine command={selected.command} />
-      ) : (
-        <div className="install-platforms">
-          {PLATFORMS.map(({ key, label, icon }) => (
-            <button
-              key={key}
-              type="button"
-              className="install-platform"
-              aria-label={label}
-              title={label}
-              onClick={() => setOpen(key)}
-            >
-              {icon}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="panel install-frame">
+        {selected ? (
+          <CopyLine command={selected.command} />
+        ) : (
+          <div className="install-platforms">
+            {PLATFORMS.map(({ key, label, icon }) => (
+              <button
+                key={key}
+                type="button"
+                className="install-platform"
+                aria-label={label}
+                title={label}
+                onClick={() => setOpen(key)}
+              >
+                {icon}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 };

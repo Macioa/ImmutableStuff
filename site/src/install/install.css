@@ -1,36 +1,59 @@
-/* Compact: the label and back button overlay the frame so the icons are all it holds */
-.panel.install {
+/* Ghost wrapper (no frame) carries the label and back button; they sit on the smaller frame's top
+   border with the page colour behind them, so they cut the line like a fieldset legend. */
+.install {
   position: relative;
-  padding: 1.6rem 0.75rem 0.6rem;
-  gap: 0;
-  overflow: hidden;
   width: 100%;
-  max-width: 240px;
+  max-width: 260px;
   margin-inline: auto;
+  padding-top: 0.9rem;
   box-sizing: border-box;
 }
 
-.install-label {
+.panel.install-frame {
+  position: relative;
+  z-index: 1;
+  padding: 1.1rem 0.75rem 0.7rem;
+  gap: 0;
+}
+
+.install-label,
+.install-back {
   position: absolute;
-  top: 6px;
-  left: 10px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.8;
+  top: 0;
+  z-index: 2;
+  background-color: rgb(36, 36, 36);
+}
+
+.panel-title.install-label {
+  left: 16px;
+  top: 0.9rem;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 8px 0.4rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  background-size: 32px 2px;
 }
 
 .install-back {
-  position: absolute;
-  top: 3px;
-  right: 6px;
-  border: none;
-  background: none;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  top: 0.9rem;
+  transform: translateY(-50%);
+  border: 1px solid var(--imm-cyan, #61dafb);
+  border-radius: 50%;
   color: var(--imm-cyan, #61dafb);
-  font-size: 1rem;
-  line-height: 1;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.install-back:hover {
+  box-shadow: 0 0 10px rgba(97, 218, 251, 0.7);
+  transform: translateY(-50%) rotate(-20deg);
 }
 
 .install-platforms {
