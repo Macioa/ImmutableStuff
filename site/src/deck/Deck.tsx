@@ -1,9 +1,10 @@
 /**
  * Pitch deck utility. <Deck> is a full-window scroller of <Slide>s. Every slide is exactly the
  * window's size: Slide forces its height (with !important, from code) so no stylesheet or content
- * can make a page taller or shorter. When scrolling stops, the deck glides onto the nearest slide
- * in one eased motion, longer and gentler the further it has to go. It never rests between slides,
- * and any wheel, touch or key input cancels the glide at once.
+ * can make a page taller or shorter. When scrolling stops, the deck glides onto a slide in one
+ * slow, eased motion that follows the reader's scroll direction: past a small nudge it carries
+ * them on to the next slide instead of pulling them back. It never rests between slides, and any
+ * wheel, touch or key input cancels the glide at once.
  *
  * Each slide carries --p (-1 above centre ... 0 centred ... 1 below) and --a (its absolute value)
  * as CSS variables, and every <Layer> turns those into its own parallax effect, scaled by its
@@ -43,20 +44,39 @@ const paint = (deck: HTMLElement) => {
 };
 
 // Browsers' CSS proximity snapping only engages very close to a snap point, so wheel scrolling
-// rarely triggers it. Instead, once scrolling stops, glide to the nearest slide in one eased
-// motion: longer and gentler the further it has to go, short when it is already close.
+// rarely triggers it. Instead, once scrolling stops, glide onto a slide in one slow, eased motion
+// (slow on purpose, so the parallax gets time to play), longer the further it has to go.
 // Quiet period that counts as stopped; also the fallback where scrollend is missing.
 const SETTLE_MS = 160;
-const MIN_GLIDE_MS = 220;
-const MAX_GLIDE_MS = 760;
+const MIN_GLIDE_MS = 800;
+const MAX_GLIDE_MS = 2400;
+// The glide follows the reader's direction: once they have moved this share of a slide toward
+// the next one, it carries them on instead of pulling them back. Smaller nudges settle back.
+const COMMIT_SHARE = 0.15;
 // Any of these from the reader cancels a glide at once, so it never fights their scrolling
 const READER_INPUT = ["wheel", "touchstart", "pointerdown", "keydown"];
 
+// Which slide to rest on, from where the deck is and the way the reader last scrolled
+// (1 down, -1 up, 0 unknown: nearest)
+const targetSlide = (position: number, direction: number) => {
+  const base = Math.floor(position),
+    share = position - base;
+  switch (direction) {
+    case 1:
+      return share > COMMIT_SHARE ? base + 1 : base;
+    case -1:
+      return share < 1 - COMMIT_SHARE ? base : base + 1;
+    default:
+      return Math.round(position);
+  }
+};
+
 // Every slide is one window tall, so resting points are exact multiples of the window height
-const restingPoint = (deck: HTMLElement) => {
+const restingPoint = (deck: HTMLElement, direction: number) => {
   const viewport = deck.clientHeight,
-    last = deck.scrollHeight - viewport;
-  return Math.min(last, Math.round(deck.scrollTop / viewport) * viewport);
+    last = deck.scrollHeight - viewport,
+    slide = targetSlide(deck.scrollTop / viewport, direction);
+  return Math.max(0, Math.min(last, slide * viewport));
 };
 
 // Slow start, slow finish: no jolt leaving the reader's stop or arriving on the slide
@@ -64,7 +84,7 @@ const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2
 
 const glideMs = (distance: number, viewport: number) => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return reduced ? 0 : MIN_GLIDE_MS + (MAX_GLIDE_MS - MIN_GLIDE_MS) * Math.min(1, distance / (viewport / 2));
+  return reduced ? 0 : MIN_GLIDE_MS + (MAX_GLIDE_MS - MIN_GLIDE_MS) * Math.min(1, distance / viewport);
 };
 
 // Slides are always exactly the window's size: set from code with !important, so it overrides
@@ -85,12 +105,12 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
   // single eased glide carries the deck onto the nearest slide
   useEffect(() => {
     const deck = ref.current,
-      state = { frame: 0, settle: 0, glide: 0 },
+      state = { frame: 0, settle: 0, glide: 0, lastTop: 0, direction: 0 },
       stopGlide = () => (cancelAnimationFrame(state.glide), (state.glide = 0)),
       glide = () => {
         if (!deck || state.glide) return;
         const from = deck.scrollTop,
-          to = restingPoint(deck),
+          to = restingPoint(deck, state.direction),
           duration = glideMs(Math.abs(to - from), deck.clientHeight),
           start = performance.now(),
           step = (now: number) => {
@@ -105,13 +125,22 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
       },
       // scrollend fires once a wheel, drag or fling has fully finished; the quiet-period timer
       // backs it up (and stands in where scrollend is missing), so no stop is ever missed
+      // Only the reader's own scrolling sets the direction, never the glide's
+      track = () => {
+        const top = deck?.scrollTop ?? 0,
+          moved = top - state.lastTop;
+        state.lastTop = top;
+        if (!state.glide && Math.abs(moved) > 0.5) state.direction = Math.sign(moved);
+      },
       schedule = () => {
+        track();
         window.clearTimeout(state.settle);
         state.settle = window.setTimeout(glide, SETTLE_MS);
         if (state.frame) return;
         state.frame = requestAnimationFrame(() => ((state.frame = 0), deck && paint(deck)));
       };
     if (!deck) return;
+    state.lastTop = deck.scrollTop;
     paint(deck);
     deck.addEventListener("scroll", schedule, { passive: true });
     deck.addEventListener("scrollend", glide);
