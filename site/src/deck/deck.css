@@ -1,0 +1,107 @@
+/* Deck: full-window scroller; slides snap to centre only when they come close (proximity) */
+.deck {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  outline: none;
+}
+
+.deck-slide {
+  --p: 0;
+  --a: 0;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  scroll-snap-align: center;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  color: var(--imm-text);
+}
+
+/* Alternating tones, close enough to read as one deck */
+.deck-slide:nth-child(odd) {
+  background: var(--imm-navy, #1a1a2e);
+}
+
+.deck-slide:nth-child(even) {
+  background: var(--imm-navy-2, #16213e);
+}
+
+/* Layouts collapse to one column on narrow screens */
+.deck-center {
+  justify-items: center;
+  text-align: center;
+}
+
+.deck-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.deck-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+
+@media (max-width: 720px) {
+  .deck-split {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* Layers: each effect maps the slide's --p / --a through the layer's --depth */
+.deck-layer {
+  --depth: 0.5;
+  position: relative;
+  will-change: transform, opacity, filter;
+}
+
+.deck-layer[data-effect="rise"] {
+  transform: translateY(calc(var(--p) * var(--depth) * 40vh));
+}
+
+.deck-layer[data-effect="drift"] {
+  transform: translateX(calc(var(--p) * var(--depth) * 35vw));
+}
+
+.deck-layer[data-effect="zoom"] {
+  transform: scale(calc(1 - var(--a) * var(--depth)));
+}
+
+.deck-layer[data-effect="spin"] {
+  transform: rotate(calc(var(--p) * var(--depth) * 90deg));
+}
+
+.deck-layer[data-effect="blur"] {
+  filter: blur(calc(var(--a) * var(--depth) * 16px));
+  opacity: calc(1 - var(--a) * var(--depth));
+}
+
+.deck-layer[data-effect="tilt"] {
+  transform: perspective(900px) rotateX(calc(var(--p) * var(--depth) * -50deg));
+  transform-origin: center;
+}
+
+.deck-layer[data-effect="fade"] {
+  opacity: calc(1 - var(--a) * var(--depth) * 1.6);
+  transform: translateY(calc(var(--p) * var(--depth) * 12vh));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck {
+    scroll-behavior: auto;
+  }
+
+  .deck-layer {
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
