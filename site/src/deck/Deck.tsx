@@ -1,9 +1,9 @@
 /**
  * Pitch deck utility. <Deck> is a full-window scroller of <Slide>s. Every slide is exactly the
  * window's size: Slide forces its height (with !important, from code) so no stylesheet or content
- * can make a page taller or shorter. When scrolling stops, the deck pulls toward the nearest slide:
- * fully when close, more gently further out, repeating until it rests exactly on a slide. It never
- * rests between slides.
+ * can make a page taller or shorter. When scrolling stops, the deck glides onto the nearest slide
+ * in one eased motion, longer and gentler the further it has to go. It never rests between slides,
+ * and any wheel, touch or key input cancels the glide at once.
  *
  * Each slide carries --p (-1 above centre ... 0 centred ... 1 below) and --a (its absolute value)
  * as CSS variables, and every <Layer> turns those into its own parallax effect, scaled by its
@@ -43,19 +43,14 @@ const paint = (deck: HTMLElement) => {
 };
 
 // Browsers' CSS proximity snapping only engages very close to a snap point, so wheel scrolling
-// rarely triggers it. Instead, once scrolling stops, pull toward the nearest slide.
+// rarely triggers it. Instead, once scrolling stops, glide to the nearest slide in one eased
+// motion: longer and gentler the further it has to go, short when it is already close.
 // Quiet period that counts as stopped; also the fallback where scrollend is missing.
-const SETTLE_MS = 180;
-// Distance in viewport heights: inside FULL_SNAP the slide centres in one pull; further out each
-// pull covers less of the gap, down to MIN_PULL halfway between slides, so it never yanks
-const FULL_SNAP = 0.08;
-const MIN_PULL = 0.3;
-const HALF = 0.5;
-
-const pullStrength = (distance: number) =>
-  distance <= FULL_SNAP
-    ? 1
-    : Math.max(MIN_PULL, 1 - ((distance - FULL_SNAP) / (HALF - FULL_SNAP)) * (1 - MIN_PULL));
+const SETTLE_MS = 160;
+const MIN_GLIDE_MS = 220;
+const MAX_GLIDE_MS = 760;
+// Any of these from the reader cancels a glide at once, so it never fights their scrolling
+const READER_INPUT = ["wheel", "touchstart", "pointerdown", "keydown"];
 
 // Every slide is one window tall, so resting points are exact multiples of the window height
 const restingPoint = (deck: HTMLElement) => {
@@ -64,16 +59,12 @@ const restingPoint = (deck: HTMLElement) => {
   return Math.min(last, Math.round(deck.scrollTop / viewport) * viewport);
 };
 
-const snapNearest = (deck: HTMLElement) => {
-  const viewport = deck.clientHeight,
-    offset = restingPoint(deck) - deck.scrollTop,
-    distance = Math.abs(offset),
-    // Below a pixel, finish instantly so it never rests a hair off
-    pull = distance < 1 ? 0 : offset * pullStrength(distance / viewport);
-  if (distance < 0.5) return false;
-  if (Math.abs(pull) < 1) deck.scrollTo({ top: restingPoint(deck), behavior: "instant" });
-  else deck.scrollBy({ top: pull, behavior: "smooth" });
-  return true;
+// Slow start, slow finish: no jolt leaving the reader's stop or arriving on the slide
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+const glideMs = (distance: number, viewport: number) => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return reduced ? 0 : MIN_GLIDE_MS + (MAX_GLIDE_MS - MIN_GLIDE_MS) * Math.min(1, distance / (viewport / 2));
 };
 
 // Slides are always exactly the window's size: set from code with !important, so it overrides
@@ -90,30 +81,49 @@ const forceWindowSize: RefCallback<HTMLElement> = (slide) => {
 export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; label?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  // One rAF-throttled scroll and resize listener paints every slide's position
+  // One rAF-throttled scroll listener paints every slide's position; when scrolling stops, a
+  // single eased glide carries the deck onto the nearest slide
   useEffect(() => {
     const deck = ref.current,
-      state = { frame: 0, settle: 0 },
-      // A pull's own scrolling settles into the next, smaller pull until the slide is centred
-      settle = () => deck && snapNearest(deck),
-      // scrollend fires once a wheel, drag or smooth pull has fully finished; the quiet-period
-      // timer backs it up (and stands in where scrollend is missing), so no rest is ever missed
+      state = { frame: 0, settle: 0, glide: 0 },
+      stopGlide = () => (cancelAnimationFrame(state.glide), (state.glide = 0)),
+      glide = () => {
+        if (!deck || state.glide) return;
+        const from = deck.scrollTop,
+          to = restingPoint(deck),
+          duration = glideMs(Math.abs(to - from), deck.clientHeight),
+          start = performance.now(),
+          step = (now: number) => {
+            const t = duration ? Math.min(1, (now - start) / duration) : 1;
+            deck.scrollTo({ top: from + (to - from) * easeInOutCubic(t), behavior: "instant" });
+            // Parallax in the same frame as the move, not one frame behind it
+            paint(deck);
+            state.glide = t < 1 ? requestAnimationFrame(step) : 0;
+          };
+        if (Math.abs(to - from) < 0.5) return;
+        state.glide = requestAnimationFrame(step);
+      },
+      // scrollend fires once a wheel, drag or fling has fully finished; the quiet-period timer
+      // backs it up (and stands in where scrollend is missing), so no stop is ever missed
       schedule = () => {
         window.clearTimeout(state.settle);
-        state.settle = window.setTimeout(settle, SETTLE_MS);
+        state.settle = window.setTimeout(glide, SETTLE_MS);
         if (state.frame) return;
         state.frame = requestAnimationFrame(() => ((state.frame = 0), deck && paint(deck)));
       };
     if (!deck) return;
     paint(deck);
     deck.addEventListener("scroll", schedule, { passive: true });
-    deck.addEventListener("scrollend", settle);
+    deck.addEventListener("scrollend", glide);
+    READER_INPUT.forEach((type) => deck.addEventListener(type, stopGlide, { passive: true }));
     window.addEventListener("resize", schedule);
     return () => {
       deck.removeEventListener("scroll", schedule);
-      deck.removeEventListener("scrollend", settle);
+      deck.removeEventListener("scrollend", glide);
+      READER_INPUT.forEach((type) => deck.removeEventListener(type, stopGlide));
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(state.frame);
+      stopGlide();
       window.clearTimeout(state.settle);
     };
   }, []);
