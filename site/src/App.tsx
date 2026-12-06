@@ -26,6 +26,7 @@ import "./demo/demo.css";
 import { Title } from "./title/Title";
 import { Deck, Slide } from "./deck/Deck";
 import { ExampleSlides } from "./deck/ExampleDeck";
+import { DocsLabelLab } from "./docs_label_lab/DocsLabelLab";
 
 // The account menu brings antd and the auth dialogs; load it after first paint
 const UserMenu = lazy(() =>
@@ -41,6 +42,8 @@ function App() {
   return (
     <Provider store={SiteStore}>
         <DocsMenu root="./" />
+        {/* Docs label style picker: remove once one is chosen */}
+        <DocsLabelLab />
         <Suspense fallback={<span className="user-menu user-menu-placeholder" />}>
           <UserMenu />
         </Suspense>
