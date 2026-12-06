@@ -46,7 +46,11 @@ export const DocsMenu = ({ root, current }: { root: string; current?: string }) 
           <Avatar icon={<BookOutlined />} className="user-menu-avatar signed-in" size="large" />
         </button>
         <button type="button" className="docs-label" onClick={() => setOpen(true)}>
-          Docs
+          {/* DO / CS split tone; data-text feeds the glitch slices */}
+          <span className="docs-label-text" data-text="Docs">
+            <span className="docs-label-do">Do</span>
+            <span className="docs-label-cs">cs</span>
+          </span>
         </button>
         <Drawer
           title="Documentation"

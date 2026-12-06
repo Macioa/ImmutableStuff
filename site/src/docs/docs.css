@@ -23,12 +23,105 @@
 .docs-label {
   border: none;
   background: none;
-  color: var(--imm-cyan, #61dafb);
+  padding: 0;
   font: inherit;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* Docs label: DO/CS split tone, each half fading within its own colour family (DO cyan, CS
+   orange) as one solid colour so they never match; a breathing neon glow on the word; cyan and
+   orange glitch slices every few seconds, rapid on hover */
+.docs-label-text {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 0 3px rgba(97, 218, 251, 0.55)) drop-shadow(0 0 8px rgba(255, 69, 0, 0.35));
+}
+
+.docs-label-do {
+  color: var(--imm-cyan);
+}
+
+.docs-label-cs {
+  color: var(--imm-orange);
+}
+
+.docs-label-text::before,
+.docs-label-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.docs-label-text::before {
+  color: var(--imm-cyan);
+}
+
+.docs-label-text::after {
+  color: var(--imm-orange);
+}
+
+.docs-label:hover .docs-label-text,
+.docs-label:focus-visible .docs-label-text {
+  filter: drop-shadow(0 0 5px var(--imm-cyan)) drop-shadow(0 0 16px rgba(255, 69, 0, 0.7));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-label-text {
+    animation: docs-label-breathe 3s ease-in-out infinite;
+  }
+
+  .docs-label-do {
+    animation: docs-label-do-tone 6s ease-in-out infinite;
+  }
+
+  .docs-label-cs {
+    animation: docs-label-cs-tone 6s ease-in-out infinite;
+  }
+
+  .docs-label-text::before {
+    animation: docs-label-glitch-a 3s steps(1) infinite;
+  }
+
+  .docs-label-text::after {
+    animation: docs-label-glitch-b 3s steps(1) infinite;
+  }
+
+  .docs-label:hover .docs-label-text::before,
+  .docs-label:hover .docs-label-text::after {
+    animation-duration: 0.5s;
+  }
+}
+
+@keyframes docs-label-breathe {
+  50% {
+    filter: drop-shadow(0 0 5px rgba(97, 218, 251, 0.85)) drop-shadow(0 0 14px rgba(255, 69, 0, 0.55));
+  }
+}
+
+@keyframes docs-label-do-tone {
+  50% { color: #c4f3ff; }
+}
+
+@keyframes docs-label-cs-tone {
+  50% { color: #ffb08a; }
+}
+
+@keyframes docs-label-glitch-a {
+  0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  88% { clip-path: inset(10% 0 50% 0); transform: translate(-2px, 0); }
+  93% { clip-path: inset(60% 0 5% 0); transform: translate(2px, 0); }
+}
+
+@keyframes docs-label-glitch-b {
+  0%, 87%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  90% { clip-path: inset(35% 0 30% 0); transform: translate(2px, 0); }
+  95% { clip-path: inset(5% 0 70% 0); transform: translate(-2px, 0); }
 }
 
 /* Docs pages: just the logo up top, then the page */
