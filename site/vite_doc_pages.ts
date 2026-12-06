@@ -47,7 +47,10 @@ const staticContent = (page: DocPage, logos: Logos) => {
     body = page.href
       ? `<iframe class="doc-frame" src="${ROOT}${page.href}" title="${esc(page.title)}"></iframe><a href="${ROOT}${page.href}" target="_blank" rel="noreferrer">Open in a new tab</a>`
       : `<p>${esc(page.body ?? "")}</p>`;
-  return `<header class="hero doc-hero"><a href="${ROOT}" class="banner" aria-label="Immutable Stack home"><span class="logo-overlay-container"><img src="${logos.react}" class="logo react" alt="" width="62" height="62"><img src="${logos.mark}" class="logo phoenix" alt="Immutable Stack logo" width="96" height="96"></span></a></header><main class="sections"><article class="panel doc-page"><h1 class="panel-title">${esc(page.title)}</h1>${body}</article><nav class="doc-index" aria-label="All documentation">${index}</nav></main>`;
+  const figure = page.image
+    ? `<img class="doc-figure" src="${ROOT}${page.image.src}" alt="${esc(page.image.alt)}">`
+    : "";
+  return `<header class="hero doc-hero"><a href="${ROOT}" class="banner" aria-label="Immutable Stack home"><span class="logo-overlay-container"><img src="${logos.react}" class="logo react" alt="" width="62" height="62"><img src="${logos.mark}" class="logo phoenix" alt="Immutable Stack logo" width="96" height="96"></span></a></header><main class="sections"><article class="panel doc-page"><h1 class="panel-title">${esc(page.title)}</h1>${figure}${body}</article><nav class="doc-index" aria-label="All documentation">${index}</nav></main>`;
 };
 
 const canonical = (siteUrl: string | undefined, key: string) =>

@@ -31,5 +31,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "./src/lib/**/*.d.ts"]
+  "include": ["src", "./src/lib/**/*.d.ts"],
+  /* src/pitch: the first round of pitch drafts, detached (no page, not compiled); kept for reference */
+  "exclude": ["src/pitch"]
 }

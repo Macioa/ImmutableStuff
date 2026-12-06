@@ -17,11 +17,9 @@ export default defineConfig({
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
         docs: path.resolve(import.meta.dirname, "docs.html"),
-        // TEMPORARY: pitch drafts at /pitch/ and /pitch/<n>/
-        pitch: path.resolve(import.meta.dirname, "pitch/index.html"),
-        ...Object.fromEntries(
-          [1, 2, 3, 4, 5].map((n) => [`pitch${n}`, path.resolve(import.meta.dirname, `pitch/${n}/index.html`)]),
-        ),
+        // TEMPORARY: design options for pitches 2 and 5 at /select/<n>/
+        select2: path.resolve(import.meta.dirname, "select/2/index.html"),
+        select5: path.resolve(import.meta.dirname, "select/5/index.html"),
       },
     },
   },

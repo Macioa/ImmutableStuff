@@ -176,3 +176,14 @@
 .docs-drawer .ant-menu-title-content > a {
   display: block;
 }
+
+/* A page's figure (sections.ts `image`), e.g. the architecture animation */
+.doc-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1rem;
+  border: 1px solid var(--imm-line);
+  border-radius: var(--imm-radius);
+  background: rgba(13, 13, 26, 0.6);
+}

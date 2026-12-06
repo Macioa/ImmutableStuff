@@ -25,7 +25,7 @@ import "./App.css";
 import "./demo/demo.css";
 import { Title } from "./title/Title";
 import { Deck, Slide } from "./deck/Deck";
-import { ExampleSlides } from "./deck/ExampleDeck";
+import { HomePitches } from "./pitches/HomePitches";
 
 // The account menu brings antd and the auth dialogs; load it after first paint
 const UserMenu = lazy(() =>
@@ -71,7 +71,7 @@ function App() {
           <Evolution />
           <Install />
           </Slide>
-          <ExampleSlides />
+          <HomePitches />
         </Deck>
     </Provider>
   );

@@ -1,0 +1,95 @@
+/* Shared pitch pieces for the home page slides and the draft selection pages.
+   Slides stay exactly window-sized (see deck.css): content scales with clamp()/svh to fit. */
+:root {
+  --mx: 0;
+  --my: 0;
+}
+
+.pitch-switcher {
+  position: fixed;
+  z-index: 20;
+  top: max(10px, env(safe-area-inset-top));
+  right: 12px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--imm-line);
+  border-radius: 999px;
+  background: rgba(13, 13, 26, 0.7);
+  backdrop-filter: blur(8px);
+  font: 600 0.75rem/1 var(--imm-font-body);
+}
+
+.pitch-switcher a {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--imm-muted);
+  text-decoration: none;
+}
+
+.pitch-switcher a[aria-current="page"] {
+  background: var(--imm-accent);
+  color: var(--imm-ink);
+}
+
+/* Which layout this is, for picking: "1A · Bento rise" */
+.layout-tag {
+  position: absolute;
+  z-index: 5;
+  left: 14px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  padding: 4px 10px;
+  border: 1px solid var(--imm-line);
+  border-radius: 999px;
+  background: rgba(13, 13, 26, 0.6);
+  color: var(--imm-muted);
+  font: 600 0.7rem/1.2 var(--imm-font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* The pitch's headline: always the most prominent thing on a slide */
+.pitch-head {
+  margin: 0;
+  font-family: var(--imm-font-display);
+  font-size: clamp(1.9rem, 4.6vw + 0.6vh, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--imm-text-strong);
+  text-wrap: balance;
+}
+
+.pitch-head.hot {
+  background: var(--imm-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pitch-kicker {
+  margin: 0;
+  color: var(--imm-cyan);
+  font: 700 clamp(0.7rem, 0.9vw, 0.85rem) / 1 var(--imm-font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.pitch-lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--imm-muted);
+  font-size: clamp(0.9rem, 1.1vw + 0.2vh, 1.15rem);
+  text-wrap: pretty;
+}
+
+.pitch-glass {
+  border: 1px solid var(--imm-line);
+  border-radius: var(--imm-radius);
+  background: rgba(22, 33, 62, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-slide * {
+    animation: none !important;
+  }
+}

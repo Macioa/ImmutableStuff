@@ -19,6 +19,8 @@ export type DocPage = {
   body?: string;
   /** Path from the site root to a generated HTML file shown in a frame. */
   href?: string;
+  /** Path from the site root to a figure shown above the body, with its alt text. */
+  image?: { src: string; alt: string };
 };
 
 export type DocSection = {
@@ -42,7 +44,15 @@ export const DOC_SECTIONS: DocSection[] = [
     key: "explainers",
     title: "Explainers",
     pages: [
-      { key: "architecture", title: "Architecture", body: placeholder("Architecture") },
+      {
+        key: "architecture",
+        title: "Architecture",
+        body: placeholder("Architecture"),
+        image: {
+          src: "architecture_evolution.svg",
+          alt: "Phase 1 Client - Server, phase 2 Clustered, phase 3 Cloud, micro, or dedicated queues and apis",
+        },
+      },
       { key: "dataflow", title: "Data flow", body: placeholder("Data flow") },
       { key: "determinism", title: "Determinism", body: placeholder("Determinism") },
     ],
