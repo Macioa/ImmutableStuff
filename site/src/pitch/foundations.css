@@ -1,0 +1,364 @@
+/* TEMPORARY pitch 5 drafts. --p: -1 (above) .. 0 (centred) .. 1 (below); --a = |--p|;
+   --mx / --my: pointer, -1..1. Every layout fits one window (deck.css rule). */
+
+/* A: strata */
+.deck-slide.fo-strata {
+  justify-items: stretch;
+  text-align: left;
+  padding-inline: 0;
+  gap: clamp(1rem, 4svh, 2.5rem);
+}
+
+.fo-strata header {
+  display: grid;
+  gap: 0.6rem;
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.fo-layers {
+  display: grid;
+}
+
+.fo-layer {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.35fr) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(12px, 2.6svh, 24px) clamp(1.5rem, 5vw, 4rem);
+  margin-inline: -6vw;
+  padding-inline: calc(6vw + clamp(1.5rem, 5vw, 4rem));
+  font-size: clamp(0.82rem, 1.05vw, 1rem);
+  color: var(--imm-text);
+  transform: translateX(calc(var(--p) * var(--s) * (var(--i) + 1) * 4vw));
+}
+
+.fo-layer b {
+  color: #fff;
+  font: 700 clamp(1rem, 1.6vw, 1.4rem) / 1.1 var(--imm-font-display);
+}
+
+.fo-layer:nth-child(1) {
+  background: linear-gradient(90deg, rgba(97, 218, 251, 0.16), rgba(97, 218, 251, 0.06));
+}
+
+.fo-layer:nth-child(2) {
+  background: linear-gradient(90deg, rgba(120, 90, 255, 0.22), rgba(120, 90, 255, 0.08));
+}
+
+.fo-layer:nth-child(3) {
+  background: linear-gradient(90deg, rgba(179, 0, 255, 0.26), rgba(179, 0, 255, 0.1));
+}
+
+.fo-layer:nth-child(4) {
+  background: linear-gradient(90deg, rgba(255, 69, 0, 0.38), rgba(255, 69, 0, 0.14));
+}
+
+/* B: venn */
+.deck-slide.fo-venn {
+  justify-items: center;
+  text-align: center;
+}
+
+.fo-circles {
+  --c: min(38svh, 30vw);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--c) * 1.7);
+  height: var(--c);
+}
+
+.fo-circle {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  width: var(--c);
+  aspect-ratio: 1;
+  padding: 0 calc(var(--c) * 0.22);
+  border-radius: 50%;
+  font-size: clamp(0.72rem, 0.95vw, 0.9rem);
+  color: var(--imm-muted);
+  mix-blend-mode: screen;
+}
+
+.fo-circle b {
+  color: var(--imm-text-strong);
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+}
+
+.fo-circle.left {
+  background: radial-gradient(circle, rgba(97, 218, 251, 0.4), rgba(97, 218, 251, 0.12));
+  justify-items: start;
+  text-align: left;
+  transform: translateX(calc(var(--c) * -0.35 - var(--a) * 22vw));
+}
+
+.fo-circle.right {
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.42), rgba(255, 69, 0, 0.12));
+  justify-items: end;
+  text-align: right;
+  transform: translateX(calc(var(--c) * 0.35 + var(--a) * 22vw));
+}
+
+.fo-overlap {
+  z-index: 1;
+  color: #fff;
+  font: 700 clamp(0.9rem, 1.4vw, 1.3rem) / 1 var(--imm-font-display);
+  opacity: calc(1 - var(--a) * 2.5);
+}
+
+/* C: cluster */
+.deck-slide.fo-cluster {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: center;
+  text-align: left;
+}
+
+.fo-cluster-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.fo-graph {
+  position: relative;
+  height: min(64svh, 40vw);
+  transform: translateY(calc(var(--p) * 20svh));
+}
+
+.fo-graph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fo-graph line {
+  stroke: rgba(97, 218, 251, 0.35);
+  stroke-width: 0.4;
+}
+
+.fo-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  padding: 6px 10px;
+  border: 1px solid var(--imm-line-strong);
+  border-radius: 999px;
+  background: rgba(13, 13, 26, 0.9);
+  color: var(--imm-cyan);
+  font: 600 clamp(0.62rem, 0.8vw, 0.78rem) / 1 var(--imm-font-mono);
+  transform: translate(
+    calc(-50% + var(--mx) * var(--d) * -22px),
+    calc(-50% + var(--my) * var(--d) * -22px + var(--p) * var(--d) * 8svh)
+  );
+  scale: calc(0.75 + var(--d) * 0.25);
+}
+
+.fo-node:nth-of-type(2) {
+  border-color: var(--imm-orange);
+  color: var(--imm-orange);
+  box-shadow: var(--imm-glow-hot);
+}
+
+/* D: repos */
+.deck-slide.fo-repos {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  justify-items: stretch;
+  align-items: center;
+  text-align: left;
+}
+
+.fo-tree {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 64svh;
+}
+
+.fo-tree svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fo-tree path {
+  fill: none;
+  stroke: var(--imm-cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 300;
+  stroke-dashoffset: calc(var(--a) * 300);
+}
+
+.fo-tree path.trunk {
+  stroke-width: 8;
+  stroke: var(--imm-purple);
+}
+
+.fo-tree path.out {
+  stroke: var(--imm-orange);
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 0;
+  opacity: calc(1 - var(--a) * 1.6);
+}
+
+.fo-tree span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(13, 13, 26, 0.9);
+  border: 1px solid var(--imm-line);
+  font: 600 clamp(0.62rem, 0.85vw, 0.8rem) / 1.2 var(--imm-font-mono);
+  white-space: nowrap;
+  opacity: calc(1 - var(--a) * 1.4);
+}
+
+.fo-tree span.out {
+  border-color: rgba(255, 69, 0, 0.5);
+  color: var(--imm-orange);
+}
+
+.fo-repos-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+/* E: temple */
+.deck-slide.fo-temple {
+  justify-items: center;
+  text-align: center;
+  gap: clamp(0.8rem, 3svh, 2rem);
+}
+
+.fo-building {
+  display: grid;
+  justify-items: center;
+  width: min(760px, 100%);
+}
+
+.fo-roof {
+  width: 100%;
+  padding: clamp(10px, 2svh, 18px) 0 clamp(14px, 3svh, 26px);
+  clip-path: polygon(50% 0, 100% 70%, 100% 100%, 0 100%, 0 70%);
+  background: var(--imm-brand);
+  color: #fff;
+  font: 700 clamp(0.75rem, 1.1vw, 1rem) / 1 var(--imm-font-mono);
+  padding-top: clamp(28px, 6svh, 56px);
+  transform: translateY(calc(var(--p) * -30svh));
+}
+
+.fo-columns {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(10px, 3vw, 40px);
+  width: 86%;
+}
+
+.fo-columns span {
+  display: grid;
+  place-items: center;
+  height: min(26svh, 220px);
+  background: repeating-linear-gradient(90deg, #cfd6ec 0 6px, #aab3d0 6px 12px);
+  color: var(--imm-ink);
+  font: 700 clamp(1.4rem, 3vw, 2.4rem) / 1 var(--imm-font-display);
+  transform: translateY(calc(var(--a) * (var(--i) % 2 + 1) * 40svh));
+}
+
+.fo-base {
+  width: 100%;
+  height: 14px;
+  background: #8d97b8;
+  border-radius: 2px;
+}
+
+/* F: declare */
+.deck-slide.fo-declare {
+  justify-items: center;
+  text-align: center;
+}
+
+.fo-code {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 20px);
+  width: min(1060px, 100%);
+  text-align: left;
+}
+
+.fo-code figure {
+  margin: 0;
+  padding: clamp(12px, 2vw, 18px);
+  transform: translateY(calc(var(--p) * var(--dir) * 26svh));
+}
+
+.fo-code figcaption {
+  margin-bottom: 8px;
+  color: var(--imm-orange);
+  font: 700 0.75rem/1 var(--imm-font-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fo-code pre {
+  margin: 0;
+  color: var(--imm-cyan);
+  font: clamp(0.72rem, 0.95vw, 0.9rem) / 1.5 var(--imm-font-mono);
+  white-space: pre-wrap;
+}
+
+.fo-arrow {
+  font-size: 2rem;
+  color: var(--imm-orange);
+  transform: scale(calc(1 - var(--a)));
+}
+
+@media (max-width: 720px) {
+  .fo-layer {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .fo-layer span {
+    font-size: 0.75rem;
+  }
+
+  .fo-circles {
+    --c: min(28svh, 52vw);
+  }
+
+  .fo-circle {
+    font-size: 0.62rem;
+  }
+
+  .deck-slide.fo-cluster,
+  .deck-slide.fo-repos {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .fo-graph {
+    height: 34svh;
+  }
+
+  .fo-tree {
+    max-height: 36svh;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .fo-columns span {
+    height: 18svh;
+  }
+
+  .fo-code {
+    grid-template-columns: 1fr;
+  }
+
+  .fo-arrow {
+    justify-self: center;
+    rotate: 90deg;
+  }
+}

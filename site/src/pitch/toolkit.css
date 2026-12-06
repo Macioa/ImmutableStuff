@@ -1,0 +1,508 @@
+/* TEMPORARY pitch 1 drafts. --p: -1 (above) .. 0 (centred) .. 1 (below); --a = |--p|;
+   --mx / --my: pointer, -1..1. Every layout fits one window (deck.css rule). */
+
+.tk-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 10px;
+  background: rgba(97, 218, 251, 0.12);
+  color: var(--imm-cyan);
+  font-size: 1rem;
+  flex: none;
+}
+
+.tk-icon.hot {
+  background: rgba(255, 69, 0, 0.15);
+  color: var(--imm-orange);
+}
+
+/* A: bento */
+.deck-slide.tk-bento {
+  justify-items: stretch;
+  text-align: left;
+  align-content: center;
+  gap: clamp(0.8rem, 2.5svh, 1.8rem);
+}
+
+.tk-bento-head {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 900px;
+}
+
+.tk-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+}
+
+.tk-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+  padding: clamp(10px, 1.6svh, 18px) clamp(10px, 1.2vw, 16px);
+  transform: translateY(calc(var(--p) * (var(--i) + 2) * 4svh));
+  opacity: calc(1 - var(--a) * 0.8);
+}
+
+.tk-card h3 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  color: var(--imm-text-strong);
+}
+
+.tk-card p {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  color: var(--imm-muted);
+  font-size: clamp(0.75rem, 0.85vw, 0.88rem);
+  line-height: 1.35;
+}
+
+.tk-card.tk-wide {
+  grid-column: span 2;
+  border-color: rgba(255, 69, 0, 0.35);
+}
+
+.tk-card:nth-child(7) {
+  grid-column: span 2;
+}
+
+/* B: orbit */
+.deck-slide.tk-orbit {
+  justify-items: center;
+  text-align: center;
+  align-content: center;
+  gap: clamp(0.6rem, 2svh, 1.4rem);
+}
+
+.tk-orbit .pitch-head {
+  max-width: 16ch;
+}
+
+.tk-ring {
+  --r: min(28vw, 22svh);
+  --spin: calc(var(--p) * 150deg);
+  position: relative;
+  width: calc(var(--r) * 2 + 7rem);
+  height: calc(var(--r) * 2 + 3rem);
+  display: grid;
+  place-items: center;
+}
+
+.tk-ring::before {
+  content: "";
+  position: absolute;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1px dashed var(--imm-line-strong);
+  border-radius: 50%;
+  transform: rotate(var(--spin));
+}
+
+.tk-hub {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  max-width: 9rem;
+  padding: 14px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  align-content: center;
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.25), rgba(13, 13, 26, 0.6) 70%);
+  box-shadow: var(--imm-glow-hot);
+  color: var(--imm-text-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: scale(calc(1 - var(--a) * 0.5));
+}
+
+.tk-hub .anticon {
+  font-size: 1.6rem;
+  color: var(--imm-orange);
+}
+
+.tk-moon {
+  --angle: calc(var(--i) / var(--n) * 360deg + var(--spin));
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--imm-line);
+  border-radius: 999px;
+  background: rgba(13, 13, 26, 0.8);
+  white-space: nowrap;
+  font-size: clamp(0.75rem, 0.9vw, 0.9rem);
+  transform: rotate(var(--angle)) translateY(calc(var(--r) * -1)) rotate(calc(var(--angle) * -1));
+}
+
+.tk-moon .anticon {
+  color: var(--imm-cyan);
+}
+
+/* C: devices */
+.deck-slide.tk-devices {
+  justify-items: stretch;
+  text-align: left;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  column-gap: clamp(1rem, 4vw, 4rem);
+}
+
+.tk-devices-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.tk-device-stage {
+  position: relative;
+  height: min(52svh, 40vw);
+}
+
+.tk-device-stage > div {
+  position: absolute;
+  transform: translate(
+    calc(var(--mx) * var(--d) * -24px),
+    calc(var(--p) * var(--d) * 30svh + var(--my) * var(--d) * -18px)
+  );
+}
+
+.tk-laptop {
+  inset: 4% 12% 22% 0;
+  border: 10px solid #2b2f4a;
+  border-bottom-width: 18px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #10172e, #1d1240);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.tk-screen,
+.tk-phone {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  padding: 14px;
+}
+
+.tk-device-stage b {
+  color: var(--imm-cyan);
+  font: 700 0.8rem/1 var(--imm-font-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.tk-device-stage i {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(97, 218, 251, 0.18);
+}
+
+.tk-device-stage i:nth-of-type(2) {
+  width: 70%;
+}
+
+.tk-device-stage i:nth-of-type(3) {
+  width: 45%;
+  background: rgba(255, 69, 0, 0.3);
+}
+
+.tk-phone {
+  right: 2%;
+  bottom: 0;
+  width: 26%;
+  height: 72%;
+  border: 6px solid #3a3f62;
+  border-radius: 22px;
+  background: linear-gradient(170deg, #1a1440, #0c1a2c);
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.55);
+}
+
+.tk-chip {
+  left: 6%;
+  bottom: 2%;
+  display: grid;
+  place-items: center;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff4500, #b300ff);
+  box-shadow: 0 0 0 6px rgba(255, 69, 0, 0.18), var(--imm-glow-hot);
+}
+
+.tk-chip b {
+  color: #fff;
+}
+
+.tk-device-list {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--imm-muted);
+  font-size: 0.85rem;
+}
+
+.tk-device-list b {
+  color: var(--imm-text-strong);
+}
+
+/* D: marquee */
+.deck-slide.tk-marquee {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(1rem, 5svh, 3rem);
+  padding-inline: 0;
+  text-align: center;
+  justify-items: center;
+}
+
+.tk-row {
+  justify-self: start;
+  display: flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  font-family: var(--imm-font-display);
+  font-size: clamp(1.6rem, 4.5vw, 4rem);
+  opacity: 0.22;
+}
+
+.tk-row span:nth-child(3n) {
+  color: var(--imm-orange);
+}
+
+.tk-row span:nth-child(3n + 1) {
+  color: var(--imm-cyan);
+}
+
+.tk-row-a {
+  transform: translateX(calc(-30% + var(--p) * 45vw));
+}
+
+.tk-row-b {
+  transform: translateX(calc(-20% - var(--p) * 45vw));
+}
+
+.tk-marquee-core {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  transform: scale(calc(1 - var(--a) * 0.25));
+}
+
+.tk-marquee .pitch-head {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 5.4vw, 5rem);
+}
+
+/* E: spine */
+.deck-slide.tk-spine {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(0.6rem, 2svh, 1.4rem);
+}
+
+.tk-spine header {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.tk-spine .pitch-head {
+  font-size: clamp(1.7rem, 3.6vw, 3.4rem);
+  max-width: 22ch;
+}
+
+.tk-spine-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  row-gap: clamp(4px, 1svh, 10px);
+  width: min(900px, 100%);
+}
+
+.tk-spine-line {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  bottom: -10px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--imm-cyan), var(--imm-orange), var(--imm-purple));
+  box-shadow: var(--imm-glow);
+  transform: scaleY(calc(1 - var(--a)));
+  transform-origin: top;
+}
+
+.tk-rib {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 6px 0;
+  font-size: 0.9rem;
+}
+
+.tk-rib small {
+  display: block;
+  color: var(--imm-muted);
+  font-size: 0.78rem;
+}
+
+.tk-rib b {
+  color: var(--imm-text-strong);
+}
+
+.tk-rib.left {
+  grid-column: 1;
+  flex-direction: row-reverse;
+  text-align: right;
+  transform: translateX(calc(var(--a) * -30vw - var(--i) * var(--a) * 2vw));
+}
+
+.tk-rib.right {
+  grid-column: 2;
+  transform: translateX(calc(var(--a) * 30vw + var(--i) * var(--a) * 2vw));
+}
+
+.tk-spine-foot {
+  margin: 0;
+  color: var(--imm-orange);
+  font-size: 0.9rem;
+}
+
+/* F: stack */
+.deck-slide.tk-stack {
+  justify-items: stretch;
+  text-align: left;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(1rem, 4vw, 4rem);
+}
+
+.tk-stack-scene {
+  position: relative;
+  height: min(56svh, 36vw);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.tk-sheet {
+  position: absolute;
+  inset: 18% 10%;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 18px;
+  border: 1px solid var(--imm-line-strong);
+  border-radius: 14px;
+  background: linear-gradient(140deg, rgba(97, 218, 251, 0.18), rgba(179, 0, 255, 0.18));
+  backdrop-filter: blur(3px);
+  color: var(--imm-text-strong);
+  font: 700 clamp(0.8rem, 1vw, 1rem) / 1 var(--imm-font-mono);
+  transform: rotateX(calc(52deg + var(--my) * -10deg)) rotateZ(calc(-30deg + var(--mx) * 12deg))
+    translateZ(calc(var(--z) * (18px + (1 - var(--a)) * 22px) - 120px));
+  transform-style: preserve-3d;
+}
+
+.tk-sheet:nth-child(odd) {
+  background: linear-gradient(140deg, rgba(255, 69, 0, 0.2), rgba(179, 0, 255, 0.16));
+}
+
+.tk-stack-copy {
+  display: grid;
+  gap: 1rem;
+  transform: translateY(calc(var(--p) * -14svh));
+}
+
+.tk-cmd {
+  justify-self: start;
+  padding: 8px 14px;
+  border: 1px solid var(--imm-line);
+  border-radius: 8px;
+  background: var(--imm-surface-sunken);
+  color: var(--imm-cyan);
+  font: 0.9rem/1.2 var(--imm-font-mono);
+}
+
+/* Phones: one column, fewer words */
+@media (max-width: 720px) {
+  .tk-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tk-card p {
+    display: none;
+  }
+
+  .tk-card.tk-wide p {
+    display: block;
+  }
+
+  .tk-card:nth-child(7) {
+    grid-column: span 2;
+  }
+
+  .tk-ring {
+    --r: min(31vw, 20svh);
+  }
+
+  .tk-moon {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+
+  .tk-hub {
+    max-width: 6.5rem;
+    padding: 8px;
+    font-size: 0.62rem;
+  }
+
+  .deck-slide.tk-devices,
+  .deck-slide.tk-stack {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    align-content: center;
+  }
+
+  .tk-device-stage {
+    height: 30svh;
+  }
+
+  .tk-device-list li:nth-child(n + 2) {
+    display: none;
+  }
+
+  .tk-spine-body {
+    column-gap: 28px;
+  }
+
+  .tk-rib small {
+    display: none;
+  }
+
+  .tk-rib {
+    font-size: 0.78rem;
+  }
+
+  .tk-rib .tk-icon {
+    font-size: 0.8rem;
+  }
+
+  .tk-stack-scene {
+    height: 30svh;
+    margin-top: 5svh;
+    order: 2;
+  }
+}

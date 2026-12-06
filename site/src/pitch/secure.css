@@ -1,0 +1,388 @@
+/* TEMPORARY pitch 4 drafts. --p: -1 (above) .. 0 (centred) .. 1 (below); --a = |--p|;
+   --mx / --my: pointer, -1..1. Every layout fits one window (deck.css rule). */
+
+/* A: rings */
+.deck-slide.se-rings {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: center;
+  text-align: left;
+}
+
+.se-rings-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.se-rings-copy ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--imm-muted);
+  font-size: clamp(0.85rem, 1vw, 1rem);
+}
+
+.se-rings-copy li {
+  padding-left: 14px;
+  border-left: 2px solid var(--imm-orange);
+}
+
+.se-rings-copy b {
+  color: var(--imm-text-strong);
+}
+
+.se-target {
+  position: relative;
+  justify-self: center;
+  width: min(66svh, 40vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.se-ring {
+  position: absolute;
+  inset: calc(var(--i) / var(--n) * 40%);
+  display: flex;
+  justify-content: center;
+  border: 1px solid rgba(97, 218, 251, calc(0.15 + var(--i) * 0.07));
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 60%, rgba(97, 218, 251, 0.04));
+  transform: scale(calc(1 + var(--a) * (var(--n) - var(--i)) * 0.12));
+  opacity: calc(1 - var(--a) * 1.1);
+}
+
+.se-ring:nth-child(n + 5) {
+  border-color: rgba(255, 69, 0, 0.45);
+}
+
+.se-ring em {
+  margin-top: -0.6em;
+  padding: 0 6px;
+  height: fit-content;
+  background: #1c2440;
+  color: var(--imm-text-strong);
+  font: 600 normal clamp(0.6rem, 0.8vw, 0.78rem) / 1.2 var(--imm-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.se-ring:nth-child(n + 5) em {
+  color: var(--imm-orange);
+}
+
+.se-lock {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: var(--imm-orange);
+  filter: drop-shadow(0 0 12px rgba(255, 69, 0, 0.6));
+}
+
+/* B: vault */
+.deck-slide.se-vault {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: center;
+  text-align: left;
+}
+
+.se-door {
+  --r: min(26svh, 17vw);
+  position: relative;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a3150 30%, #1a2038 31%, #1a2038 62%, #252c48 63%);
+  border: 10px solid #39415f;
+  box-shadow: 0 0 0 12px rgba(57, 65, 95, 0.4), 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.6);
+  transform: rotate(calc(var(--p) * 200deg));
+}
+
+.se-bolt {
+  position: absolute;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8d97b8, #c9d1ea);
+  color: #1a2038;
+  font: 700 clamp(0.6rem, 0.8vw, 0.78rem) / 1 var(--imm-font-mono);
+  text-transform: uppercase;
+  transform: rotate(calc(var(--i) * 90deg)) translateY(calc(var(--r) * -0.78));
+}
+
+.se-wheel {
+  width: 30%;
+  aspect-ratio: 1;
+  border: 6px solid var(--imm-orange);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--imm-orange), var(--imm-orange)) center / 6px 100% no-repeat,
+    linear-gradient(var(--imm-orange), var(--imm-orange)) center / 100% 6px no-repeat;
+  box-shadow: var(--imm-glow-hot);
+}
+
+.se-vault-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.se-vault .pitch-head {
+  font-size: clamp(2.4rem, 6vw, 5.6rem);
+}
+
+/* C: redact */
+.deck-slide.se-redact {
+  justify-items: center;
+  text-align: center;
+}
+
+.se-redact .pitch-head {
+  font-size: clamp(2.2rem, 5.4vw, 5rem);
+}
+
+.se-chat {
+  display: grid;
+  gap: 12px;
+  width: min(680px, 100%);
+  padding: clamp(14px, 2.5vw, 24px);
+  text-align: left;
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  transform: translateY(calc(var(--p) * 12svh));
+}
+
+.se-chat p {
+  margin: 0;
+  color: var(--imm-text);
+}
+
+.se-chat b {
+  margin-right: 8px;
+  color: var(--imm-cyan);
+}
+
+.se-chat code {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--imm-surface-sunken);
+  font: 0.85rem/1.3 var(--imm-font-mono);
+  word-break: break-all;
+}
+
+.se-secret {
+  position: relative;
+}
+
+.se-secret::after {
+  content: "";
+  position: absolute;
+  inset: -2px -4px;
+  background: #000;
+  border-radius: 3px;
+  transform: scaleX(clamp(0, 1 - var(--a) * 1.6, 1));
+  transform-origin: left;
+}
+
+.se-fix {
+  padding-top: 10px;
+  border-top: 1px solid var(--imm-line);
+  opacity: calc(1 - var(--a) * 2);
+  transform: translateY(calc(var(--a) * 30px));
+}
+
+.se-fix b {
+  color: var(--imm-orange);
+}
+
+.se-redact-lede {
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  color: var(--imm-text-strong);
+}
+
+/* D: tenancy */
+.deck-slide.se-tenancy {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  justify-items: stretch;
+  align-items: center;
+  text-align: left;
+}
+
+.se-tenancy-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.se-tower {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-left: 3px solid var(--imm-line-strong);
+  border-right: 3px solid var(--imm-line-strong);
+}
+
+.se-floor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: min(10svh, 74px);
+  padding: 0 18px;
+  border: 1px solid var(--imm-line);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(22, 33, 62, 0.95), rgba(40, 24, 70, 0.8));
+  color: var(--imm-text-strong);
+  font: 600 clamp(0.82rem, 1vw, 0.95rem) / 1 var(--imm-font-mono);
+  transform: translate(
+    calc(var(--p) * var(--s) * (var(--i) + 1) * 6vw),
+    calc((var(--i) - 2) * (1 - var(--a)) * 10px)
+  );
+}
+
+.se-floor .anticon {
+  color: var(--imm-orange);
+}
+
+/* E: token */
+.deck-slide.se-token {
+  justify-items: center;
+  text-align: center;
+}
+
+.se-chars {
+  max-width: min(900px, 100%);
+  margin: 0;
+  font: 600 clamp(0.9rem, 1.8vw, 1.5rem) / 1.5 var(--imm-font-mono);
+  color: var(--imm-cyan);
+  word-break: break-all;
+}
+
+.se-chars span {
+  display: inline-block;
+  filter: blur(calc(var(--a) * (var(--i) + 1) * 1.6px));
+  transform: translateY(calc(var(--p) * (var(--i) - 4) * 5svh));
+}
+
+.se-chars span:nth-child(-n + 10) {
+  color: var(--imm-orange);
+}
+
+.se-practices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.se-practices span {
+  padding: 8px 16px;
+  border: 1px solid var(--imm-line-strong);
+  border-radius: 999px;
+  font-weight: 700;
+  transform: scale(calc(1 - var(--a) * 0.4));
+}
+
+/* F: keys */
+.deck-slide.se-keys {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: center;
+  text-align: left;
+}
+
+.se-keyring {
+  position: relative;
+  justify-self: center;
+  width: min(360px, 90%);
+  height: min(60svh, 460px);
+}
+
+.se-hoop {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 90px;
+  height: 90px;
+  margin-left: -45px;
+  border: 6px solid #9aa3c2;
+  border-radius: 50%;
+}
+
+.se-key {
+  position: absolute;
+  left: 50%;
+  top: 78px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 64px;
+  margin-left: -32px;
+  color: var(--imm-text-strong);
+  font: 700 0.78rem/1 var(--imm-font-mono);
+  text-transform: uppercase;
+  transform-origin: 50% 0;
+  transform: rotate(calc(var(--k) * 16deg + var(--mx) * -10deg + var(--p) * var(--k) * 30deg));
+}
+
+.se-key i {
+  width: 22px;
+  height: min(30svh, 220px);
+  border-radius: 11px 11px 4px 4px;
+  background:
+    radial-gradient(circle at 50% 18px, var(--imm-ink) 6px, transparent 7px),
+    linear-gradient(180deg, #ffb347, #ff4500 60%, #c43a00);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 60% 74%, 100% 78%, 100% 84%, 55% 88%, 100% 92%, 100% 100%, 0 100%);
+}
+
+.se-key:nth-child(odd) i {
+  background:
+    radial-gradient(circle at 50% 18px, var(--imm-ink) 6px, transparent 7px),
+    linear-gradient(180deg, #a6f0ff, var(--imm-cyan) 60%, #2a8db0);
+}
+
+.se-keys-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.se-keys .pitch-head {
+  font-size: clamp(2.4rem, 6vw, 5.6rem);
+}
+
+@media (max-width: 720px) {
+  .deck-slide.se-rings,
+  .deck-slide.se-vault,
+  .deck-slide.se-tenancy,
+  .deck-slide.se-keys {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .se-target {
+    width: min(38svh, 78vw);
+    order: -1;
+  }
+
+  .se-rings-copy ul {
+    font-size: 0.78rem;
+  }
+
+  .se-door {
+    --r: min(19svh, 34vw);
+  }
+
+  .se-floor {
+    height: 6svh;
+  }
+
+  .se-keyring {
+    height: 36svh;
+  }
+
+  .se-key i {
+    height: 20svh;
+  }
+}

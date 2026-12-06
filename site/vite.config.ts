@@ -14,7 +14,15 @@ export default defineConfig({
   // Docs pages share one template; vite_doc_pages.ts writes docs/<key>/index.html from it
   build: {
     rollupOptions: {
-      input: { main: path.resolve(import.meta.dirname, "index.html"), docs: path.resolve(import.meta.dirname, "docs.html") },
+      input: {
+        main: path.resolve(import.meta.dirname, "index.html"),
+        docs: path.resolve(import.meta.dirname, "docs.html"),
+        // TEMPORARY: pitch drafts at /pitch/ and /pitch/<n>/
+        pitch: path.resolve(import.meta.dirname, "pitch/index.html"),
+        ...Object.fromEntries(
+          [1, 2, 3, 4, 5].map((n) => [`pitch${n}`, path.resolve(import.meta.dirname, `pitch/${n}/index.html`)]),
+        ),
+      },
     },
   },
   resolve: {
