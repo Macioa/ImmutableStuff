@@ -94,7 +94,7 @@ export const Install = () => {
                 className={`install-platform ${INSTALL_ENABLED ? "" : "coming-soon"}`}
                 aria-label={platform.label}
                 aria-disabled={!INSTALL_ENABLED}
-                title={INSTALL_ENABLED ? platform.label : `${platform.label}: coming soon`}
+                title={INSTALL_ENABLED ? platform.label : "Coming Soon!"}
                 onClick={() => INSTALL_ENABLED && setOpen(platform.key)}
               >
                 {platform.icon}
