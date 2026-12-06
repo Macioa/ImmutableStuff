@@ -133,3 +133,13 @@
 .install-platform:hover {
   box-shadow: var(--imm-glow);
 }
+
+/* Disabled until release: same treatment as the signed-out account avatar */
+.install-platform.coming-soon {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.install-platform.coming-soon:hover {
+  box-shadow: none;
+}

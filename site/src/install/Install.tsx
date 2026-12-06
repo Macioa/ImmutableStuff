@@ -18,6 +18,9 @@ import {
 } from "@ant-design/icons";
 import "./install.css";
 
+/** Off until the installer ships: the OS buttons show dimmed, like the signed-out avatar. */
+const INSTALL_ENABLED = false;
+
 const RAW = "https://raw.githubusercontent.com/Macioa/imm_stack_install/main";
 
 const LinuxIcon = () => (
@@ -88,10 +91,11 @@ export const Install = () => {
               <button
                 key={platform.key}
                 type="button"
-                className="install-platform"
+                className={`install-platform ${INSTALL_ENABLED ? "" : "coming-soon"}`}
                 aria-label={platform.label}
-                title={platform.label}
-                onClick={() => setOpen(platform.key)}
+                aria-disabled={!INSTALL_ENABLED}
+                title={INSTALL_ENABLED ? platform.label : `${platform.label}: coming soon`}
+                onClick={() => INSTALL_ENABLED && setOpen(platform.key)}
               >
                 {platform.icon}
               </button>
