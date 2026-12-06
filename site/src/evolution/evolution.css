@@ -2,10 +2,9 @@
 .evolution {
   flex: none;
   align-self: center;
-  width: min(100vw, 100vh - 19.5rem, 860px);
-  width: min(100vw, 100svh - 19.5rem, 860px);
+  width: min(100vw, 100vh - 25.5rem, 860px);
+  width: min(100vw, 100svh - 25.5rem, 860px);
   aspect-ratio: 1;
-  margin-block: auto;
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;

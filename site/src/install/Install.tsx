@@ -11,16 +11,10 @@
 import { useState } from "react";
 import {
   AppleFilled,
-  AppleOutlined,
-  ArrowLeftOutlined,
   CheckOutlined,
-  CloseOutlined,
   CopyOutlined,
-  LeftOutlined,
   RollbackOutlined,
-  UndoOutlined,
   WindowsFilled,
-  WindowsOutlined,
 } from "@ant-design/icons";
 import "./install.css";
 
@@ -36,8 +30,6 @@ const PLATFORMS = [
   {
     key: "windows",
     label: "Windows",
-    abbr: "WIN",
-    outline: <WindowsOutlined />,
     icon: <WindowsFilled />,
     shell: "PowerShell",
     command: `irm ${RAW}/install.ps1 | iex`,
@@ -45,8 +37,6 @@ const PLATFORMS = [
   {
     key: "mac",
     label: "macOS",
-    abbr: "MAC",
-    outline: <AppleOutlined />,
     icon: <AppleFilled />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
@@ -54,8 +44,6 @@ const PLATFORMS = [
   {
     key: "linux",
     label: "Linux",
-    abbr: "LNX",
-    outline: <LinuxIcon />,
     icon: <LinuxIcon />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
@@ -79,53 +67,16 @@ const CopyLine = ({ command }: { command: string }) => {
   );
 };
 
-type Glyph = "icon" | "outline" | "abbr" | "both";
-
-/** Style candidates for the picker: label text, back button content and OS glyph per variant. */
-const VARIANTS: { label: string; back: React.ReactNode; glyph: Glyph }[] = [
-  { label: "Install", back: <><ArrowLeftOutlined /> Back</>, glyph: "outline" },
-  { label: "Install", back: <LeftOutlined />, glyph: "icon" },
-  { label: "Install", back: <>&larr; back</>, glyph: "abbr" },
-  { label: "Install", back: <CloseOutlined />, glyph: "icon" },
-  { label: "> install_", back: "[esc]", glyph: "abbr" },
-  { label: "Install", back: <UndoOutlined />, glyph: "outline" },
-  { label: "Install", back: <RollbackOutlined />, glyph: "icon" },
-  { label: "Install", back: <><LeftOutlined /> OS</>, glyph: "both" },
-  { label: "Install", back: <ArrowLeftOutlined />, glyph: "icon" },
-  { label: "Install", back: <UndoOutlined />, glyph: "both" },
-];
-
-export const VARIANT_COUNT = VARIANTS.length;
-
-const glyphFor = (glyph: Glyph, { icon, outline, abbr }: (typeof PLATFORMS)[number]) => {
-  switch (glyph) {
-    case "outline":
-      return outline;
-    case "abbr":
-      return <span className="install-abbr">{abbr}</span>;
-    case "both":
-      return (
-        <>
-          {icon}
-          <span className="install-abbr">{abbr}</span>
-        </>
-      );
-    default:
-      return icon;
-  }
-};
-
-export const Install = ({ variant = 1 }: { variant?: number } = {}) => {
+export const Install = () => {
   const [open, setOpen] = useState<string | null>(null),
-    selected = PLATFORMS.find(({ key }) => key === open),
-    style = VARIANTS[variant - 1] ?? VARIANTS[0];
+    selected = PLATFORMS.find(({ key }) => key === open);
 
   return (
-    <section className={`install v${variant}`} id={variant === 1 ? "install" : undefined}>
-      <span className="install-label">{style.label}</span>
+    <section className="install" id="install">
+      <span className="install-label">Install</span>
       {selected && (
         <button type="button" className="install-back" aria-label="Back" onClick={() => setOpen(null)}>
-          {style.back}
+          <RollbackOutlined />
         </button>
       )}
       <div className="panel install-frame">
@@ -142,7 +93,7 @@ export const Install = ({ variant = 1 }: { variant?: number } = {}) => {
                 title={platform.label}
                 onClick={() => setOpen(platform.key)}
               >
-                {glyphFor(style.glyph, platform)}
+                {platform.icon}
               </button>
             ))}
           </div>

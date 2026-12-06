@@ -21,7 +21,7 @@ import { SiteStore } from "./store";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { DocsMenu } from "./docs/DocsMenu";
 import { DocViewer } from "./docs/DocViewer";
-import { Install, VARIANT_COUNT } from "./install/Install";
+import { Install } from "./install/Install";
 import "./App.css";
 import "./demo/demo.css";
 
@@ -77,17 +77,9 @@ function App() {
             <p className="tagline">Elixir · Phoenix · React · Redux</p>
           </header>
           <Evolution />
+          <Install />
           <main className="sections">
             {page && <DocViewer pageKey={page} onClose={() => openPage(null)} />}
-            {/* Style picker: remove once a variant is chosen */}
-            <div className="install-gallery">
-              {Array.from({ length: VARIANT_COUNT }, (_, i) => (
-                <div key={i} className="install-pick">
-                  <span className="install-pick-num">{i + 1}</span>
-                  <Install variant={i + 1} />
-                </div>
-              ))}
-            </div>
           </main>
         </>
     </Provider>

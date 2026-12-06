@@ -6,7 +6,7 @@
   position: relative;
   width: 100%;
   max-width: 260px;
-  margin-inline: auto;
+  margin: 0.25rem auto 1rem;
   padding-top: var(--line-y);
   box-sizing: border-box;
 }
@@ -14,7 +14,7 @@
 .panel.install-frame {
   position: relative;
   z-index: 1;
-  padding: 1.1rem 0.75rem 0.7rem;
+  padding: 1rem 0.5rem 0.6rem;
   gap: 0;
 }
 
@@ -54,8 +54,7 @@
 
 .install-platforms {
   display: flex;
-  gap: 10px;
-  justify-content: center;
+  justify-content: space-evenly;
 }
 
 .install-platform {
@@ -116,93 +115,21 @@
   flex-shrink: 0;
 }
 
-/* ---- Style picker gallery (temporary) ---- */
-.install-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 22px 16px;
-  width: 100%;
+/* Brand ring: the label, back button and OS buttons share a gradient border */
+.install-label,
+.install-back,
+.install-platform {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--page), var(--page)) padding-box, var(--imm-brand) border-box;
 }
 
-.install-pick {
-  position: relative;
+.install-label,
+.install-back {
+  height: 20px;
+  border-radius: 6px;
 }
 
-.install-pick-num {
-  position: absolute;
-  top: -6px;
-  left: 0;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--imm-orange);
+.install-back:hover,
+.install-platform:hover {
+  box-shadow: var(--imm-glow);
 }
-
-/* 1. Outline pills: outlined label, "Back" text pill, outlined cyan icons */
-.v1 .install-label { border: 1px solid var(--imm-line-strong); border-radius: 999px; height: 20px; padding: 0 10px; }
-.v1 .install-back { border: 1px solid var(--imm-line-strong); border-radius: 999px; height: 20px; }
-.v1 .install-back:hover { border-color: var(--imm-cyan); box-shadow: var(--imm-glow-sm); }
-.v1 .install-platform { background: transparent; color: var(--imm-cyan); }
-
-/* 2. Solid accent: gradient-filled label and round back, round icons */
-.v2 .install-label { background: var(--imm-accent); color: var(--imm-ink); border-radius: 999px; height: 20px; padding: 0 10px; }
-.v2 .install-back { background: var(--imm-accent); color: var(--imm-ink); border-radius: 50%; width: 22px; height: 22px; justify-content: center; padding: 0; }
-.v2 .install-back:hover { box-shadow: 0 0 12px rgba(179, 0, 255, 0.6); }
-.v2 .install-platform { border-radius: 50%; }
-.v2 .install-platform:hover { background: var(--imm-accent); color: var(--imm-ink); }
-
-/* 3. Minimal: bare muted label, text-link back, bare letter tiles */
-.v3 .install-label { color: var(--imm-muted); font-weight: 500; letter-spacing: 0.3em; }
-.v3 .install-back { color: var(--imm-muted); letter-spacing: 0.1em; }
-.v3 .install-back:hover { color: var(--imm-cyan); text-decoration: underline; }
-.v3 .install-platform { border-color: transparent; background: transparent; color: var(--imm-text-strong); }
-.v3 .install-platform:hover { border-color: var(--imm-line-strong); box-shadow: none; }
-
-/* 4. Tags: cyan arrow-tag label, square close tag, icons with a cyan base bar */
-.v4 .install-label { background: var(--imm-cyan); color: var(--imm-ink); height: 18px; padding: 0 14px 0 8px; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); }
-.v4 .install-back { background: var(--imm-cyan); color: var(--imm-ink); width: 18px; height: 18px; justify-content: center; padding: 0; border-radius: 3px; }
-.v4 .install-back:hover { background: var(--imm-orange); }
-.v4 .install-platform { border-radius: 4px; border-bottom: 2px solid var(--imm-cyan); }
-
-/* 5. Terminal: mono green prompt label, [esc] back, mono abbreviations */
-.v5 .install-label { font-family: var(--imm-font-mono); color: var(--imm-success); text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
-.v5 .install-back { font-family: var(--imm-font-mono); color: var(--imm-success); }
-.v5 .install-back:hover { background: var(--imm-success); color: var(--imm-ink); }
-.v5 .install-platform { border-radius: 2px; border-color: rgba(62, 240, 160, 0.4); color: var(--imm-success); }
-.v5 .install-abbr { font-family: var(--imm-font-mono); }
-
-/* 6. Neon orange: glowing label text, neon ring back that spins, neon outline icons */
-.v6 .install-label { color: #ffb08a; text-shadow: 0 0 6px var(--imm-orange), 0 0 14px var(--imm-orange); }
-.v6 .install-back { border: 1px solid var(--imm-orange); color: #ffb08a; border-radius: 50%; width: 22px; height: 22px; justify-content: center; padding: 0; box-shadow: var(--imm-glow-hot); }
-.v6 .install-back:hover { transform: translateY(-50%) rotate(-45deg); }
-.v6 .install-platform { border-color: var(--imm-orange); color: #ffb08a; background: transparent; }
-.v6 .install-platform:hover { box-shadow: var(--imm-glow-hot); }
-
-/* 7. Brand ring: gradient-bordered label, back and icons */
-.v7 .install-label,
-.v7 .install-back,
-.v7 .install-platform { border: 1px solid transparent; background: linear-gradient(var(--page), var(--page)) padding-box, var(--imm-brand) border-box; }
-.v7 .install-label,
-.v7 .install-back { border-radius: 6px; height: 20px; }
-.v7 .install-back:hover { box-shadow: var(--imm-glow); }
-
-/* 8. Folder tabs: label and back as tabs sitting on the line, segmented icons */
-.v8 .install-label,
-.v8 .install-back { transform: translateY(-100%); height: 20px; border: 1px solid var(--imm-line-strong); border-bottom: none; border-radius: 8px 8px 0 0; background: var(--imm-navy-2); }
-.v8 .install-back:hover { color: var(--imm-text-strong); background: var(--imm-navy); }
-.v8 .install-platforms { gap: 0; }
-.v8 .install-platform { border-radius: 0; font-size: 15px; padding: 0 10px; }
-.v8 .install-platform:first-child { border-radius: 8px 0 0 8px; }
-.v8 .install-platform:last-child { border-radius: 0 8px 8px 0; }
-.v8 .install-platform + .install-platform { border-left: none; }
-
-/* 9. Hot gradient: purple-orange gradient label text, arrow that slides, hexagon icons */
-.v9 .install-label { background: var(--imm-accent-hot) text, var(--page); -webkit-text-fill-color: transparent; }
-.v9 .install-back { color: #ff6a3d; font-size: 0.85rem; }
-.v9 .install-back:hover { transform: translate(-4px, -50%); }
-.v9 .install-platform { border: none; border-radius: 0; width: 44px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: var(--imm-accent-hot); color: #fff; }
-
-/* 10. Glass: frosted label and back, frosted pill icons with names */
-.v10 .install-label,
-.v10 .install-back { background: linear-gradient(rgba(97, 218, 251, 0.12), rgba(97, 218, 251, 0.12)), var(--page); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; height: 20px; color: var(--imm-text-strong); }
-.v10 .install-back:hover { background: linear-gradient(rgba(97, 218, 251, 0.35), rgba(97, 218, 251, 0.35)), var(--page); }
-.v10 .install-platform { border-radius: 999px; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); font-size: 16px; }
