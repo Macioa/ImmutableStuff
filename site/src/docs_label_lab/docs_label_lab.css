@@ -220,7 +220,7 @@
   }
 }
 
-/* 11. Combo: DO/CS split tone, each half drifting through its own gradient, a breathing neon
+/* 11. Combo: DO/CS split tone, each half fading within its own colour family, a breathing neon
    glow on the whole word, and the glitch slices on top */
 .dl11 {
   font-size: 1.05rem;
@@ -228,19 +228,21 @@
   filter: drop-shadow(0 0 3px rgba(97, 218, 251, 0.55)) drop-shadow(0 0 8px rgba(255, 69, 0, 0.35));
   animation: dl11-breathe 3s ease-in-out infinite;
 }
-.dl11-do,
-.dl11-cs {
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: dl-drift 6s linear infinite;
-}
+/* Each half keeps to its own colour family (DO cyan, CS orange) and fades as one solid colour,
+   so the halves never match and each shows a single colour at a time */
 .dl11-do {
-  background-image: linear-gradient(90deg, var(--imm-cyan), #b7f0ff, var(--imm-purple), var(--imm-cyan));
+  color: var(--imm-cyan);
+  animation: dl11-do-tone 6s ease-in-out infinite;
 }
 .dl11-cs {
-  background-image: linear-gradient(90deg, var(--imm-orange), #ffb08a, var(--imm-purple), var(--imm-orange));
+  color: var(--imm-orange);
+  animation: dl11-cs-tone 6s ease-in-out infinite;
+}
+@keyframes dl11-do-tone {
+  50% { color: #c4f3ff; }
+}
+@keyframes dl11-cs-tone {
+  50% { color: #ffb08a; }
 }
 .dl11::before,
 .dl11::after {
