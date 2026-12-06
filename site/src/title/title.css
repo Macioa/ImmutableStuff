@@ -1,0 +1,139 @@
+/* Title effects layered over .immutable's rotating gradient (App.css). The wrapper carries the
+   tilt and shadow; every layer breathes in step; echoes sit behind, glitch slices in front. */
+.title-fx {
+  position: relative;
+  isolation: isolate;
+  transform: perspective(500px) rotateX(18deg);
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.6));
+}
+
+.banner:hover .title-fx,
+.banner:focus-visible .title-fx {
+  transform: perspective(500px) rotateX(0deg) scale(1.04);
+}
+
+.title-fx .immutable {
+  margin: 0;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.title-fx .title-fx-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scanlines over the gradient letters */
+.title-fx .title-fx-text::after {
+  content: "Immutable Stack";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(13, 13, 26, 0.55) 2px 3px);
+  background-size: 100% 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+
+.title-fx-layer {
+  position: absolute;
+  inset: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.title-fx-layer.echo {
+  z-index: 0;
+  opacity: 0;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(97, 218, 251, 0.45);
+}
+
+.title-fx-layer.echo.b {
+  -webkit-text-stroke-color: rgba(255, 69, 0, 0.4);
+}
+
+.title-fx-layer.glitch {
+  z-index: 2;
+  opacity: 0.8;
+  clip-path: inset(0 0 100% 0);
+  -webkit-text-fill-color: currentColor;
+}
+
+.title-fx-layer.glitch.a {
+  color: var(--imm-cyan);
+}
+
+.title-fx-layer.glitch.b {
+  color: var(--imm-orange);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title-fx .title-fx-text {
+    animation:
+      move-background 25s ease infinite,
+      title-breathe 6s ease-in-out infinite,
+      title-flicker 5s linear infinite;
+  }
+
+  .title-fx .title-fx-text::after {
+    animation: title-roll 1.2s linear infinite;
+  }
+
+  .title-fx-layer.echo {
+    animation:
+      title-breathe 6s ease-in-out infinite,
+      title-echo 4s ease-in-out infinite;
+  }
+
+  .title-fx-layer.echo.b {
+    animation-delay: 0s, -2s;
+  }
+
+  .title-fx-layer.glitch.a {
+    animation:
+      title-breathe 6s ease-in-out infinite,
+      title-glitch-a 3.5s steps(1) infinite;
+  }
+
+  .title-fx-layer.glitch.b {
+    animation:
+      title-breathe 6s ease-in-out infinite,
+      title-glitch-b 3.5s steps(1) infinite;
+  }
+}
+
+@keyframes title-breathe {
+  0%, 100% { letter-spacing: 0.01em; }
+  50% { letter-spacing: 0.12em; }
+}
+
+@keyframes title-echo {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  50% { transform: translate(6px, 6px); opacity: 1; }
+}
+
+@keyframes title-glitch-a {
+  0%, 88%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  90% { clip-path: inset(10% 0 55% 0); transform: translate(-4px, -1px); }
+  94% { clip-path: inset(60% 0 8% 0); transform: translate(3px, 1px); }
+}
+
+@keyframes title-glitch-b {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  91% { clip-path: inset(40% 0 30% 0); transform: translate(4px, 0); }
+  95% { clip-path: inset(5% 0 75% 0); transform: translate(-3px, 1px); }
+}
+
+@keyframes title-roll {
+  to { background-position: 0 6px; }
+}
+
+@keyframes title-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+  99% { opacity: 0.75; }
+}

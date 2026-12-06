@@ -21,9 +21,9 @@ import { SiteStore } from "./store";
 import { lazy, Suspense } from "react";
 import { DocsMenu } from "./docs/DocsMenu";
 import { Install } from "./install/Install";
-import { TitleLab } from "./title_lab/TitleLab";
 import "./App.css";
 import "./demo/demo.css";
+import { Title } from "./title/Title";
 
 // The account menu brings antd and the auth dialogs; load it after first paint
 const UserMenu = lazy(() =>
@@ -50,7 +50,7 @@ function App() {
               rel="noreferrer"
               className="banner"
             >
-              <h1 className="immutable">Immutable Stack</h1>
+              <Title />
               <span className="logo-overlay-container">
                 <img src={reactLogo} className="logo react" alt="" width={62} height={62} />
                 <img
@@ -69,8 +69,6 @@ function App() {
           <Install />
           <main className="sections">
           </main>
-          {/* Title style picker: remove once one is chosen */}
-          <TitleLab />
         </>
     </Provider>
   );
