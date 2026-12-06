@@ -22,9 +22,11 @@ const menuItems = (root: string) =>
     label: title,
     children: pages.map((page) => ({
       key: page.key,
-      label: <a href={`${root}docs/${page.key}/`}>{page.title}</a>,
+      label: <a href={pageUrl(root, page.key)}>{page.title}</a>,
     })),
   }));
+
+const pageUrl = (root: string, key: string) => `${root}docs/${key}/`;
 
 const sectionOf = (pageKey?: string) =>
   DOC_SECTIONS.find(({ pages }) => pages.some(({ key }) => key === pageKey))?.key ?? "what-why";
@@ -53,12 +55,20 @@ export const DocsMenu = ({ root, current }: { root: string; current?: string }) 
           onClose={() => setOpen(false)}
           width={320}
           className="docs-drawer"
+          // Links stay in the DOM while closed, so crawlers can follow them
+          forceRender
         >
           <Menu
             mode="inline"
             items={menuItems(root)}
             selectedKeys={current ? [current] : []}
             defaultOpenKeys={[sectionOf(current)]}
+            forceSubMenuRender
+            // A click anywhere on the row goes to the page, not only on its text
+            onClick={({ key, domEvent }) =>
+              (domEvent.target as HTMLElement).closest("a") ||
+              window.location.assign(pageUrl(root, key))
+            }
           />
         </Drawer>
       </ConfigProvider>

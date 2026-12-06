@@ -45,3 +45,41 @@
 #root:has(.doc-hero) {
   padding-top: 0;
 }
+
+/* Index of every docs page under the article */
+.doc-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 1rem 0.25rem;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.doc-index h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--imm-muted);
+}
+
+.doc-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-index li + li {
+  margin-top: 0.2rem;
+}
+
+.doc-index a {
+  color: var(--imm-cyan);
+}
+
+/* The menu row's link fills the row */
+.docs-drawer .ant-menu-title-content > a {
+  display: block;
+}

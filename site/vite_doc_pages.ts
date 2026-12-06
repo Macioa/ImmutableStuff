@@ -26,31 +26,35 @@ const esc = (text: string) =>
 
 const describe = (page: DocPage) => page.description ?? page.body ?? `${page.title}: Immutable Stack docs`;
 
-// Crawlable fallback in #root: the page text and links to every other page. React replaces it.
-const staticContent = (page: DocPage) => {
-  const links = DOC_SECTIONS.map(
+type Logos = { react: string; mark: string };
+
+// Crawlable copy of DocPage's markup in #root (same elements and classes, so the built page looks
+// the same before React mounts and replaces it): logo, the page text and links to every page.
+const staticContent = (page: DocPage, logos: Logos) => {
+  const index = DOC_SECTIONS.map(
       ({ title, pages }) =>
-        `<li>${esc(title)}<ul>${pages
+        `<div class="doc-index-section"><h2>${esc(title)}</h2><ul>${pages
           .map((p) => `<li><a href="${ROOT}docs/${p.key}/">${esc(p.title)}</a></li>`)
-          .join("")}</ul></li>`,
+          .join("")}</ul></div>`,
     ).join(""),
     body = page.href
-      ? `<p><a href="${ROOT}${page.href}">${esc(page.title)}</a></p>`
+      ? `<iframe class="doc-frame" src="${ROOT}${page.href}" title="${esc(page.title)}"></iframe><a href="${ROOT}${page.href}" target="_blank" rel="noreferrer">Open in a new tab</a>`
       : `<p>${esc(page.body ?? "")}</p>`;
-  return `<header><a href="${ROOT}">Immutable Stack</a></header><main><article><h1>${esc(page.title)}</h1>${body}</article></main><nav aria-label="Documentation"><ul>${links}</ul></nav>`;
+  return `<header class="hero doc-hero"><a href="${ROOT}" class="banner" aria-label="Immutable Stack home"><span class="logo-overlay-container"><img src="${logos.react}" class="logo react" alt="" width="62" height="62"><img src="${logos.mark}" class="logo phoenix" alt="Immutable Stack logo" width="96" height="96"></span></a></header><main class="sections"><article class="panel doc-page"><h1 class="panel-title">${esc(page.title)}</h1>${body}</article><nav class="doc-index" aria-label="All documentation">${index}</nav></main>`;
 };
 
 const canonical = (siteUrl: string | undefined, key: string) =>
   siteUrl ? `<link rel="canonical" href="${siteUrl.replace(/\/$/, "")}/docs/${key}/" />` : "";
 
-export const renderDocHtml = (template: string, page: DocPage, siteUrl?: string) =>
+// Dev leaves #root empty: its CSS arrives with the scripts, so the copy would flash unstyled
+export const renderDocHtml = (template: string, page: DocPage, siteUrl?: string, logos?: Logos) =>
   template
     .replace(/(href|src)="\.\//g, `$1="${ROOT}`)
     .replaceAll("__DOC_TITLE__", `${esc(page.title)} | Immutable Stack`)
     .replaceAll("__DOC_DESCRIPTION__", esc(describe(page)))
     .replace("<!--doc:canonical-->", canonical(siteUrl, page.key))
     .replace("__DOC_KEY__", page.key)
-    .replace("<!--doc:content-->", staticContent(page));
+    .replace("<!--doc:content-->", logos ? staticContent(page, logos) : "");
 
 const sitemap = (siteUrl: string) => {
   const base = siteUrl.replace(/\/$/, ""),
@@ -65,6 +69,7 @@ ${urls.map((url) => `  <url><loc>${base}${url}</loc></url>`).join("\n")}
 export const docPages = (): Plugin => {
   const siteUrl = process.env.SITE_URL;
   let outDir = "dist";
+  const logos: Logos = { react: "", mark: "" };
   return {
     name: "immutable-doc-pages",
     configResolved: (config) => {
@@ -82,6 +87,12 @@ export const docPages = (): Plugin => {
         res.setHeader("Content-Type", "text/html").end(html);
       });
     },
+    // The built logo files, for the static copy's <img> tags
+    generateBundle: (_options, bundle) => {
+      const named = (pattern: RegExp) => Object.keys(bundle).find((file) => pattern.test(file)) ?? "";
+      logos.react = `${ROOT}${named(/react-[\w-]+\.svg$/)}`;
+      logos.mark = `${ROOT}${named(/logo3-[\w-]+\.webp$/)}`;
+    },
     closeBundle: () => {
       const built = path.join(outDir, "docs.html");
       if (!existsSync(built)) return;
@@ -89,7 +100,7 @@ export const docPages = (): Plugin => {
       DOC_SECTIONS.flatMap(({ pages }) => pages).forEach((page) => {
         const dir = path.join(outDir, "docs", page.key);
         mkdirSync(dir, { recursive: true });
-        writeFileSync(path.join(dir, "index.html"), renderDocHtml(template, page, siteUrl));
+        writeFileSync(path.join(dir, "index.html"), renderDocHtml(template, page, siteUrl, logos));
       });
       rmSync(built);
       if (!siteUrl) return;

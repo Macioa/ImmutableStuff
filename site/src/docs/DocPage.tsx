@@ -13,11 +13,29 @@ import immutablelogo from "../assets/logo3.webp";
 import "@components/styles.css";
 import "../App.css";
 import { DocsMenu } from "./DocsMenu";
-import { findPage } from "./sections";
+import { DOC_SECTIONS, findPage } from "./sections";
 import "./docs.css";
 
 // Docs pages are served from docs/<key>/, two folders below the site root
 const ROOT = "../../";
+
+// Every docs page, linked: plain links for readers and crawlers alike
+const DocIndex = () => (
+  <nav className="doc-index" aria-label="All documentation">
+    {DOC_SECTIONS.map(({ key, title, pages }) => (
+      <div key={key} className="doc-index-section">
+        <h2>{title}</h2>
+        <ul>
+          {pages.map((page) => (
+            <li key={page.key}>
+              <a href={`${ROOT}docs/${page.key}/`}>{page.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+);
 
 export const DocPage = ({ pageKey }: { pageKey: string }) => {
   const page = findPage(pageKey);
@@ -53,6 +71,7 @@ export const DocPage = ({ pageKey }: { pageKey: string }) => {
             <p>{page?.body ?? <a href={ROOT}>Back to the home page</a>}</p>
           )}
         </article>
+        <DocIndex />
       </main>
     </>
   );
