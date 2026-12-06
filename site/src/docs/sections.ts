@@ -1,6 +1,7 @@
 /**
  * The documentation outline shown in the docs flyout. Add a section or page here and it shows up
- * in the menu; a page with `href` opens that file, the rest show their `body` text.
+ * in the menu and gets its own page at /docs/<key>/; a page with `href` frames that file, the rest
+ * show their `body` text.
  *
  * @module docs/sections
  * @example
@@ -13,7 +14,10 @@
 export type DocPage = {
   key: string;
   title: string;
+  /** Meta description; falls back to body. */
+  description?: string;
   body?: string;
+  /** Path from the site root to a generated HTML file shown in a frame. */
   href?: string;
 };
 
@@ -24,8 +28,6 @@ export type DocSection = {
 };
 
 const placeholder = (topic: string) => `${topic}: coming soon. This page is a placeholder.`;
-
-const BASE = import.meta.env.BASE_URL;
 
 export const DOC_SECTIONS: DocSection[] = [
   {
@@ -71,8 +73,8 @@ export const DOC_SECTIONS: DocSection[] = [
     key: "module-docs",
     title: "Module Docs",
     pages: [
-      { key: "internal", title: "Internal Modules", href: `${BASE}module-docs/internal/index.html` },
-      { key: "project", title: "Project Modules", href: `${BASE}module-docs/project/landing.html` },
+      { key: "internal", title: "Internal Modules", href: "module-docs/internal/index.html" },
+      { key: "project", title: "Project Modules", href: "module-docs/project/landing.html" },
     ],
   },
 ];

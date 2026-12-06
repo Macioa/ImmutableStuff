@@ -1,11 +1,12 @@
 /**
  * The documentation button, pinned top-left to mirror the account button, and its flyout: every
- * section from sections.ts as an expandable group. Picking a page hands its key to onSelect.
+ * section from sections.ts as an expandable group, each page a real link to /docs/<key>/.
+ * `root` is the path from the current page back to the site root.
  *
  * @module docs/DocsMenu
  * @example
  * ```tsx
- * <DocsMenu onSelect={(key) => setPage(key)} />
+ * <DocsMenu root="../../" current="why" />
  * ```
  */
 import { useState } from "react";
@@ -15,15 +16,21 @@ import { authTheme } from "@components/auth/AuthModal";
 import { DOC_SECTIONS } from "./sections";
 import "./docs.css";
 
-const MENU_ITEMS = DOC_SECTIONS.map(({ key, title, pages }) => ({
-  key,
-  label: title,
-  children: pages.map((page) => ({ key: page.key, label: page.title })),
-}));
+const menuItems = (root: string) =>
+  DOC_SECTIONS.map(({ key, title, pages }) => ({
+    key,
+    label: title,
+    children: pages.map((page) => ({
+      key: page.key,
+      label: <a href={`${root}docs/${page.key}/`}>{page.title}</a>,
+    })),
+  }));
 
-export const DocsMenu = ({ onSelect }: { onSelect: (key: string) => void }) => {
-  const [open, setOpen] = useState(false),
-    pick = ({ key }: { key: string }) => (onSelect(key), setOpen(false));
+const sectionOf = (pageKey?: string) =>
+  DOC_SECTIONS.find(({ pages }) => pages.some(({ key }) => key === pageKey))?.key ?? "what-why";
+
+export const DocsMenu = ({ root, current }: { root: string; current?: string }) => {
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="docs-menu">
@@ -47,7 +54,12 @@ export const DocsMenu = ({ onSelect }: { onSelect: (key: string) => void }) => {
           width={320}
           className="docs-drawer"
         >
-          <Menu mode="inline" items={MENU_ITEMS} onClick={pick} defaultOpenKeys={["what-why"]} />
+          <Menu
+            mode="inline"
+            items={menuItems(root)}
+            selectedKeys={current ? [current] : []}
+            defaultOpenKeys={[sectionOf(current)]}
+          />
         </Drawer>
       </ConfigProvider>
     </div>

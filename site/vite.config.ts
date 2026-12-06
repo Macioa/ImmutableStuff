@@ -2,6 +2,7 @@ import path from "path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { brotliAssets } from "./vite_brotli.ts";
+import { docPages } from "./vite_doc_pages.ts";
 
 const src = (dir: string) => path.resolve(import.meta.dirname, "src", dir);
 
@@ -9,7 +10,13 @@ const src = (dir: string) => path.resolve(import.meta.dirname, "src", dir);
 export default defineConfig({
   base: "./",
   server: { port: 5180 },
-  plugins: [react(), brotliAssets()],
+  plugins: [react(), brotliAssets(), docPages()],
+  // Docs pages share one template; vite_doc_pages.ts writes docs/<key>/index.html from it
+  build: {
+    rollupOptions: {
+      input: { main: path.resolve(import.meta.dirname, "index.html"), docs: path.resolve(import.meta.dirname, "docs.html") },
+    },
+  },
   resolve: {
     alias: {
       "@utils": src("lib/utils"),

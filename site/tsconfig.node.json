@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vite_brotli.ts"]
+  "include": ["vite.config.ts", "vite_brotli.ts", "vite_doc_pages.ts", "src/docs/sections.ts"]
 }

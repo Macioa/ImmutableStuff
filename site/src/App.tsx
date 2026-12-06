@@ -18,9 +18,8 @@ import "@components/styles.css";
 import { Provider } from "react-redux";
 import { SiteStore } from "./store";
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import { DocsMenu } from "./docs/DocsMenu";
-import { DocViewer } from "./docs/DocViewer";
 import { Install } from "./install/Install";
 import "./App.css";
 import "./demo/demo.css";
@@ -30,26 +29,15 @@ const UserMenu = lazy(() =>
   import("@components/UserMenu").then(({ UserMenu }) => ({ default: UserMenu })),
 );
 
-// Each docs page has a URL: #/docs/<page key>
-const pageFromHash = () => window.location.hash.match(/^#\/docs\/([\w-]+)/)?.[1] ?? null;
-const openPage = (key: string | null) => {
-  window.location.hash = key ? `/docs/${key}` : "";
-};
+// Old #/docs/<key> links move to the page's own URL
+const legacyDocKey = window.location.hash.match(/^#\/docs\/([\w-]+)/)?.[1];
+if (legacyDocKey) window.location.replace(`./docs/${legacyDocKey}/`);
 
 // Feature panels go in <main>: <section className="panel"> with an <h2 className="panel-title">
 function App() {
-  const [page, setPage] = useState<string | null>(pageFromHash);
-  useEffect(() => {
-    const sync = () => setPage(pageFromHash());
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
-  useEffect(() => {
-    if (page) document.querySelector(".doc-viewer")?.scrollIntoView({ behavior: "smooth" });
-  }, [page]);
   return (
     <Provider store={SiteStore}>
-        <DocsMenu onSelect={openPage} />
+        <DocsMenu root="./" />
         <Suspense fallback={<span className="user-menu user-menu-placeholder" />}>
           <UserMenu />
         </Suspense>
@@ -79,7 +67,6 @@ function App() {
           <Evolution />
           <Install />
           <main className="sections">
-            {page && <DocViewer pageKey={page} onClose={() => openPage(null)} />}
           </main>
         </>
     </Provider>
