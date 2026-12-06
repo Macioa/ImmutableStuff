@@ -9,7 +9,19 @@
  * ```
  */
 import { useState } from "react";
-import { AppleFilled, CheckOutlined, CopyOutlined, RollbackOutlined, WindowsFilled } from "@ant-design/icons";
+import {
+  AppleFilled,
+  AppleOutlined,
+  ArrowLeftOutlined,
+  CheckOutlined,
+  CloseOutlined,
+  CopyOutlined,
+  LeftOutlined,
+  RollbackOutlined,
+  UndoOutlined,
+  WindowsFilled,
+  WindowsOutlined,
+} from "@ant-design/icons";
 import "./install.css";
 
 const RAW = "https://raw.githubusercontent.com/Macioa/imm_stack_install/main";
@@ -24,6 +36,8 @@ const PLATFORMS = [
   {
     key: "windows",
     label: "Windows",
+    abbr: "WIN",
+    outline: <WindowsOutlined />,
     icon: <WindowsFilled />,
     shell: "PowerShell",
     command: `irm ${RAW}/install.ps1 | iex`,
@@ -31,6 +45,8 @@ const PLATFORMS = [
   {
     key: "mac",
     label: "macOS",
+    abbr: "MAC",
+    outline: <AppleOutlined />,
     icon: <AppleFilled />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
@@ -38,6 +54,8 @@ const PLATFORMS = [
   {
     key: "linux",
     label: "Linux",
+    abbr: "LNX",
+    outline: <LinuxIcon />,
     icon: <LinuxIcon />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
@@ -61,16 +79,53 @@ const CopyLine = ({ command }: { command: string }) => {
   );
 };
 
-export const Install = () => {
+type Glyph = "icon" | "outline" | "abbr" | "both";
+
+/** Style candidates for the picker: label text, back button content and OS glyph per variant. */
+const VARIANTS: { label: string; back: React.ReactNode; glyph: Glyph }[] = [
+  { label: "Install", back: <><ArrowLeftOutlined /> Back</>, glyph: "outline" },
+  { label: "Install", back: <LeftOutlined />, glyph: "icon" },
+  { label: "Install", back: <>&larr; back</>, glyph: "abbr" },
+  { label: "Install", back: <CloseOutlined />, glyph: "icon" },
+  { label: "> install_", back: "[esc]", glyph: "abbr" },
+  { label: "Install", back: <UndoOutlined />, glyph: "outline" },
+  { label: "Install", back: <RollbackOutlined />, glyph: "icon" },
+  { label: "Install", back: <><LeftOutlined /> OS</>, glyph: "both" },
+  { label: "Install", back: <ArrowLeftOutlined />, glyph: "icon" },
+  { label: "Install", back: <UndoOutlined />, glyph: "both" },
+];
+
+export const VARIANT_COUNT = VARIANTS.length;
+
+const glyphFor = (glyph: Glyph, { icon, outline, abbr }: (typeof PLATFORMS)[number]) => {
+  switch (glyph) {
+    case "outline":
+      return outline;
+    case "abbr":
+      return <span className="install-abbr">{abbr}</span>;
+    case "both":
+      return (
+        <>
+          {icon}
+          <span className="install-abbr">{abbr}</span>
+        </>
+      );
+    default:
+      return icon;
+  }
+};
+
+export const Install = ({ variant = 1 }: { variant?: number } = {}) => {
   const [open, setOpen] = useState<string | null>(null),
-    selected = PLATFORMS.find(({ key }) => key === open);
+    selected = PLATFORMS.find(({ key }) => key === open),
+    style = VARIANTS[variant - 1] ?? VARIANTS[0];
 
   return (
-    <section className="install" id="install">
-      <span className="install-chip install-label">Install</span>
+    <section className={`install v${variant}`} id={variant === 1 ? "install" : undefined}>
+      <span className="install-label">{style.label}</span>
       {selected && (
-        <button type="button" className="install-chip install-back" aria-label="Back" onClick={() => setOpen(null)}>
-          <RollbackOutlined />
+        <button type="button" className="install-back" aria-label="Back" onClick={() => setOpen(null)}>
+          {style.back}
         </button>
       )}
       <div className="panel install-frame">
@@ -78,16 +133,16 @@ export const Install = () => {
           <CopyLine command={selected.command} />
         ) : (
           <div className="install-platforms">
-            {PLATFORMS.map(({ key, label, icon }) => (
+            {PLATFORMS.map((platform) => (
               <button
-                key={key}
+                key={platform.key}
                 type="button"
                 className="install-platform"
-                aria-label={label}
-                title={label}
-                onClick={() => setOpen(key)}
+                aria-label={platform.label}
+                title={platform.label}
+                onClick={() => setOpen(platform.key)}
               >
-                {icon}
+                {glyphFor(style.glyph, platform)}
               </button>
             ))}
           </div>
