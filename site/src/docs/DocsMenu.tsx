@@ -36,6 +36,9 @@ export const DocsMenu = ({ onSelect }: { onSelect: (key: string) => void }) => {
         >
           <Avatar icon={<BookOutlined />} className="user-menu-avatar signed-in" size="large" />
         </button>
+        <button type="button" className="docs-label" onClick={() => setOpen(true)}>
+          Docs
+        </button>
         <Drawer
           title="Documentation"
           placement="left"

@@ -101,6 +101,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({ visible, onCancel }) => 
             <>
               <Form
                 form={form}
+                // DEMO ONLY: fields are locked to sample values
+                initialValues={{ email: "demo@immutablestack.dev", password: "demo-password" }}
                 name="login"
                 onFinish={handleEmailLogin}
                 layout="vertical"
@@ -113,14 +115,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({ visible, onCancel }) => 
                     { type: "email", message: "Please enter a valid email!" },
                   ]}
                 >
-                  <Input prefix={<UserOutlined />} placeholder="Email" size="large" />
+                  <Input disabled prefix={<UserOutlined />} placeholder="Email" size="large" />
                 </Form.Item>
 
                 <Form.Item
                   name="password"
                   rules={[{ required: true, message: "Please input your password!" }]}
                 >
-                  <Input.Password prefix={<LockOutlined />} placeholder="Password" size="large" />
+                  <Input.Password disabled prefix={<LockOutlined />} placeholder="Password" size="large" />
                 </Form.Item>
 
                 <Form.Item>

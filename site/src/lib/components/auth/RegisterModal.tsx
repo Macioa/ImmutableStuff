@@ -146,6 +146,8 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
       ) : (
         <Form
           form={form}
+          // DEMO ONLY: fields are locked to sample values
+          initialValues={{ email: "demo@immutablestack.dev", password: "demo-password-123", password_confirmation: "demo-password-123" }}
           name="register"
           onFinish={handleEmailRegister}
           layout="vertical"
@@ -158,7 +160,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
               { type: "email", message: "Please enter a valid email!" },
             ]}
           >
-            <Input prefix={<UserOutlined />} placeholder="Email" size="large" />
+            <Input disabled prefix={<UserOutlined />} placeholder="Email" size="large" />
           </Form.Item>
 
           <Form.Item
@@ -168,7 +170,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
               { min: 6, message: "Password must be at least 6 characters!" },
             ]}
           >
-            <Input.Password prefix={<LockOutlined />} placeholder="Password" size="large" />
+            <Input.Password disabled prefix={<LockOutlined />} placeholder="Password" size="large" />
           </Form.Item>
 
           <Form.Item
@@ -186,7 +188,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
               }),
             ]}
           >
-            <Input.Password prefix={<LockOutlined />} placeholder="Confirm Password" size="large" />
+            <Input.Password disabled prefix={<LockOutlined />} placeholder="Confirm Password" size="large" />
           </Form.Item>
 
           <Form.Item>
