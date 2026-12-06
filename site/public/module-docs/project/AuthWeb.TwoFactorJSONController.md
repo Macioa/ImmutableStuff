@@ -1,0 +1,16 @@
+# `AuthWeb.TwoFactorJSONController`
+
+Finishes a password sign-in that needs a second factor.
+
+## Examples
+
+    post("/users/log_in/two_factor", TwoFactorJSONController, :create)
+    post("/users/log_in/two_factor/email", TwoFactorJSONController, :send_code)
+
+# `create`
+
+# `send_code`
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

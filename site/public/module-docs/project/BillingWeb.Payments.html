@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Docsite2 v0.1.0">
+
+
+    <title>BillingWeb.Payments — Docsite2 v0.1.0</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-F34D0072.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+      <div>
+        <a href="readme.html" class="sidebar-projectName" translate="no">
+Docsite2
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v0.1.0
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Docsite2</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">BillingWeb.<wbr />Payments</span> 
+      <small class="app-vsn" translate="no">(Docsite2 v0.1.0)</small>
+
+    </h1>
+
+<a href="BillingWeb.Payments.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Plans, subscriptions, purchases and payments, per billing account.</p><p>Each auth account has at most one billing account (created on first use). The account tree is
+read from auth, never copied:</p><ul><li>a plan with no billing account is offered to every account; an account's own plan is offered
+to it and every subaccount below it;</li><li>a subscription or purchase covers the account that holds it, and its subaccounts too when its
+plan's coverage is &quot;subtree&quot;;</li><li>the master (root) account is the tenant mishka_pay sees, so keys and webhooks are per master.</li></ul><p>A user may buy for, or add plans to, an account they own or that sits below one they own.
+Provider state is read back, never trusted from a webhook (mishka_pay's rule).</p><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="nc">BillingWeb.Payments</span><span class="o">.</span><span class="n">list_subscription_plans</span><span class="p" data-group-id="group-1">(</span><span class="n">account_id</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">BillingWeb.Payments</span><span class="o">.</span><span class="n">entitlements</span><span class="p" data-group-id="group-2">(</span><span class="n">account_id</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="nc">BillingWeb.Payments</span><span class="o">.</span><span class="n">checkout</span><span class="p" data-group-id="group-3">(</span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">%{</span><span class="s">&quot;kind&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;subscription&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;plan_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">plan_id</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;account_id&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">account_id</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span></code></pre>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#account_chain/1" data-no-tooltip="" translate="no">account_chain(account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The account and its ancestors, nearest first</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#account_id/1" data-no-tooltip="" translate="no">account_id(billing_account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The auth account a billing account belongs to</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#active_subscriptions/1" data-no-tooltip="" translate="no">active_subscriptions(account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Subscriptions that give the account access now: held by the account, or by an ancestor whose
+plan covers its subtree. Active or trialing, as mishka_pay's Subscribed check counts them; a
+trial counts until trial_end.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#billing_account!/1" data-no-tooltip="" translate="no">billing_account!(account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The account's billing account, created from the auth account on first use</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#can_manage?/2" data-no-tooltip="" translate="no">can_manage?(user, account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>true when the user owns the account or one of its ancestors</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#cancel_subscription/1" data-no-tooltip="" translate="no">cancel_subscription(subscription)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Cancels a subscription at its provider and stores the status it answers</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#checkout/2" data-no-tooltip="" translate="no">checkout(user, params)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Opens a checkout for a plan: records a pending subscription or purchase and its payment, asks
+the gateway for the provider's page and stores where to send the buyer.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create_plan/3" data-no-tooltip="" translate="no">create_plan(kind, account_id, attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Adds a plan for an account (offered to it and its subaccounts), or for everyone when account_id is nil</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#entitlements/1" data-no-tooltip="" translate="no">entitlements(account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Everything that covers the account now</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_payment/1" data-no-tooltip="" translate="no">get_payment(id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_plan/2" data-no-tooltip="" translate="no">get_plan(kind, id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_payments/1" data-no-tooltip="" translate="no">list_payments(account_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_purchase_plans/1" data-no-tooltip="" translate="no">list_purchase_plans(account_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_subscription_plans/1" data-no-tooltip="" translate="no">list_subscription_plans(account_id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#offered_plan/3" data-no-tooltip="" translate="no">offered_plan(kind, id, account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The plan when the account may buy it: global, or held by the account or an ancestor</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#purchases/1" data-no-tooltip="" translate="no">purchases(account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Paid purchases that cover the account: its own, or an ancestor's with subtree coverage</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#refund/1" data-no-tooltip="" translate="no">refund(payment)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Refunds a paid payment through its provider; a refunded purchase no longer covers anything</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sync_payment/1" data-no-tooltip="" translate="no">sync_payment(payment)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads a payment's checkout again and stores what it reports, on the payment and what it paid for</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sync_provider_ids/2" data-no-tooltip="" translate="no">sync_provider_ids(provider, ids)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Syncs every payment and subscription a webhook's ids (checkout, payment or subscription) point at</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#sync_subscription/2" data-no-tooltip="" translate="no">sync_subscription(subscription, tenant)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Reads a subscription again from its provider and stores its status and periods</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#tenant/1" data-no-tooltip="" translate="no">tenant(account_id)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>The master (root) account id, the tenant payment keys belong to</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="account_chain/1">
+
+  <div class="detail-header">
+    <a href="#account_chain/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">account_chain(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The account and its ancestors, nearest first</p>
+  </section>
+</section>
+<section class="detail" id="account_id/1">
+
+  <div class="detail-header">
+    <a href="#account_id/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">account_id(billing_account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The auth account a billing account belongs to</p>
+  </section>
+</section>
+<section class="detail" id="active_subscriptions/1">
+
+  <div class="detail-header">
+    <a href="#active_subscriptions/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">active_subscriptions(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Subscriptions that give the account access now: held by the account, or by an ancestor whose
+plan covers its subtree. Active or trialing, as mishka_pay's Subscribed check counts them; a
+trial counts until trial_end.</p>
+  </section>
+</section>
+<section class="detail" id="billing_account!/1">
+
+  <div class="detail-header">
+    <a href="#billing_account!/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">billing_account!(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The account's billing account, created from the auth account on first use</p>
+  </section>
+</section>
+<section class="detail" id="can_manage?/2">
+
+  <div class="detail-header">
+    <a href="#can_manage?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">can_manage?(user, account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>true when the user owns the account or one of its ancestors</p>
+  </section>
+</section>
+<section class="detail" id="cancel_subscription/1">
+
+  <div class="detail-header">
+    <a href="#cancel_subscription/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">cancel_subscription(subscription)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Cancels a subscription at its provider and stores the status it answers</p>
+  </section>
+</section>
+<section class="detail" id="checkout/2">
+
+  <div class="detail-header">
+    <a href="#checkout/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">checkout(user, params)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Opens a checkout for a plan: records a pending subscription or purchase and its payment, asks
+the gateway for the provider's page and stores where to send the buyer.</p>
+  </section>
+</section>
+<section class="detail" id="create_plan/3">
+
+  <div class="detail-header">
+    <a href="#create_plan/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create_plan(kind, account_id, attrs)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Adds a plan for an account (offered to it and its subaccounts), or for everyone when account_id is nil</p>
+  </section>
+</section>
+<section class="detail" id="entitlements/1">
+
+  <div class="detail-header">
+    <a href="#entitlements/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">entitlements(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Everything that covers the account now</p>
+  </section>
+</section>
+<section class="detail" id="get_payment/1">
+
+  <div class="detail-header">
+    <a href="#get_payment/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_payment(id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_plan/2">
+
+  <div class="detail-header">
+    <a href="#get_plan/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_plan(kind, id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="list_payments/1">
+
+  <div class="detail-header">
+    <a href="#list_payments/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_payments(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="list_purchase_plans/1">
+
+  <div class="detail-header">
+    <a href="#list_purchase_plans/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_purchase_plans(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="list_subscription_plans/1">
+
+  <div class="detail-header">
+    <a href="#list_subscription_plans/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_subscription_plans(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="offered_plan/3">
+
+  <div class="detail-header">
+    <a href="#offered_plan/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">offered_plan(kind, id, account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The plan when the account may buy it: global, or held by the account or an ancestor</p>
+  </section>
+</section>
+<section class="detail" id="purchases/1">
+
+  <div class="detail-header">
+    <a href="#purchases/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">purchases(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Paid purchases that cover the account: its own, or an ancestor's with subtree coverage</p>
+  </section>
+</section>
+<section class="detail" id="refund/1">
+
+  <div class="detail-header">
+    <a href="#refund/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">refund(payment)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Refunds a paid payment through its provider; a refunded purchase no longer covers anything</p>
+  </section>
+</section>
+<section class="detail" id="sync_payment/1">
+
+  <div class="detail-header">
+    <a href="#sync_payment/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sync_payment(payment)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads a payment's checkout again and stores what it reports, on the payment and what it paid for</p>
+  </section>
+</section>
+<section class="detail" id="sync_provider_ids/2">
+
+  <div class="detail-header">
+    <a href="#sync_provider_ids/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sync_provider_ids(provider, ids)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Syncs every payment and subscription a webhook's ids (checkout, payment or subscription) point at</p>
+  </section>
+</section>
+<section class="detail" id="sync_subscription/2">
+
+  <div class="detail-header">
+    <a href="#sync_subscription/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">sync_subscription(subscription, tenant)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Reads a subscription again from its provider and stores its status and periods</p>
+  </section>
+</section>
+<section class="detail" id="tenant/1">
+
+  <div class="detail-header">
+    <a href="#tenant/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">tenant(account_id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>The master (root) account id, the tenant payment keys belong to</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Docsite2.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

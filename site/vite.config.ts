@@ -1,0 +1,23 @@
+import path from "path";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { brotliAssets } from "./vite_brotli.ts";
+
+const src = (dir: string) => path.resolve(import.meta.dirname, "src", dir);
+
+// Relative base so the build works from any folder or GitHub Pages path
+export default defineConfig({
+  base: "./",
+  server: { port: 5180 },
+  plugins: [react(), brotliAssets()],
+  resolve: {
+    alias: {
+      "@utils": src("lib/utils"),
+      "@state": src("lib/state"),
+      "@requests": src("lib/requests"),
+      "@components": src("lib/components"),
+      // DEMO ONLY: fake passkey ceremonies instead of WebAuthn
+      ithibati: src("demo/ithibati.ts"),
+    },
+  },
+});

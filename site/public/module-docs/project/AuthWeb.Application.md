@@ -1,0 +1,12 @@
+# `AuthWeb.Application`
+
+Starts the API app: its telemetry and endpoint.
+
+## Examples
+
+    # Started by OTP from the API app's mix.exs (mod: {AuthWeb.Application, []})
+    Supervisor.which_children(AuthWeb.Supervisor)
+
+---
+
+*Consult [api-reference.md](api-reference.md) for complete listing*

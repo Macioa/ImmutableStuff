@@ -1,0 +1,65 @@
+.account-modal .ant-modal-body {
+  padding: 0;
+}
+
+.account-layout {
+  display: flex;
+  min-height: 460px;
+}
+
+.account-nav.ant-menu-inline {
+  width: 220px;
+  flex-shrink: 0;
+  background: transparent;
+  border-inline-end: 1px solid var(--imm-line) !important;
+}
+
+.account-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 8px 8px 28px;
+}
+
+.account-panel-header {
+  margin-bottom: 16px;
+}
+
+.account-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.account-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.account-codes {
+  margin: 16px 0;
+  padding: 16px 18px 4px;
+  border: 1px solid var(--imm-line);
+  border-radius: var(--imm-radius);
+  background: var(--imm-surface-sunken);
+}
+
+@media (max-width: 640px) {
+  .account-layout {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .account-nav.ant-menu-inline {
+    width: 100%;
+    border-inline-end: none !important;
+    border-bottom: 1px solid var(--imm-line);
+  }
+
+  .account-panel {
+    padding: 16px 0 0;
+  }
+}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="Docsite2 v0.1.0">
+
+
+    <title>AuthWeb.Accounts.User — Docsite2 v0.1.0</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-F34D0072.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+      <div>
+        <a href="readme.html" class="sidebar-projectName" translate="no">
+Docsite2
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v0.1.0
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of Docsite2</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">AuthWeb.<wbr />Accounts.<wbr />User</span> 
+      <small class="app-vsn" translate="no">(Docsite2 v0.1.0)</small>
+
+    </h1>
+
+<a href="AuthWeb.Accounts.User.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>Ecto schema for a user (through Ithibati): email, hashed password, confirmation and the
+changesets for registering and changing them.</p><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">%</span><span class="nc" data-group-id="group-1">AuthWeb.Accounts.User</span><span class="p" data-group-id="group-1">{</span><span class="p" data-group-id="group-1">}</span><span class="w">
+</span><span class="o">|&gt;</span><span class="w"> </span><span class="nc">AuthWeb.Accounts.User</span><span class="o">.</span><span class="n">registration_changeset</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">%{</span><span class="ss">email</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ada@example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">password</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;a long password&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span><span class="w">
+</span><span class="nc">AuthWeb.Accounts.User</span><span class="o">.</span><span class="n">valid_password?</span><span class="p" data-group-id="group-4">(</span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a long password&quot;</span><span class="p" data-group-id="group-4">)</span></code></pre>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-types summary">
+  <h3>
+    <a href="#types">Types</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#t:t/0" data-no-tooltip="" translate="no">t()</a>
+
+      </div>
+
+    </div>
+
+</div>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#__ithibati__/1" data-no-tooltip="" translate="no">__ithibati__(atom)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns metadata declared by <code class="inline">use Ithibati.Schema.User</code>.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#confirm_changeset/1" data-no-tooltip="" translate="no">confirm_changeset(user)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Confirms the account by setting confirmed_at.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#email_changeset/3" data-no-tooltip="" translate="no">email_changeset(user, attrs, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A user changeset for changing the email.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#identifier_changeset/2" data-no-tooltip="" translate="no">identifier_changeset(account_or_changeset, attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns a changeset with the account identifier cast, normalized and validated.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#passkey_display_name/1" data-no-tooltip="" translate="no">passkey_display_name(account)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the display name for passkey registration, or <code class="inline">nil</code> to use the identifier.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#password_changeset/3" data-no-tooltip="" translate="no">password_changeset(user, attrs, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A user changeset for changing the password.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#registration_changeset/3" data-no-tooltip="" translate="no">registration_changeset(user, attrs, opts \\ [])</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>A user changeset for registration.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#valid_password?/2" data-no-tooltip="" translate="no">valid_password?(arg1, password)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Verifies the password.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#validate_current_password/2" data-no-tooltip="" translate="no">validate_current_password(changeset, password)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Validates the current password otherwise adds an error to the changeset.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="types" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#types">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Types</span>
+    </h2>
+
+    <div class="types-list">
+<section class="detail" id="t:t/0">
+
+  <div class="detail-header">
+    <a href="#t:t/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">t()</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+      <div class="specs">
+
+          <pre translate="no"><span class="attribute">@type</span> t() :: %AuthWeb.Accounts.User{
+  __meta__: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(),
+  access_entries: [<a href="AuthWeb.Accounts.UserAccess.html#t:t/0">AuthWeb.Accounts.UserAccess.t</a>()] | nil,
+  access_tags: [<a href="https://elixir.hexdocs.pm/typespecs.html#basic-types">map</a>()] | nil,
+  accounts: [<a href="AuthWeb.Accounts.Account.html#t:t/0">AuthWeb.Accounts.Account.t</a>()] | nil,
+  confirmed_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
+  current_password: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(),
+  email: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+  email_otp_enabled_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
+  hashed_password: <a href="https://elixir.hexdocs.pm/String.html#t:t/0">String.t</a>() | nil,
+  id: <a href="https://ecto.hexdocs.pm/3.14.3/Ecto.UUID.html#t:t/0">Ecto.UUID.t</a>() | nil,
+  inserted_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
+  passkeys: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(),
+  password: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(),
+  recovery_codes: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(),
+  sessions: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">term</a>(),
+  totp_enabled_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
+  totp_last_used_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil,
+  totp_secret: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">binary</a>() | nil,
+  two_factor_enabled: <a href="https://elixir.hexdocs.pm/typespecs.html#built-in-types">boolean</a>(),
+  updated_at: <a href="https://elixir.hexdocs.pm/DateTime.html#t:t/0">DateTime.t</a>() | nil
+}</pre>
+
+      </div>
+
+
+  </section>
+</section>
+
+    </div>
+  </section>
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="__ithibati__/1">
+
+  <div class="detail-header">
+    <a href="#__ithibati__/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">__ithibati__(atom)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns metadata declared by <code class="inline">use Ithibati.Schema.User</code>.</p><ul><li><code class="inline">:identifier</code> — the identifier field name.</li><li><code class="inline">:constraint</code> — the configured identifier-index name, or <code class="inline">nil</code> for Ecto's default name.</li><li><code class="inline">:unique_index</code> — whether Ithibati should create that index.</li></ul><p>A named index can be managed by Ithibati or by the application; <code class="inline">:constraint</code> does not select
+which one manages it.</p>
+  </section>
+</section>
+<section class="detail" id="confirm_changeset/1">
+
+  <div class="detail-header">
+    <a href="#confirm_changeset/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">confirm_changeset(user)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Confirms the account by setting confirmed_at.</p>
+  </section>
+</section>
+<section class="detail" id="email_changeset/3">
+
+    <span id="email_changeset/2"></span>
+
+  <div class="detail-header">
+    <a href="#email_changeset/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">email_changeset(user, attrs, opts \\ [])</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A user changeset for changing the email.</p><p>It requires the email to change otherwise an error is added.</p>
+  </section>
+</section>
+<section class="detail" id="identifier_changeset/2">
+
+  <div class="detail-header">
+    <a href="#identifier_changeset/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">identifier_changeset(account_or_changeset, attrs)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns a changeset with the account identifier cast, normalized and validated.</p><p>Accepts a struct or changeset and an attributes map. Validation requires the identifier,
+checks the configured regex when present, and limits it to 254 graphemes. The changeset
+also declares the identifier's unique constraint; the database enforces it on insert or update.</p><p>Compose this into the application's changeset before validating additional fields.</p>
+  </section>
+</section>
+<section class="detail" id="passkey_display_name/1">
+
+  <div class="detail-header">
+    <a href="#passkey_display_name/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">passkey_display_name(account)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the display name for passkey registration, or <code class="inline">nil</code> to use the identifier.</p><p>Override this function when the application has a separate display field:</p><pre><code class="makeup elixir" translate="no"><span class="kd">def</span><span class="w"> </span><span class="nf">passkey_display_name</span><span class="p" data-group-id="group-1">(</span><span class="n">account</span><span class="p" data-group-id="group-1">)</span><span class="p">,</span><span class="w"> </span><span class="ss">do</span><span class="p">:</span><span class="w"> </span><span class="n">account</span><span class="o">.</span><span class="n">name</span></code></pre><p>A <code class="inline">nil</code> result falls back to the identifier in <a href="https://ithibati.hexdocs.pm/0.11.0/Ithibati.Schema.User.html#credential_user/1"><code class="inline">Ithibati.Schema.User.credential_user/1</code></a>.</p>
+  </section>
+</section>
+<section class="detail" id="password_changeset/3">
+
+    <span id="password_changeset/2"></span>
+
+  <div class="detail-header">
+    <a href="#password_changeset/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">password_changeset(user, attrs, opts \\ [])</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A user changeset for changing the password.</p><h2 id="password_changeset/3-options" class="section-heading"><a href="#password_changeset/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li>:hash_password - Hashes the password so it can be stored securely
+in the database and ensures the password field is cleared to prevent
+leaks in the logs. If password hashing is not needed and clearing the
+password field is not desired (like when using this changeset for
+validations on a LiveView form), this option can be set to false.
+Defaults to true.</li></ul>
+  </section>
+</section>
+<section class="detail" id="registration_changeset/3">
+
+    <span id="registration_changeset/2"></span>
+
+  <div class="detail-header">
+    <a href="#registration_changeset/3" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">registration_changeset(user, attrs, opts \\ [])</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>A user changeset for registration.</p><p>It is important to validate the length of both email and password.
+Otherwise databases may truncate the email without warnings, which
+could lead to unpredictable or insecure behaviour. Long passwords may
+also be very expensive to hash for certain algorithms.</p><h2 id="registration_changeset/3-options" class="section-heading"><a href="#registration_changeset/3-options" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Options</span></h2><ul><li><p>:hash_password - Hashes the password so it can be stored securely
+in the database and ensures the password field is cleared to prevent
+leaks in the logs. If password hashing is not needed and clearing the
+password field is not desired (like when using this changeset for
+validations on a LiveView form), this option can be set to false.
+Defaults to true.</p></li><li><p>:validate_email - Validates the uniqueness of the email, in case
+you don't want to validate the uniqueness of the email (like when
+using this changeset for validations on a LiveView form before
+submitting the form), this option can be set to false.
+Defaults to true.</p></li></ul>
+  </section>
+</section>
+<section class="detail" id="valid_password?/2">
+
+  <div class="detail-header">
+    <a href="#valid_password?/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">valid_password?(arg1, password)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Verifies the password.</p><p>If there is no user or the user doesn't have a password, we call
+Pbkdf2.no_user_verify/1 to avoid timing attacks.</p>
+  </section>
+</section>
+<section class="detail" id="validate_current_password/2">
+
+  <div class="detail-header">
+    <a href="#validate_current_password/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">validate_current_password(changeset, password)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Validates the current password otherwise adds an error to the changeset.</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="Docsite2.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>
