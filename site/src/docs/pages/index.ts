@@ -1,14 +1,16 @@
 /**
- * The written docs pages, by the `content` key a page sets in sections.ts. Kept apart from
- * sections.ts, which the Vite config also loads in Node, where components and CSS cannot load.
+ * The written docs pages, by the `content` key a page sets in doc_data.ts. Each loads on its own
+ * page only: a lazy import gives every written page its own chunk, so no page's text, diagrams or
+ * CSS ship with another page or the home page.
  *
  * @module docs/pages/index
  * @example
  * ```tsx
- * const Content = DOC_CONTENT["dataflow"]; // <Content />
+ * const Content = DOC_CONTENT["dataflow"]; // <Suspense><Content /></Suspense>
  * ```
  */
-import type { ComponentType } from "react";
-import { Dataflow } from "./Dataflow";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
-export const DOC_CONTENT: Record<string, ComponentType> = { dataflow: Dataflow };
+export const DOC_CONTENT: Record<string, LazyExoticComponent<ComponentType>> = {
+  dataflow: lazy(() => import("./Dataflow").then(({ Dataflow }) => ({ default: Dataflow }))),
+};

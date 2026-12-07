@@ -1,11 +1,12 @@
 /**
- * Entry point for the docs pages (/docs/<key>/): mounts DocPage for the key the page's #root
- * carries in data-page, replacing the prerendered text.
+ * Entry point for the docs pages (/docs/<key>/): mounts DocPage with the page data the HTML
+ * carries (a JSON script written by vite_doc_pages.ts), replacing the prerendered text.
  *
  * @module docs_main
  * @example
  * ```html
- * <div id="root" data-page="why"></div>
+ * <script type="application/json" id="doc-page-data">{"key":"dataflow","title":"Data flow"}</script>
+ * <div id="root"></div>
  * <script type="module" src="/src/docs_main.tsx"></script>
  * ```
  */
@@ -15,11 +16,10 @@ import "@ant-design/v5-patch-for-react-19";
 import "@fontsource/cinzel/latin-700.css";
 import "./index.css";
 import { DocPage } from "./docs/DocPage";
+import { readPageData } from "./docs/doc_loader";
 
-const root = document.getElementById("root")!;
-
-createRoot(root).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <DocPage pageKey={root.dataset.page ?? ""} />
+    <DocPage page={readPageData()} />
   </StrictMode>,
 );
