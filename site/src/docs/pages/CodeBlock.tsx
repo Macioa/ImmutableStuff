@@ -1,6 +1,6 @@
 /**
  * A code example in the site theme: a language tab, then the code exactly as given, lightly
- * coloured (strings, atoms, keywords, module and component names, pipes, tags).
+ * coloured (comments, strings, atoms, keywords, module and component names, pipes, tags).
  *
  * @module docs/pages/CodeBlock
  * @example
@@ -10,12 +10,14 @@
  */
 import "./code.css";
 
-const KEYWORDS = new Set(["def", "defp", "when", "do", "function", "return", "const", "let"]);
+const KEYWORDS = new Set(["def", "defp", "when", "do", "function", "return", "const", "let", "async", "await", "new"]);
 
-const TOKEN = /("(?:[^"\\]|\\.)*"|:[a-z_]+\b|\|>|<\/?[A-Za-z][\w.]*|\b[A-Z][\w.]*|\b[a-z_]+\b|\d+)/g;
+const TOKEN = /(\/\/[^\n]*|"(?:[^"\\]|\\.)*"|:[a-z_]+\b|\|>|<\/?[A-Za-z][\w.]*|\b[A-Z][\w.]*|\b[a-z_]+\b|\d+)/g;
 
 const kind = (token: string) => {
   switch (true) {
+    case token.startsWith("//"):
+      return "comment";
     case token.startsWith('"'):
       return "str";
     case token.startsWith(":"):
