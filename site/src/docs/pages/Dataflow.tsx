@@ -10,6 +10,7 @@
  */
 import { DataflowDiagram } from "./DataflowDiagram";
 import { HigherOrderDiagram } from "./HigherOrderDiagram";
+import { ChannelsDiagram } from "./ChannelsDiagram";
 import "./dataflow.css";
 
 const METHODS = [
@@ -92,5 +93,8 @@ export const Dataflow = () => (
       capabilities providing easy scalability for small to mid-range projects. These features make Phoenix Channels a
       popular choice for live data feeds.
     </p>
+    <figure className="df-figure">
+      <ChannelsDiagram />
+    </figure>
   </div>
 );

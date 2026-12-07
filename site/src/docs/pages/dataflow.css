@@ -320,3 +320,21 @@
 .df-head-dashed {
   fill: var(--imm-orange);
 }
+
+/* Channels diagram */
+.ch-svg { --cyan:#61dafb; --orange:#ff4500; --purple:#b300ff; --text:#e6fbff; --muted:rgba(230,251,255,.55); --line:rgba(97,218,251,.25); }
+.ch-svg { display:block; width:100%; height:auto; }
+.ch-svg text { font-family:system-ui,"Segoe UI",sans-serif; fill:var(--text); }
+.ch-svg .mono { font-family:ui-monospace,Consolas,monospace !important; }
+.ch-svg .box { fill:#121a33; stroke-width:1.4; }
+.ch-svg .o { stroke:var(--orange); }
+.ch-svg .c { stroke:var(--cyan); }
+.ch-svg .p { stroke:var(--purple); }
+.ch-svg .bc { fill:none; stroke:var(--cyan); stroke-width:2.4; }
+.ch-svg .push { fill:none; stroke:var(--orange); stroke-width:1.8; }
+.ch-svg .reply { fill:none; stroke:var(--purple); stroke-width:1.8; }
+.ch-svg .join { fill:none; stroke:var(--muted); stroke-width:1.3; stroke-dasharray:4 4; }
+.ch-svg .lbl { font-size:11px; fill:var(--muted); }
+.ch-svg .code { font-size:11.5px; fill:var(--text); }
+.ch-svg .t { font-size:13px; font-weight:700; }
+.ch-svg .rule { stroke:var(--line); }
