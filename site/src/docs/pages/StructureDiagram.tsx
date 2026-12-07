@@ -46,7 +46,7 @@ const ADDED: [string, string, string, string][] = [
 ];
 
 export const StructureDiagram = () => (
-  <svg className="df-svg fs-svg" viewBox="0 0 1000 764" role="img" aria-label="Immutable Stack file structure">
+  <svg className="df-svg fs-svg" viewBox="0 0 1000 828" role="img" aria-label="Immutable Stack file structure">
     <defs>
       <Icons />
       <Markers />
@@ -55,69 +55,73 @@ export const StructureDiagram = () => (
     {/* umbrella → apps/, config/ */}
     <Card x={20} y={300} w={160} title="my_app_umbrella" icon="i-folder" tone="cyan" />
     <Link d="M180 322 H196 V170 H215" />
-    <Link d="M196 322 V604 H215" />
+    <Link d="M196 322 V668 H215" />
     <Card x={215} y={148} w={105} title="apps" icon="i-folder" tone="cyan" />
-    <Card x={215} y={582} w={105} title="config" icon="i-folder" tone="purple" />
+    <Card x={215} y={646} w={105} title="config" icon="i-folder" tone="purple" />
 
-    {/* apps/: core apps */}
-    <Link d="M320 170 H332 V68 H345" />
-    <Link d="M332 148 H345" />
-    <Link d="M332 170 V228 H345" />
-    <Link d="M332 228 V308 H345" />
-    <Link d="M332 308 V417 H338" />
-    <text x={630} y={28} textAnchor="middle" className="fs-head fs-head-cyan">REACT / REDUX</text>
-    <text x={870} y={28} textAnchor="middle" className="fs-head fs-head-orange">PHOENIX</text>
+    {/* apps/: the domain library, set apart; the thin declarations under it */}
+    <Link d="M320 170 H332 V94 H352" />
+    <Link d="M332 170 V196 H352" />
+    <Link d="M332 196 V276 H352" />
+    <Link d="M332 276 V356 H352" />
+    <Link d="M332 356 V485 H338" />
+    <text x={655} y={28} textAnchor="middle" className="fs-head fs-head-cyan">REACT / REDUX</text>
+    <text x={875} y={28} textAnchor="middle" className="fs-head fs-head-orange">PHOENIX</text>
 
-    <Card x={345} y={40} w={170} h={56} title="my_app (lib)" note="reusable domain libraries" icon="i-layers" tone="cyan" />
-    <Chip x={525} y={42} label="Reducers / Selectors" tone="cyan" w={110} />
-    <Chip x={640} y={42} label="Request APIs" tone="cyan" w={100} />
-    <Chip x={525} y={70} label="Reusable Components" tone="cyan" w={110} />
-    <Chip x={640} y={70} label="Type Definitions" tone="cyan" w={100} />
-    <Chip x={760} y={42} label="Context APIs" tone="orange" w={105} />
-    <Chip x={870} y={42} label="Schemas" tone="orange" w={105} />
+    <rect x={338} y={38} width={650} height={98} rx={14} className="fs-lib" />
+    <text x={352} y={56} className="fs-lib-label">DOMAIN LIBRARIES (80%) · reusable code</text>
+    <Card x={352} y={66} w={175} h={60} title="my_app (lib)" note="reusable domain libraries" icon="i-layers" tone="cyan" />
+    <Chip x={540} y={68} label="Reducers / Selectors" tone="cyan" w={112} />
+    <Chip x={657} y={68} label="Request APIs" tone="cyan" w={100} />
+    <Chip x={540} y={98} label="Reusable Components" tone="cyan" w={112} />
+    <Chip x={657} y={98} label="Type Definitions" tone="cyan" w={100} />
+    <Chip x={770} y={68} label="Context APIs" tone="orange" w={100} />
+    <Chip x={875} y={68} label="Schemas" tone="orange" w={100} />
 
-    <Card x={345} y={120} w={170} h={56} title="my_app_web" note="web server (app) definition" icon="i-fork" tone="orange" />
-    <Chip x={760} y={136} label="Controllers / Channels" tone="orange" w={130} />
-    <Chip x={895} y={136} label="Router" tone="orange" w={80} />
+    <rect x={338} y={152} width={650} height={240} rx={12} className="fs-thin" />
+    <text x={352} y={168} className="fs-group-label">thin declarations (10%)</text>
+    <Card x={352} y={174} w={175} title="my_app_web" note="web server (app) definition" icon="i-fork" tone="orange" />
+    <Chip x={770} y={184} label="Controllers / Channels" tone="orange" w={130} />
+    <Chip x={905} y={184} label="Router" tone="orange" w={70} />
 
-    <Card x={345} y={200} w={170} h={56} title="my_app_ui" note="ui definition" icon="i-screen" tone="cyan" />
-    <Chip x={525} y={216} label="App Definition" tone="cyan" w={110} />
-    <Chip x={640} y={216} label="Global App State" tone="cyan" w={100} />
+    <Card x={352} y={254} w={175} title="my_app_ui" note="ui definition" icon="i-screen" tone="cyan" />
+    <Chip x={540} y={264} label="App Definition" tone="cyan" w={112} />
+    <Chip x={657} y={264} label="Global App State" tone="cyan" w={100} />
 
-    <Card x={345} y={280} w={170} h={56} title="my_app_db" note="main database" icon="i-db" tone="purple" />
-    <Chip x={760} y={296} label="Repo" tone="orange" w={105} />
-    <Chip x={870} y={296} label="Database Migrations" tone="orange" w={105} />
+    <Card x={352} y={334} w={175} title="my_app_db" note="main database" icon="i-db" tone="purple" />
+    <Chip x={770} y={344} label="Repo" tone="orange" w={100} />
+    <Chip x={875} y={344} label="Database Migrations" tone="orange" w={100} />
 
     {/* apps/: components the add_* commands create */}
-    <rect x={338} y={346} width={650} height={150} rx={12} className="fs-group" />
-    <text x={352} y={364} className="fs-group-label">added components · apps/my_app_…</text>
+    <rect x={338} y={410} width={650} height={150} rx={12} className="fs-group" />
+    <text x={352} y={428} className="fs-group-label">added components · apps/my_app_…</text>
     {ADDED.map(([title, note, icon, tone], i) => (
-      <Card key={title} x={350 + (i % 4) * 158} y={374 + Math.floor(i / 4) * 58} w={150} title={title} note={note} icon={icon} tone={tone as Tone} />
+      <Card key={title} x={350 + (i % 4) * 158} y={438 + Math.floor(i / 4) * 58} w={150} title={title} note={note} icon={icon} tone={tone as Tone} />
     ))}
 
     {/* config/ */}
-    <Link d="M320 604 H332 V533 H345" />
-    <Link d="M332 574 H345" />
-    <Link d="M332 604 V664 H345" />
-    <Card x={345} y={516} w={190} h={34} title="config.exs" icon="i-doc" tone="purple" />
-    <Card x={345} y={558} w={190} h={34} title="runtime.exs" icon="i-doc" tone="purple" />
-    <Card x={345} y={604} w={190} h={120} title="<env>" note="one folder per env" icon="i-folder" tone="purple" />
-    <Chip x={357} y={656} label="dev" tone="purple" w={80} />
-    <Chip x={443} y={656} label="test" tone="purple" w={80} />
-    <Chip x={357} y={686} label="prod" tone="purple" w={80} />
-    <Chip x={443} y={686} label="docker" tone="purple" w={80} />
+    <Link d="M320 668 H332 V597 H345" />
+    <Link d="M332 638 H345" />
+    <Link d="M332 668 V728 H345" />
+    <Card x={345} y={580} w={190} h={34} title="config.exs" icon="i-doc" tone="purple" />
+    <Card x={345} y={622} w={190} h={34} title="runtime.exs" icon="i-doc" tone="purple" />
+    <Card x={345} y={668} w={190} h={120} title="<env>" note="one folder per env" icon="i-folder" tone="purple" />
+    <Chip x={357} y={720} label="dev" tone="purple" w={80} />
+    <Chip x={443} y={720} label="test" tone="purple" w={80} />
+    <Chip x={357} y={750} label="prod" tone="purple" w={80} />
+    <Chip x={443} y={750} label="docker" tone="purple" w={80} />
 
-    <Link d="M535 664 H552 V621 H570" />
-    <Link d="M552 664 H570" />
-    <Link d="M552 664 V707 H570" />
-    <Card x={570} y={604} w={175} h={34} title="config.exs" icon="i-doc" tone="purple" />
-    <Card x={570} y={647} w={175} h={34} title="connections" icon="i-folder" tone="purple" />
-    <Card x={570} y={690} w={180} h={34} title="external_service_keys" icon="i-key" tone="purple" />
-    <Chip x={755} y={652} label="infisical" tone="purple" w={72} />
-    <Chip x={831} y={652} label="databases" tone="purple" w={76} />
-    <Chip x={911} y={652} label="cluster" tone="purple" w={68} />
-    <Chip x={755} y={695} label="api_token" tone="purple" w={72} />
-    <Chip x={831} y={695} label="email" tone="purple" w={76} />
-    <Chip x={911} y={695} label="oauth" tone="purple" w={68} />
+    <Link d="M535 728 H552 V685 H570" />
+    <Link d="M552 728 H570" />
+    <Link d="M552 728 V771 H570" />
+    <Card x={570} y={668} w={175} h={34} title="config.exs" icon="i-doc" tone="purple" />
+    <Card x={570} y={711} w={175} h={34} title="connections" icon="i-folder" tone="purple" />
+    <Card x={570} y={754} w={180} h={34} title="external_service_keys" icon="i-key" tone="purple" />
+    <Chip x={755} y={716} label="infisical" tone="purple" w={72} />
+    <Chip x={831} y={716} label="databases" tone="purple" w={76} />
+    <Chip x={911} y={716} label="cluster" tone="purple" w={68} />
+    <Chip x={755} y={759} label="api_token" tone="purple" w={72} />
+    <Chip x={831} y={759} label="email" tone="purple" w={76} />
+    <Chip x={911} y={759} label="oauth" tone="purple" w={68} />
   </svg>
 );

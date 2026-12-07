@@ -214,3 +214,71 @@
 
 .fs-table td:first-child { width: 22%; }
 .fs-table td:nth-child(2) { width: 42%; }
+
+/* The domain library: the reusable 80%, set apart from the thin declarations */
+.fs-lib {
+  fill: rgba(97, 218, 251, 0.08);
+  stroke: var(--imm-cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.45));
+}
+
+.fs-lib-label {
+  font-family: var(--imm-font-display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--imm-cyan);
+}
+
+.fs-thin {
+  fill: none;
+  stroke: rgba(230, 251, 255, 0.12);
+}
+
+/* Domain library rows and table: prominent, apart from the thin declarations */
+.df-doc .fs-pill-lib {
+  padding: 0.4rem 1.1rem;
+  font-size: 1.05rem;
+  color: var(--imm-ink);
+  border-color: var(--imm-cyan);
+  background: var(--imm-cyan);
+  box-shadow: var(--imm-glow-sm);
+}
+
+.df-doc h3.fs-lib-head {
+  font-family: var(--imm-font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+
+.fs-table-lib {
+  border: 2px solid var(--imm-cyan);
+  box-shadow: var(--imm-glow-sm);
+  background: rgba(97, 218, 251, 0.07);
+}
+
+.fs-table-lib td {
+  padding: 0.85rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.fs-table .fs-row-lib td:first-child {
+  box-shadow: inset 3px 0 0 var(--imm-cyan);
+}
+
+.fs-row-lib {
+  background: rgba(97, 218, 251, 0.05);
+}
+
+.fs-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--imm-ink);
+  border-radius: 999px;
+  background: var(--imm-cyan);
+}

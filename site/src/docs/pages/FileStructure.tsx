@@ -18,11 +18,17 @@ type Entry = [name: string, path: string, purpose: string];
 
 const ROOT = "my_app_umbrella";
 
-const COMPONENTS: Entry[] = [
+const LIB: Entry[] = [
   ["my_app", `${ROOT}/apps/my_app`, "Reusable domain libraries: schemas, context APIs and the shared TypeScript"],
+];
+
+const THIN: Entry[] = [
   ["my_app_web", `${ROOT}/apps/my_app_web`, "Web server (app) definition: endpoint, router, controllers, channels"],
   ["my_app_ui", `${ROOT}/apps/my_app_ui`, "UI definition: the React / Redux app, served by my_app_web"],
   ["my_app_db", `${ROOT}/apps/my_app_db`, "The main database: MyApp.Repo, migrations and seeds"],
+];
+
+const ADDED: Entry[] = [
   ["my_app_<name>_db", `${ROOT}/apps/my_app_<name>_db`, "Another database (immutable -add_db): its own repo and migrations"],
   ["my_app_<name>", `${ROOT}/apps/my_app_<name>`, "Another API server (immutable -add_api): endpoint, router, controllers"],
   ["my_app_auth", `${ROOT}/apps/my_app_auth`, "Accounts, sign-in, OAuth and passkeys (immutable -add_auth); plans and checkout (immutable -add_payments)"],
@@ -84,12 +90,18 @@ const FRONT_FILES: Entry[] = [
   ["app.json", `${ROOT}/apps/my_app_<name>_mobile/app.json`, "Expo app config: name, icons, platforms"],
 ];
 
-const Table = ({ rows }: { rows: Entry[] }) => (
-  <table className="df-table fs-table">
+// The domain library's paths: the reusable code, marked wherever it appears
+const isLib = (path: string) => path === `${ROOT}/apps/my_app` || path.startsWith(`${ROOT}/apps/my_app/`);
+
+const Table = ({ rows, lib }: { rows: Entry[]; lib?: boolean }) => (
+  <table className={lib ? "df-table fs-table fs-table-lib" : "df-table fs-table"}>
     <tbody>
       {rows.map(([name, path, purpose]) => (
-        <tr key={path}>
-          <td>{name && <strong>{name}</strong>}</td>
+        <tr key={path} className={isLib(path) ? "fs-row-lib" : undefined}>
+          <td>
+            {name && <strong>{name}</strong>}
+            {isLib(path) && name && <span className="fs-badge">reusable</span>}
+          </td>
           <td>
             <code>{path}</code>
           </td>
@@ -107,7 +119,7 @@ export const FileStructure = () => (
       the app folder. Additional services can be added as a new 'app' here
     </p>
     <ul className="det-list">
-      <li>Domain Libraries (80%)</li>
+      <li className="fs-pill-lib">Domain Libraries (80%)</li>
       <li>Thin Server Declaration (10%)</li>
       <li>Thin Client Declaration (10%)</li>
     </ul>
@@ -116,7 +128,12 @@ export const FileStructure = () => (
     </figure>
 
     <h2>Components (apps)</h2>
-    <Table rows={COMPONENTS} />
+    <h3 className="fs-lib-head">Domain Libraries (80%)</h3>
+    <Table rows={LIB} lib />
+    <h3>Thin Declarations</h3>
+    <Table rows={THIN} />
+    <h3>Added components</h3>
+    <Table rows={ADDED} />
 
     <h2>Config</h2>
     <Table rows={CONFIG} />
