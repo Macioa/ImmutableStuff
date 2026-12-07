@@ -149,7 +149,7 @@ export const Determinism = () => (
     <p className="det-callout">
       HINT – This cannot be proven with unit tests. Unit tests can prove that a specific input will provide a specific
       output under specific circumstances, but unless you want to provide a unit test for every possible input in all
-      possible conditions, a proof by "<strong>transitive</strong>" properties is required. This type of proof can only
+      possible conditions, a proof by "<BWiki page="Transitive_relation">transitive</BWiki>" properties is required. This type of proof can only
       be rationally applied to <strong>deterministic</strong> systems.
     </p>
 
