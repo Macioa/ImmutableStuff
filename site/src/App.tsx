@@ -66,7 +66,7 @@ function App() {
                 />
               </span>
             </a>
-            <p className="subtitle-beta">Beta.Alpha <span className="coming-soon">(Coming Soon)</span></p>
+            <p className="subtitle-beta">Beta.<span className="subtitle-alpha">Alpha</span> <span className="coming-soon">(Coming Soon)</span></p>
             <p className="tagline">Elixir · Phoenix · React · Redux</p>
           </header>
           <Evolution />

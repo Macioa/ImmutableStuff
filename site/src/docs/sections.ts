@@ -44,6 +44,7 @@ export const DOC_SECTIONS: OutlineSection[] = [
       { key: "dataflow", title: "Data flow" },
       { key: "determinism", title: "Determinism vs Apparent Determinism" },
       { key: "composability", title: "Composability" },
+      { key: "filestructure", title: "Immutable Stack File Structure" },
     ],
   },
   {

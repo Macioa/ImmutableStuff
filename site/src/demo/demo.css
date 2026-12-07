@@ -25,6 +25,10 @@
   text-transform: uppercase;
 }
 
+.subtitle-alpha {
+  font-size: 0.7em;
+}
+
 .coming-soon {
   color: #1890ff;
 }

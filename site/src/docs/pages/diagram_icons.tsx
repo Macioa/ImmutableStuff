@@ -1,7 +1,7 @@
 /**
  * Line icons and arrowheads shared by the docs diagrams, as SVG symbols drawn in currentColor:
  * database, gear (worker), two-way and one-way arrows (channel, request), fork (router), layers
- * (store), merge (reducers), filter (selectors), send (dispatch), component (stateful widget), document (view) and screen (render).
+ * (store), merge (reducers), filter (selectors), send (dispatch), component (stateful widget), document (view), folder, phone (mobile), key (keys) and screen (render).
  *
  * @module docs/pages/diagram_icons
  * @example
@@ -75,6 +75,23 @@ export const Icons = () => (
       <g {...LINE}>
         <path d="M6 2.5h8l4.5 4.5v14.5H6z" />
         <path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4" />
+      </g>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <g {...LINE}>
+        <path d="M2.5 6.5a2 2 0 0 1 2-2h5l2 2.5h8a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" />
+      </g>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <g {...LINE}>
+        <rect x={6.5} y={2.5} width={11} height={19} rx={2} />
+        <path d="M10.5 18.5h3" />
+      </g>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <g {...LINE}>
+        <circle cx={8} cy={15} r={4} />
+        <path d="M11 12l9-9M16 7l3 3M14 9l2 2" />
       </g>
     </symbol>
     <symbol id="i-screen" viewBox="0 0 24 24">

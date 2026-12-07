@@ -150,3 +150,135 @@
   border-radius: 0 var(--imm-radius-sm) var(--imm-radius-sm) 0;
   background: rgba(255, 69, 0, 0.07);
 }
+
+/* File structure */
+.df-purple { --df-tone: var(--imm-purple); color: #d27bff; }
+
+.fs-card .fs-title {
+  font-family: var(--imm-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fs-card .fs-note {
+  font-size: 10px;
+  font-weight: 400;
+  fill: var(--imm-muted);
+}
+
+.fs-chip rect { fill: rgba(18, 26, 51, 0.9); stroke-width: 1; }
+.fs-chip text { font-size: 10.5px; fill: var(--imm-text); }
+.fs-chip-cyan rect { stroke: var(--imm-line-strong); }
+.fs-chip-orange rect { stroke: rgba(255, 69, 0, 0.6); }
+.fs-chip-purple rect { stroke: rgba(179, 0, 255, 0.6); }
+
+.fs-head {
+  font-family: var(--imm-font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.fs-head-cyan { fill: var(--imm-cyan); }
+.fs-head-orange { fill: var(--imm-orange); }
+
+.fs-link {
+  fill: none;
+  stroke: rgba(230, 251, 255, 0.35);
+  stroke-width: 1.4;
+}
+
+.fs-group {
+  fill: rgba(97, 218, 251, 0.03);
+  stroke: var(--imm-line);
+  stroke-dasharray: 5 4;
+}
+
+.fs-group-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--imm-muted);
+}
+
+.fs-table td {
+  vertical-align: top;
+  font-size: 0.85rem;
+}
+
+.fs-table code {
+  font-family: var(--imm-font-mono);
+  font-size: 0.78rem;
+  color: var(--imm-cyan);
+  overflow-wrap: anywhere;
+}
+
+.fs-table td:first-child { width: 22%; }
+.fs-table td:nth-child(2) { width: 42%; }
+
+/* The domain library: the reusable 80%, set apart from the thin declarations */
+.fs-lib {
+  fill: rgba(97, 218, 251, 0.08);
+  stroke: var(--imm-cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.45));
+}
+
+.fs-lib-label {
+  font-family: var(--imm-font-display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--imm-cyan);
+}
+
+.fs-thin {
+  fill: none;
+  stroke: rgba(230, 251, 255, 0.12);
+}
+
+/* Domain library rows and table: prominent, apart from the thin declarations */
+.df-doc .fs-pill-lib {
+  padding: 0.4rem 1.1rem;
+  font-size: 1.05rem;
+  color: var(--imm-ink);
+  border-color: var(--imm-cyan);
+  background: var(--imm-cyan);
+  box-shadow: var(--imm-glow-sm);
+}
+
+.df-doc h3.fs-lib-head {
+  font-family: var(--imm-font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+
+.fs-table-lib {
+  border: 2px solid var(--imm-cyan);
+  box-shadow: var(--imm-glow-sm);
+  background: rgba(97, 218, 251, 0.07);
+}
+
+.fs-table-lib td {
+  padding: 0.85rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.fs-table .fs-row-lib td:first-child {
+  box-shadow: inset 3px 0 0 var(--imm-cyan);
+}
+
+.fs-row-lib {
+  background: rgba(97, 218, 251, 0.05);
+}
+
+.fs-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--imm-ink);
+  border-radius: 999px;
+  background: var(--imm-cyan);
+}
