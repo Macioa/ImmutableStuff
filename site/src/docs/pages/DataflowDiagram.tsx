@@ -115,8 +115,8 @@ export const DataflowDiagram = () => (
     <Frame x={706} y={484} w={244} h={122} title="App Child Component" depth={2} />
     <g className="df-page">
       <rect x={812} y={518} width={128} height={80} rx={6} />
-      <use href="#i-screen" x={820} y={524} width={14} height={14} />
-      <text x={840} y={535}>Page</text>
+      <use href="#i-component" x={820} y={524} width={14} height={14} />
+      <text x={840} y={535}>Stateful Widget</text>
       {[548, 558, 568].map((y, i) => <rect key={y} x={822} y={y} width={i === 2 ? 60 : 100} height={4} rx={2} className="df-skeleton" />)}
       <rect x={880} y={574} width={50} height={18} rx={9} className="df-button" />
       <text x={905} y={587} textAnchor="middle" className="df-button-text">Button</text>
@@ -146,12 +146,14 @@ export const DataflowDiagram = () => (
     <Arrow d="M674 170 L732 132" />
     <Arrow d="M860 120 L912 168" />
     <Arrow d="M930 202 V482" />
-    <Arrow d="M880 516 L905 204" dashed />
+    {/* selectors ⇢ Stateful Widget */}
+    <Arrow d="M905 204 L880 516" dashed />
     <Arrow d="M674 420 V404" />
     {/* dispatch → Request API → reducers */}
     <Arrow d="M674 370 V343" />
     <Arrow d="M674 225 V205" />
-    <Arrow d="M700 402 C720 520 820 560 878 583" dashed />
+    {/* Button ⇢ dispatch */}
+    <Arrow d="M878 583 C820 560 720 520 700 404" dashed />
     <Arrow d="M780 506 L812 528" />
     <Arrow d="M780 506 L830 516" />
   </svg>
