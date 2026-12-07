@@ -145,10 +145,21 @@
   text-align: left;
 }
 
+.hp-keyrings {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 4rem);
+}
+
+/* the second ring hangs a little lower, so the two read as separate bunches */
+.hp-keyring + .hp-keyring {
+  margin-top: 8svh;
+}
+
 .hp-keyring {
   position: relative;
   justify-self: center;
-  width: min(360px, 90%);
+  width: min(180px, 45%);
   height: min(60svh, 460px);
 }
 
@@ -170,18 +181,19 @@
   display: grid;
   justify-items: center;
   gap: 8px;
-  width: 80px;
-  margin-left: -40px;
+  width: 64px;
+  margin-left: -32px;
   color: var(--imm-text-strong);
   font: 700 0.66rem/1 var(--imm-font-mono);
   text-transform: uppercase;
   transform-origin: 50% 0;
-  transform: rotate(calc(var(--k) * 16deg + var(--mx) * -10deg + var(--p) * var(--k) * 30deg));
+  transform: rotate(calc(var(--k) * 15deg + var(--mx) * -10deg + var(--p) * var(--k) * 30deg));
+  text-align: center;
 }
 
 .hp-key i {
   width: 22px;
-  height: min(30svh, 220px);
+  height: min(26svh, 190px);
   border-radius: 11px 11px 4px 4px;
   background:
     radial-gradient(circle at 50% 18px, var(--imm-ink) 6px, transparent 7px),

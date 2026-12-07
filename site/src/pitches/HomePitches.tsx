@@ -136,17 +136,25 @@ const Ownership = () => (
   </Slide>
 );
 
+// One ring of keys, fanned around its middle key
+const KeyRing = ({ keys }: { keys: string[] }) => (
+  <div className="hp-keyring">
+    <span className="hp-hoop" />
+    {keys.map((key, i) => (
+      <span key={key} className="hp-key" style={vars({ "--k": i - (keys.length - 1) / 2 })}>
+        <i />
+        {key}
+      </span>
+    ))}
+  </div>
+);
+
 // 4: the sign-in methods as keys on a ring, swinging with the pointer and the scroll
 const Security = () => (
   <Slide className="hp-keys" label="Security ready">
-    <div className="hp-keyring" aria-hidden="true">
-      <span className="hp-hoop" />
-      {SECURE.keys.map((key, i) => (
-        <span key={key} className="hp-key" style={vars({ "--k": i - 1.5 })}>
-          <i />
-          {key}
-        </span>
-      ))}
+    <div className="hp-keyrings" aria-hidden="true">
+      <KeyRing keys={SECURE.keys} />
+      <KeyRing keys={SECURE.vault} />
     </div>
     <div className="hp-keys-copy">
       <h2 className="pitch-head hot">{SECURE.headline}</h2>
