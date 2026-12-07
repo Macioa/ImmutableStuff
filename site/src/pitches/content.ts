@@ -17,7 +17,7 @@ export const TOOLKIT = {
 };
 
 export const EVOLUTION = {
-  headline: "Simple start with an EVOLUTIONARY path forward",
+  headline: "Simple start — EVOLUTIONARY path forward",
   points: [
     "Start with simple client server",
     "“Pop-off” components to migrate to distributed architecture as needed",
@@ -51,9 +51,9 @@ export const SECURE = {
 export const FOUNDATIONS = {
   headline: "Strong foundations",
   points: [
-    "Language convenience from JavaScript, Ruby combined with correctness, and composability of functional programming",
-    "Built on the distributed system powerhouses Erlang and Phoenix",
+    "The language convenience of JavaScript and Ruby, combined with the correctness and composability of functional programming",
+    "Built on the distributed-system powerhouses Erlang and Phoenix",
     "Tools for easy hybrid multirepo and monorepo management",
-    "Shared libraries between apps, SOLID principles, reusable imperative state patterns driven by declarative tooling",
+    "Shared libraries between apps, SOLID principles, and reusable imperative state patterns driven by declarative tooling",
   ],
 };

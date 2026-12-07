@@ -1,6 +1,7 @@
 /**
  * The five pitch slides on the home page deck, after the start slide: 1 the toolkit on a
- * deterministic backbone spine, 2 and 5 blank until their designs are picked, 3 a deed of total
+ * deterministic backbone spine, 2 the architecture animation with its points, 5 blank until its
+ * design is picked, 3 a deed of total
  * control that tilts with the pointer, 4 security ready as a key ring that swings.
  *
  * @module pitches/HomePitches
@@ -24,9 +25,10 @@ import {
   TeamOutlined,
 } from "@ant-design/icons";
 import { Slide } from "../deck/Deck";
-import { OWNERSHIP, SECURE, TOOLKIT } from "./content";
+import { EVOLUTION, OWNERSHIP, SECURE, TOOLKIT } from "./content";
 import { usePointerVars, vars } from "./shared";
 import "./home_pitches.css";
+import "./evolution_pitch.css";
 
 const ICONS: ReactNode[] = [
   <LockOutlined />,
@@ -62,7 +64,35 @@ const Toolkit = () => (
   </Slide>
 );
 
-// 2 and 5: blank until a design is picked from their selection page
+// 2: the architecture animation beside every point; EVOLUTIONARY slides behind as outline type
+const [BEFORE, AFTER] = EVOLUTION.headline.split("EVOLUTIONARY");
+
+const Evolution = () => (
+  <Slide className="ev2-f" label="Evolutionary path">
+    <span className="ev2-f-word" aria-hidden="true">
+      EVOLUTIONARY
+    </span>
+    <h2 className="pitch-head ev2-head">
+      {BEFORE}
+      <em>EVOLUTIONARY</em>
+      {AFTER}
+    </h2>
+    <div className="ev2-f-panes">
+      <img
+        className="ev2-anim"
+        src="./architecture_evolution.svg"
+        alt="Client - Server, then Clustered, then Cloud, micro, or dedicated queues and apis"
+      />
+      <ul className="ev2-points pane pitch-glass">
+        {EVOLUTION.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </div>
+  </Slide>
+);
+
+// 5: blank until a design is picked from its selection page
 const Placeholder = ({ label }: { label: string }) => (
   <Slide className="hp-placeholder" label={label}>
     {null}
@@ -114,7 +144,7 @@ export const HomePitches = () => {
   return (
     <>
       <Toolkit />
-      <Placeholder label="Evolutionary path (design pending)" />
+      <Evolution />
       <Ownership />
       <Security />
       <Placeholder label="Strong foundations (design pending)" />

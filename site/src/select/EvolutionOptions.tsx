@@ -19,10 +19,14 @@ const ANIMATION = "../../architecture_evolution.svg";
 
 const { points } = EVOLUTION;
 
-// "Simple start with an EVOLUTIONARY path forward", the capitalised word set apart
+// The headline with its capitalised word set apart
+const [BEFORE, AFTER] = EVOLUTION.headline.split("EVOLUTIONARY");
+
 const Headline = ({ className = "" }: { className?: string }) => (
   <h2 className={`pitch-head ev2-head ${className}`}>
-    Simple start with an <em>EVOLUTIONARY</em> path forward
+    {BEFORE}
+    <em>EVOLUTIONARY</em>
+    {AFTER}
   </h2>
 );
 

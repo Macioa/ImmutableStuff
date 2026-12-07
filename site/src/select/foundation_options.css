@@ -267,6 +267,46 @@
   right: 6%;
 }
 
+/* Floor and ceiling: long planes laid along the hall, moved by the same scroll offset as the
+   columns (translateZ), so they travel together. Each starts 600px in front of the first pair. */
+.fo2-floor,
+.fo2-ceiling {
+  --travel: translateZ(calc((0.4 - var(--p)) * 500px + 600px));
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 3600px;
+}
+
+/* Marble tiles with a Greek key (meander) border running under each row of columns */
+.fo2-floor {
+  top: 96%;
+  transform-origin: top center;
+  transform: var(--travel) rotateX(-90deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 0V36H36V8H12V28H28V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
+      28% 0 / 3.6% auto repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 0V36H4V8H28V28H12V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
+      72% 0 / 3.6% auto repeat-y,
+    conic-gradient(#3a4166 25%, #262c47 0 50%, #3a4166 0 75%, #262c47 0) 0 0 / 160px 160px;
+  box-shadow: inset 0 0 220px 80px rgba(13, 13, 26, 0.9);
+}
+
+/* Coffered ceiling: sunken square panels between beams, with a meander frieze over each row */
+.fo2-ceiling {
+  bottom: 96%;
+  transform-origin: bottom center;
+  transform: var(--travel) rotateX(90deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 40V4H36V32H12V12H28V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
+      28% 0 / 3.6% auto repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 40V4H4V32H28V12H12V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
+      72% 0 / 3.6% auto repeat-y,
+    radial-gradient(circle, rgba(97, 218, 251, 0.25) 0 6px, transparent 7px) 0 0 / 200px 200px,
+    linear-gradient(135deg, #1a1f36 0 30%, #2d3352 30% 70%, #1a1f36 70%) 0 0 / 200px 200px;
+  box-shadow: inset 0 0 220px 80px rgba(13, 13, 26, 0.9);
+}
+
 .fo2-d-copy {
   position: relative;
   display: grid;

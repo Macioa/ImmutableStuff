@@ -85,10 +85,13 @@ const Elevation = () => (
   </Slide>
 );
 
-// D: a colonnade receding to a vanishing point that you walk into as you scroll
+// D: a colonnade receding to a vanishing point that you walk into as you scroll; a marble floor
+// with a meander border and a coffered ceiling travel with the columns
 const Colonnade = () => (
   <Slide className="fo2-d" label="Option D">
     <div className="fo2-hall" aria-hidden="true">
+      <span className="fo2-floor" />
+      <span className="fo2-ceiling" />
       {[0, 1, 2, 3, 4].map((depth) => (
         <span key={depth} className="fo2-pair" style={vars({ "--z": depth })}>
           <i />
@@ -104,7 +107,7 @@ const Colonnade = () => (
         ))}
       </ol>
     </div>
-    <Tag>5D · Colonnade: walk in with scroll and pointer</Tag>
+    <Tag>5D · Colonnade: floor, ceiling and columns travel together</Tag>
   </Slide>
 );
 
