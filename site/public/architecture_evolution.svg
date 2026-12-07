@@ -10,7 +10,7 @@
     .client { color: #e6fbff; }
     .srv { color: #61dafb; }
     .wire { stroke: rgba(97, 218, 251, 0.45); stroke-width: 2; fill: none; }
-    .label { font: 700 21px ui-monospace, Consolas, Menlo, monospace; fill: #ffffff; letter-spacing: 0.5px; text-anchor: middle; paint-order: stroke; stroke: #0d0d1a; stroke-width: 6px; stroke-linejoin: round; }
+    .label { font: 600 22px "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #ffffff; letter-spacing: 1px; text-anchor: middle; paint-order: stroke; stroke: #0d0d1a; stroke-width: 6px; stroke-linejoin: round; }
     * { animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
 
     /* clients fan out from the first pair */
@@ -72,7 +72,7 @@
       96%, 100% { opacity: 0; color: #61dafb; transform: translate(540px, 290px) scale(0.5); }
     }
     .shed { animation-name: shed; }
-    @keyframes shed { 0%, 72% { opacity: 1; } 78%, 92% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes shed { 0%, 61% { opacity: 1; } 66%, 92% { opacity: 0; } 100% { opacity: 1; } }
     .drops { animation-name: drops; opacity: 0; }
     @keyframes drops { 0%, 68% { opacity: 0; } 74%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
     .drops path, .trunk1, .trunk2, .mesh path { stroke-dasharray: 6 6; }
@@ -138,7 +138,7 @@
   <!-- labels -->
   <text class="label l1" x="480" y="50">Client - Server</text>
   <text class="label l2" x="480" y="50">Clustered</text>
-  <text class="label l3" x="480" y="50">Cloud, micro, or dedicated queues and apis</text>
+  <text class="label l3" x="480" y="50">Cloud, Micro, or Dedicated Queues and APIs</text>
 
   <!-- wiring: the users' bus, one connection to the server, then one to the cluster -->
   <line class="wire bus" x1="170" y1="166" x2="170" y2="446" />
