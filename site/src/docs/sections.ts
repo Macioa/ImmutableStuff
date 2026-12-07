@@ -99,6 +99,15 @@ export const DOC_SECTIONS: DocSection[] = [
     pages: [{ key: "getting-started", title: "Getting Started", body: placeholder("Install and your first project") }],
   },
   {
+    key: "vibe-guide",
+    title: "Vibe Guide",
+    pages: [
+      { key: "vibe", title: "Vibe Guide", body: "Vibe coding on the Immutable Stack: let an agent drive the generators. More guides are on the way." },
+      { key: "vibe-agents", title: "Agent setup", body: placeholder("Agent setup") },
+      { key: "vibe-genfiles", title: "Prompting with genfiles", body: placeholder("Prompting with genfiles") },
+    ],
+  },
+  {
     key: "deploy",
     title: "Release & Deploy",
     pages: [{ key: "release", title: "-release", body: placeholder("immutable -release") }],

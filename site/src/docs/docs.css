@@ -184,6 +184,27 @@
   color: var(--imm-cyan);
 }
 
+/* Module docs sit last and quiet: the guides read first */
+.doc-index-modules {
+  font-size: 0.65rem;
+  opacity: 0.75;
+}
+
+.doc-index-modules details {
+  margin: 0 0 0.2rem 0.4rem;
+}
+
+.doc-index-modules summary {
+  cursor: pointer;
+  color: var(--imm-muted);
+}
+
+.doc-index-modules details ul {
+  max-height: 10rem;
+  overflow-y: auto;
+  padding-left: 0.4rem;
+}
+
 @media (max-width: 360px) {
   .doc-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
