@@ -20,13 +20,27 @@ import { authTheme } from "@components/auth/AuthModal";
 import { DOC_SECTIONS, isPending, PROJECT_GROUP, sectionOfPage, STACK_GROUP, type DocSection } from "./sections";
 import "./docs.css";
 
-const sectionItem = (root: string) => ({ key, title, pages }: DocSection) => ({
-  key,
-  label: title,
-  children: pages.map((page) =>
+// A module's menu label drops the folder or app its section already names:
+// "generators/init_react/gen_index" reads "init_react/gen_index" under generators
+const menuLabel = ({ title, group }: DocSection, pageTitle: string) => {
+  const prefix = `${title.split(" · ").pop()}/`;
+  return group && pageTitle.startsWith(prefix) ? pageTitle.slice(prefix.length) : pageTitle;
+};
+
+const sectionItem = (root: string) => (section: DocSection) => ({
+  key: section.key,
+  label: section.title,
+  children: section.pages.map((page) =>
     isPending(page)
       ? { key: page.key, label: page.title, disabled: true }
-      : { key: page.key, label: <a href={pageUrl(root, page.key)}>{page.title}</a> },
+      : {
+          key: page.key,
+          label: (
+            <a href={pageUrl(root, page.key)} title={page.title}>
+              {menuLabel(section, page.title)}
+            </a>
+          ),
+        },
   ),
 });
 
@@ -103,7 +117,7 @@ export const DocsMenu = ({ root, current }: { root: string; current?: string }) 
           placement="left"
           open={open}
           onClose={() => setOpen(false)}
-          width={320}
+          width={380}
           className="docs-drawer"
           // Links stay in the DOM while closed, so crawlers can follow them
           forceRender

@@ -1,10 +1,16 @@
 # `BillingWeb.FallbackController`
 
-Translates controller action results into valid Plug.Conn responses.
+Translates controller action results into valid `Plug.Conn` responses.
+
+See `Phoenix.Controller.action_fallback/1` for more details.
 
 ## Examples
 
     action_fallback(BillingWeb.FallbackController)
+
+# `call`
+
+# `error_transform`
 
 ---
 

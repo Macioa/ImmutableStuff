@@ -2,11 +2,13 @@
 
 Restricts routes to users holding any of the listed access tags or groups.
 
-Plain entries are tags. Use `group:` for a tag group. Run it after
+A plain entry (atom or string) matches a tag or a group of that name: the
+database keeps tag and group names apart. Use `tag:` or `group:` to require
+only one kind. Run it after
 `:fetch_current_user`, inside a pipeline:
 
     pipeline :billing do
-      plug AuthWeb.Plugs.RequireAccess, ["billing:read", :finance, group: "admins"]
+      plug AuthWeb.Plugs.RequireAccess, [:finance, :admins, "billing:read"]
     end
 
     scope "/api/billing", AuthWeb do

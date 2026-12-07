@@ -13,7 +13,7 @@
 <h1>Variable elixirLinkDir<code class="tsd-tag">Const</code></h1></div>
 <div class="tsd-signature"><span class="tsd-kind-variable">elixirLinkDir</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;  defp link_dir(target, link) do\n    case :os.type() do\n      {:win32, _} -&gt;\n        System.cmd(\&quot;cmd\&quot;, [\&quot;/c\&quot;, \&quot;rmdir\&quot;, win_path(link)], stderr_to_stdout: true)\n        System.cmd(\&quot;cmd\&quot;, [\&quot;/c\&quot;, \&quot;mklink\&quot;, \&quot;/J\&quot;, win_path(link), win_path(target)], stderr_to_stdout: true)\n\n      _ -&gt;\n        File.rm_rf(link)\n        File.ln_s(target, link)\n    end\n  end\n\n  defp win_path(path), do: String.replace(path, \&quot;/\&quot;, \&quot;\\\\\&quot;)&quot;</span><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Macioa/ImmutableStack/blob/79dbd5ff90dd31dea05e2ea8f8cd405da7dd8682/generators/init_phoenix/elixir_os_helpers.ts#L20">generators/init_phoenix/elixir_os_helpers.ts:20</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/Macioa/ImmutableStack/blob/c9ac68cd0fae349291cea35e9618a597bfb33e87/generators/init_phoenix/elixir_os_helpers.ts#L20">generators/init_phoenix/elixir_os_helpers.ts:20</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

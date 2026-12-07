@@ -16,7 +16,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { DOC_SECTIONS, findPage, type DocPage } from "./src/docs/sections.ts";
+import { DOC_PAGES, findPage, indexSections, type DocPage } from "./src/docs/sections.ts";
 
 // Pages live two folders down, so the template's "./" links climb back to the site root
 const ROOT = "../../";
@@ -38,7 +38,7 @@ type Logos = { react: string; mark: string };
 // Crawlable copy of DocPage's markup in #root (same elements and classes, so the built page looks
 // the same before React mounts and replaces it): logo, the page text and links to every page.
 const staticContent = (page: DocPage, logos: Logos) => {
-  const index = DOC_SECTIONS.map(
+  const index = indexSections(page.key).map(
       ({ title, pages }) =>
         `<div class="doc-index-section"><h2>${esc(title)}</h2><ul>${pages
           .map((p) => `<li><a href="${ROOT}docs/${p.key}/">${esc(p.title)}</a></li>`)
@@ -68,7 +68,7 @@ export const renderDocHtml = (template: string, page: DocPage, siteUrl?: string,
 
 const sitemap = (siteUrl: string) => {
   const base = siteUrl.replace(/\/$/, ""),
-    urls = ["/", ...DOC_SECTIONS.flatMap(({ pages }) => pages.map(({ key }) => `/docs/${key}/`))];
+    urls = ["/", ...DOC_PAGES.map(({ key }) => `/docs/${key}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((url) => `  <url><loc>${base}${url}</loc></url>`).join("\n")}
@@ -108,7 +108,7 @@ export const docPages = (): Plugin => {
       const built = path.join(outDir, "docs.html");
       if (!existsSync(built)) return;
       const template = readFileSync(built, "utf8");
-      DOC_SECTIONS.flatMap(({ pages }) => pages).forEach((page) => {
+      DOC_PAGES.forEach((page) => {
         const dir = path.join(outDir, "docs", page.key);
         mkdirSync(dir, { recursive: true });
         writeFileSync(path.join(dir, "index.html"), renderDocHtml(template, page, siteUrl, logos));

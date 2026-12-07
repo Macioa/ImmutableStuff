@@ -1,0 +1,2186 @@
+[
+ {
+  "section": "assets",
+  "key": "stack-assets-index",
+  "title": "assets/index",
+  "href": "module-docs/internal/modules/assets_index.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_api",
+  "title": "commands/immutable_add_api",
+  "href": "module-docs/internal/modules/commands_immutable_add_api.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_auth",
+  "title": "commands/immutable_add_auth",
+  "href": "module-docs/internal/modules/commands_immutable_add_auth.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_db",
+  "title": "commands/immutable_add_db",
+  "href": "module-docs/internal/modules/commands_immutable_add_db.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_mobile",
+  "title": "commands/immutable_add_mobile",
+  "href": "module-docs/internal/modules/commands_immutable_add_mobile.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_payments",
+  "title": "commands/immutable_add_payments",
+  "href": "module-docs/internal/modules/commands_immutable_add_payments.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_queue",
+  "title": "commands/immutable_add_queue",
+  "href": "module-docs/internal/modules/commands_immutable_add_queue.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_ui",
+  "title": "commands/immutable_add_ui",
+  "href": "module-docs/internal/modules/commands_immutable_add_ui.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_add_worker",
+  "title": "commands/immutable_add_worker",
+  "href": "module-docs/internal/modules/commands_immutable_add_worker.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_delete_repos",
+  "title": "commands/immutable_delete_repos",
+  "href": "module-docs/internal/modules/commands_immutable_delete_repos.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_gen",
+  "title": "commands/immutable_gen",
+  "href": "module-docs/internal/modules/commands_immutable_gen.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_gen_channel",
+  "title": "commands/immutable_gen_channel",
+  "href": "module-docs/internal/modules/commands_immutable_gen_channel.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_gen_template",
+  "title": "commands/immutable_gen_template",
+  "href": "module-docs/internal/modules/commands_immutable_gen_template.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_genfile",
+  "title": "commands/immutable_genfile",
+  "href": "module-docs/internal/modules/commands_immutable_genfile.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_init",
+  "title": "commands/immutable_init",
+  "href": "module-docs/internal/modules/commands_immutable_init.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_links",
+  "title": "commands/immutable_links",
+  "href": "module-docs/internal/modules/commands_immutable_links.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_release",
+  "title": "commands/immutable_release",
+  "href": "module-docs/internal/modules/commands_immutable_release.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_repair",
+  "title": "commands/immutable_repair",
+  "href": "module-docs/internal/modules/commands_immutable_repair.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-immutable_settings",
+  "title": "commands/immutable_settings",
+  "href": "module-docs/internal/modules/commands_immutable_settings.html"
+ },
+ {
+  "section": "commands",
+  "key": "stack-commands-start",
+  "title": "commands/start",
+  "href": "module-docs/internal/modules/commands_start.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_api-command",
+  "title": "composite/add_api/command",
+  "href": "module-docs/internal/modules/composite_add_api_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_api-index",
+  "title": "composite/add_api/index",
+  "href": "module-docs/internal/modules/composite_add_api_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_auth-command",
+  "title": "composite/add_auth/command",
+  "href": "module-docs/internal/modules/composite_add_auth_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_auth-index",
+  "title": "composite/add_auth/index",
+  "href": "module-docs/internal/modules/composite_add_auth_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_db-command",
+  "title": "composite/add_db/command",
+  "href": "module-docs/internal/modules/composite_add_db_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_db-index",
+  "title": "composite/add_db/index",
+  "href": "module-docs/internal/modules/composite_add_db_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_mobile-command",
+  "title": "composite/add_mobile/command",
+  "href": "module-docs/internal/modules/composite_add_mobile_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_mobile-index",
+  "title": "composite/add_mobile/index",
+  "href": "module-docs/internal/modules/composite_add_mobile_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_payments-command",
+  "title": "composite/add_payments/command",
+  "href": "module-docs/internal/modules/composite_add_payments_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_payments-index",
+  "title": "composite/add_payments/index",
+  "href": "module-docs/internal/modules/composite_add_payments_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_queue-command",
+  "title": "composite/add_queue/command",
+  "href": "module-docs/internal/modules/composite_add_queue_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_queue-index",
+  "title": "composite/add_queue/index",
+  "href": "module-docs/internal/modules/composite_add_queue_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_ui-build_tool_agnostic_init_tasks_for_add_ui",
+  "title": "composite/add_ui/build_tool_agnostic_init_tasks_for_add_ui",
+  "href": "module-docs/internal/modules/composite_add_ui_build_tool_agnostic_init_tasks_for_add_ui.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_ui-command",
+  "title": "composite/add_ui/command",
+  "href": "module-docs/internal/modules/composite_add_ui_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_ui-init_react_app_for_add_ui",
+  "title": "composite/add_ui/init_react_app_for_add_ui",
+  "href": "module-docs/internal/modules/composite_add_ui_init_react_app_for_add_ui.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_worker-command",
+  "title": "composite/add_worker/command",
+  "href": "module-docs/internal/modules/composite_add_worker_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-add_worker-index",
+  "title": "composite/add_worker/index",
+  "href": "module-docs/internal/modules/composite_add_worker_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-delete_repos-command",
+  "title": "composite/delete_repos/command",
+  "href": "module-docs/internal/modules/composite_delete_repos_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-gen_channel-command",
+  "title": "composite/gen_channel/command",
+  "href": "module-docs/internal/modules/composite_gen_channel_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-gen_phoenix-index",
+  "title": "composite/gen_phoenix/index",
+  "href": "module-docs/internal/modules/composite_gen_phoenix_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-gen_react-index",
+  "title": "composite/gen_react/index",
+  "href": "module-docs/internal/modules/composite_gen_react_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-gen_template-command",
+  "title": "composite/gen_template/command",
+  "href": "module-docs/internal/modules/composite_gen_template_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-gen-command",
+  "title": "composite/gen/command",
+  "href": "module-docs/internal/modules/composite_gen_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-genfile-command",
+  "title": "composite/genfile/command",
+  "href": "module-docs/internal/modules/composite_genfile_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_agents-index",
+  "title": "composite/init_agents/index",
+  "href": "module-docs/internal/modules/composite_init_agents_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_deps-index",
+  "title": "composite/init_deps/index",
+  "href": "module-docs/internal/modules/composite_init_deps_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_docker-index",
+  "title": "composite/init_docker/index",
+  "href": "module-docs/internal/modules/composite_init_docker_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_graphify-index",
+  "title": "composite/init_graphify/index",
+  "href": "module-docs/internal/modules/composite_init_graphify_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_phoenix-configure_phoenix_to_format_react",
+  "title": "composite/init_phoenix/configure_phoenix_to_format_react",
+  "href": "module-docs/internal/modules/composite_init_phoenix_configure_phoenix_to_format_react.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_phoenix-configure_phoenix_to_serve_react",
+  "title": "composite/init_phoenix/configure_phoenix_to_serve_react",
+  "href": "module-docs/internal/modules/composite_init_phoenix_configure_phoenix_to_serve_react.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_phoenix-init_phoenix_umbrella_app",
+  "title": "composite/init_phoenix/init_phoenix_umbrella_app",
+  "href": "module-docs/internal/modules/composite_init_phoenix_init_phoenix_umbrella_app.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_react-build_tool_agnostic_init_tasks",
+  "title": "composite/init_react/build_tool_agnostic_init_tasks",
+  "href": "module-docs/internal/modules/composite_init_react_build_tool_agnostic_init_tasks.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_react-init_evolution",
+  "title": "composite/init_react/init_evolution",
+  "href": "module-docs/internal/modules/composite_init_react_init_evolution.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_react-init_react_app_with_createreactapp",
+  "title": "composite/init_react/init_react_app_with_createreactapp",
+  "href": "module-docs/internal/modules/composite_init_react_init_react_app_with_createreactapp.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_react-init_react_app_with_next",
+  "title": "composite/init_react/init_react_app_with_next",
+  "href": "module-docs/internal/modules/composite_init_react_init_react_app_with_next.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init_react-init_react_app_with_vite",
+  "title": "composite/init_react/init_react_app_with_vite",
+  "href": "module-docs/internal/modules/composite_init_react_init_react_app_with_vite.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-init-command",
+  "title": "composite/init/command",
+  "href": "module-docs/internal/modules/composite_init_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-links-command",
+  "title": "composite/links/command",
+  "href": "module-docs/internal/modules/composite_links_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-release-command",
+  "title": "composite/release/command",
+  "href": "module-docs/internal/modules/composite_release_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-release-index",
+  "title": "composite/release/index",
+  "href": "module-docs/internal/modules/composite_release_index.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-release-release",
+  "title": "composite/release/release",
+  "href": "module-docs/internal/modules/composite_release_release.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-repair-command",
+  "title": "composite/repair/command",
+  "href": "module-docs/internal/modules/composite_repair_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-settings-command",
+  "title": "composite/settings/command",
+  "href": "module-docs/internal/modules/composite_settings_command.html"
+ },
+ {
+  "section": "composite",
+  "key": "stack-composite-start-command",
+  "title": "composite/start/command",
+  "href": "module-docs/internal/modules/composite_start_command.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_application",
+  "title": "generators/add_api/add_api_application",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_application.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_controllers",
+  "title": "generators/add_api/add_api_controllers",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_controllers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_endpoint",
+  "title": "generators/add_api/add_api_endpoint",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_endpoint.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_gettext",
+  "title": "generators/add_api/add_api_gettext",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_gettext.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_mix_exs",
+  "title": "generators/add_api/add_api_mix_exs",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_mix_exs.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_readme",
+  "title": "generators/add_api/add_api_readme",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_readme.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_router",
+  "title": "generators/add_api/add_api_router",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_router.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_telemetry",
+  "title": "generators/add_api/add_api_telemetry",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_telemetry.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_test_files",
+  "title": "generators/add_api/add_api_test_files",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_test_files.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_user_socket",
+  "title": "generators/add_api/add_api_user_socket",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_user_socket.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-add_api_web_module",
+  "title": "generators/add_api/add_api_web_module",
+  "href": "module-docs/internal/modules/generators_add_api_add_api_web_module.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_api-index",
+  "title": "generators/add_api/index",
+  "href": "module-docs/internal/modules/generators_add_api.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_account",
+  "title": "generators/add_auth/add_auth_account",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_account.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_accounts",
+  "title": "generators/add_auth/add_auth_accounts",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_accounts.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_api_auth_plug",
+  "title": "generators/add_auth/add_auth_api_auth_plug",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_api_auth_plug.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_api_token",
+  "title": "generators/add_auth/add_auth_api_token",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_api_token.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_controllers",
+  "title": "generators/add_auth/add_auth_controllers",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_controllers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_mailpit",
+  "title": "generators/add_auth/add_auth_mailpit",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_mailpit.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_migration",
+  "title": "generators/add_auth/add_auth_migration",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_migration.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_modal",
+  "title": "generators/add_auth/add_auth_modal",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_modal.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_oauth_adapter",
+  "title": "generators/add_auth/add_auth_oauth_adapter",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_oauth_adapter.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_oauth_buttons",
+  "title": "generators/add_auth/add_auth_oauth_buttons",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_oauth_buttons.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_oauth_controller",
+  "title": "generators/add_auth/add_auth_oauth_controller",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_oauth_controller.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_oauth_providers",
+  "title": "generators/add_auth/add_auth_oauth_providers",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_oauth_providers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_passkeys",
+  "title": "generators/add_auth/add_auth_passkeys",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_passkeys.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_plug",
+  "title": "generators/add_auth/add_auth_plug",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_plug.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_react_components",
+  "title": "generators/add_auth/add_auth_react_components",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_react_components.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_router",
+  "title": "generators/add_auth/add_auth_router",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_router.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_swagger",
+  "title": "generators/add_auth/add_auth_swagger",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_swagger.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_typescript",
+  "title": "generators/add_auth/add_auth_typescript",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_typescript.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-add_auth_user_auth",
+  "title": "generators/add_auth/add_auth_user_auth",
+  "href": "module-docs/internal/modules/generators_add_auth_add_auth_user_auth.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-email_providers",
+  "title": "generators/add_auth/email_providers",
+  "href": "module-docs/internal/modules/generators_add_auth_email_providers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-index",
+  "title": "generators/add_auth/index",
+  "href": "module-docs/internal/modules/generators_add_auth.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_auth-oauth_providers",
+  "title": "generators/add_auth/oauth_providers",
+  "href": "module-docs/internal/modules/generators_add_auth_oauth_providers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_db-adapters",
+  "title": "generators/add_db/adapters",
+  "href": "module-docs/internal/modules/generators_add_db_adapters.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_db-index",
+  "title": "generators/add_db/index",
+  "href": "module-docs/internal/modules/generators_add_db_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_mobile-gen_mobile_app",
+  "title": "generators/add_mobile/gen_mobile_app",
+  "href": "module-docs/internal/modules/generators_add_mobile_gen_mobile_app.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_mobile-gen_mobile_keys",
+  "title": "generators/add_mobile/gen_mobile_keys",
+  "href": "module-docs/internal/modules/generators_add_mobile_gen_mobile_keys.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_context",
+  "title": "generators/add_payments/gen_payments_context",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_context.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_controller",
+  "title": "generators/add_payments/gen_payments_controller",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_controller.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_gateway",
+  "title": "generators/add_payments/gen_payments_gateway",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_gateway.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_migration",
+  "title": "generators/add_payments/gen_payments_migration",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_migration.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_schemas",
+  "title": "generators/add_payments/gen_payments_schemas",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_schemas.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_tests",
+  "title": "generators/add_payments/gen_payments_tests",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_tests.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-gen_payments_typescript",
+  "title": "generators/add_payments/gen_payments_typescript",
+  "href": "module-docs/internal/modules/generators_add_payments_gen_payments_typescript.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-index",
+  "title": "generators/add_payments/index",
+  "href": "module-docs/internal/modules/generators_add_payments.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_payments-payments_app_data",
+  "title": "generators/add_payments/payments_app_data",
+  "href": "module-docs/internal/modules/generators_add_payments_payments_app_data.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_queue-gen_lib_app",
+  "title": "generators/add_queue/gen_lib_app",
+  "href": "module-docs/internal/modules/generators_add_queue_gen_lib_app.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_queue-index",
+  "title": "generators/add_queue/index",
+  "href": "module-docs/internal/modules/generators_add_queue_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_ui-gen_update_apps_package_json",
+  "title": "generators/add_ui/gen_update_apps_package_json",
+  "href": "module-docs/internal/modules/generators_add_ui_gen_update_apps_package_json.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-add_worker-index",
+  "title": "generators/add_worker/index",
+  "href": "module-docs/internal/modules/generators_add_worker_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_channel-gen_demo_component",
+  "title": "generators/gen_channel/gen_demo_component",
+  "href": "module-docs/internal/modules/generators_gen_channel_gen_demo_component.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_channel-gen_phx_channel",
+  "title": "generators/gen_channel/gen_phx_channel",
+  "href": "module-docs/internal/modules/generators_gen_channel_gen_phx_channel.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_channel-gen_phx_channel_case",
+  "title": "generators/gen_channel/gen_phx_channel_case",
+  "href": "module-docs/internal/modules/generators_gen_channel_gen_phx_channel_case.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_channel-gen_phx_channel_cluster_test",
+  "title": "generators/gen_channel/gen_phx_channel_cluster_test",
+  "href": "module-docs/internal/modules/generators_gen_channel_gen_phx_channel_cluster_test.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_channel-gen_phx_channel_test",
+  "title": "generators/gen_channel/gen_phx_channel_test",
+  "href": "module-docs/internal/modules/generators_gen_channel_gen_phx_channel_test.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_channel-gen_react_channel",
+  "title": "generators/gen_channel/gen_react_channel",
+  "href": "module-docs/internal/modules/generators_gen_channel_gen_react_channel.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_migration",
+  "title": "generators/gen_phoenix/gen_migration",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_migration.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-create",
+  "title": "generators/gen_phoenix/gen_phx_context/create",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_create.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-custom",
+  "title": "generators/gen_phoenix/gen_phx_context/custom",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_custom.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-delete",
+  "title": "generators/gen_phoenix/gen_phx_context/delete",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_delete.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-get",
+  "title": "generators/gen_phoenix/gen_phx_context/get",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_get.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-index",
+  "title": "generators/gen_phoenix/gen_phx_context/index",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-list",
+  "title": "generators/gen_phoenix/gen_phx_context/list",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_list.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_context-update",
+  "title": "generators/gen_phoenix/gen_phx_context/update",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_context_update.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-create_route",
+  "title": "generators/gen_phoenix/gen_phx_controller/create_route",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_create_route.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-custom_route",
+  "title": "generators/gen_phoenix/gen_phx_controller/custom_route",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_custom_route.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-delete_route",
+  "title": "generators/gen_phoenix/gen_phx_controller/delete_route",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_delete_route.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-gen_json_handler",
+  "title": "generators/gen_phoenix/gen_phx_controller/gen_json_handler",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_gen_json_handler.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-index",
+  "title": "generators/gen_phoenix/gen_phx_controller/index",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-index_route",
+  "title": "generators/gen_phoenix/gen_phx_controller/index_route",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_index_route.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-show_route",
+  "title": "generators/gen_phoenix/gen_phx_controller/show_route",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_show_route.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-gen_phx_controller-update_route",
+  "title": "generators/gen_phoenix/gen_phx_controller/update_route",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_gen_phx_controller_update_route.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-phx_gen_context",
+  "title": "generators/gen_phoenix/phx_gen_context",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_phx_gen_context.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-phx_gen_json",
+  "title": "generators/gen_phoenix/phx_gen_json",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_phx_gen_json.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_phoenix-phx_gen_schema",
+  "title": "generators/gen_phoenix/phx_gen_schema",
+  "href": "module-docs/internal/modules/generators_gen_phoenix_phx_gen_schema.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-demo_components-gen_create_demo_component",
+  "title": "generators/gen_react/demo_components/gen_create_demo_component",
+  "href": "module-docs/internal/modules/generators_gen_react_demo_components_gen_create_demo_component.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-demo_components-gen_demo_component_styles",
+  "title": "generators/gen_react/demo_components/gen_demo_component_styles",
+  "href": "module-docs/internal/modules/generators_gen_react_demo_components_gen_demo_component_styles.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-demo_components-gen_full_demo_component",
+  "title": "generators/gen_react/demo_components/gen_full_demo_component",
+  "href": "module-docs/internal/modules/generators_gen_react_demo_components_gen_full_demo_component.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-demo_components-gen_list_demo_component",
+  "title": "generators/gen_react/demo_components/gen_list_demo_component",
+  "href": "module-docs/internal/modules/generators_gen_react_demo_components_gen_list_demo_component.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-demo_components-gen_show_demo_component",
+  "title": "generators/gen_react/demo_components/gen_show_demo_component",
+  "href": "module-docs/internal/modules/generators_gen_react_demo_components_gen_show_demo_component.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-demo_components-index",
+  "title": "generators/gen_react/demo_components/index",
+  "href": "module-docs/internal/modules/generators_gen_react_demo_components_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-gen_entitiy_requests",
+  "title": "generators/gen_react/gen_entitiy_requests",
+  "href": "module-docs/internal/modules/generators_gen_react_gen_entitiy_requests.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-gen_entity_api_response",
+  "title": "generators/gen_react/gen_entity_api_response",
+  "href": "module-docs/internal/modules/generators_gen_react_gen_entity_api_response.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-index",
+  "title": "generators/gen_react/index",
+  "href": "module-docs/internal/modules/generators_gen_react.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-state-index",
+  "title": "generators/gen_react/state/index",
+  "href": "module-docs/internal/modules/generators_gen_react_state_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-state-reducers",
+  "title": "generators/gen_react/state/reducers",
+  "href": "module-docs/internal/modules/generators_gen_react_state_reducers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-state-selectors",
+  "title": "generators/gen_react/state/selectors",
+  "href": "module-docs/internal/modules/generators_gen_react_state_selectors.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-gen_react-state-test",
+  "title": "generators/gen_react/state/test",
+  "href": "module-docs/internal/modules/generators_gen_react_state_test.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-index",
+  "title": "generators/index",
+  "href": "module-docs/internal/modules/generators_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_agents_md",
+  "title": "generators/init_configs/gen_agents_md",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_agents_md.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_connections",
+  "title": "generators/init_configs/gen_connections",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_connections.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_cursorrules",
+  "title": "generators/init_configs/gen_cursorrules",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_cursorrules.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_cursorrules_phoenix",
+  "title": "generators/init_configs/gen_cursorrules_phoenix",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_cursorrules_phoenix.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_cursorrules_react",
+  "title": "generators/init_configs/gen_cursorrules_react",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_cursorrules_react.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_devcfgenv",
+  "title": "generators/init_configs/gen_devcfgenv",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_devcfgenv.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_dockercfgenv",
+  "title": "generators/init_configs/gen_dockercfgenv",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_dockercfgenv.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_gitignore",
+  "title": "generators/init_configs/gen_gitignore",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_gitignore.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_gitignore_phoenix",
+  "title": "generators/init_configs/gen_gitignore_phoenix",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_gitignore_phoenix.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_gitignore_react",
+  "title": "generators/init_configs/gen_gitignore_react",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_gitignore_react.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_keys",
+  "title": "generators/init_configs/gen_keys",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_keys.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_readme",
+  "title": "generators/init_configs/gen_readme",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_readme.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_readme_phoenix",
+  "title": "generators/init_configs/gen_readme_phoenix",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_readme_phoenix.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_readme_react",
+  "title": "generators/init_configs/gen_readme_react",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_readme_react.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-gen_tool_versions",
+  "title": "generators/init_configs/gen_tool_versions",
+  "href": "module-docs/internal/modules/generators_init_configs_gen_tool_versions.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-index",
+  "title": "generators/init_configs/index",
+  "href": "module-docs/internal/modules/generators_init_configs_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_configs-typescript_style_rules",
+  "title": "generators/init_configs/typescript_style_rules",
+  "href": "module-docs/internal/modules/generators_init_configs_typescript_style_rules.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-compose_parts",
+  "title": "generators/init_docker/compose_parts",
+  "href": "module-docs/internal/modules/generators_init_docker_compose_parts.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-docker_names",
+  "title": "generators/init_docker/docker_names",
+  "href": "module-docs/internal/modules/generators_init_docker_docker_names.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_docker_component",
+  "title": "generators/init_docker/gen_docker_component",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_docker_component.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_docker_shared",
+  "title": "generators/init_docker/gen_docker_shared",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_docker_shared.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_dockercfgenv",
+  "title": "generators/init_docker/gen_dockercfgenv",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_dockercfgenv.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_dockercompose",
+  "title": "generators/init_docker/gen_dockercompose",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_dockercompose.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_dockercompose_cluster",
+  "title": "generators/init_docker/gen_dockercompose_cluster",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_dockercompose_cluster.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_dockercompose_isolated",
+  "title": "generators/init_docker/gen_dockercompose_isolated",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_dockercompose_isolated.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_dockerenv",
+  "title": "generators/init_docker/gen_dockerenv",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_dockerenv.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_dockerignore",
+  "title": "generators/init_docker/gen_dockerignore",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_dockerignore.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_docker-gen_release_component_task",
+  "title": "generators/init_docker/gen_release_component_task",
+  "href": "module-docs/internal/modules/generators_init_docker_gen_release_component_task.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-elixir_os_helpers",
+  "title": "generators/init_phoenix/elixir_os_helpers",
+  "href": "module-docs/internal/modules/generators_init_phoenix_elixir_os_helpers.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_cluster_monitor",
+  "title": "generators/init_phoenix/gen_cluster_monitor",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_cluster_monitor.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_cluster_test_script",
+  "title": "generators/init_phoenix/gen_cluster_test_script",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_cluster_test_script.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_config_export",
+  "title": "generators/init_phoenix/gen_config_export",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_config_export.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_credo_config",
+  "title": "generators/init_phoenix/gen_credo_config",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_credo_config.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_custom_compiler",
+  "title": "generators/init_phoenix/gen_custom_compiler",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_custom_compiler.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_custom_formatter",
+  "title": "generators/init_phoenix/gen_custom_formatter",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_custom_formatter.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_fallback_controller",
+  "title": "generators/init_phoenix/gen_fallback_controller",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_fallback_controller.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_id_validation_plug",
+  "title": "generators/init_phoenix/gen_id_validation_plug",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_id_validation_plug.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_infisical",
+  "title": "generators/init_phoenix/gen_infisical",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_infisical.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_lib_formatter",
+  "title": "generators/init_phoenix/gen_lib_formatter",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_lib_formatter.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_os_adapter",
+  "title": "generators/init_phoenix/gen_os_adapter",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_os_adapter.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_page_handler",
+  "title": "generators/init_phoenix/gen_page_handler",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_page_handler.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_status_controller",
+  "title": "generators/init_phoenix/gen_status_controller",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_status_controller.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_swagger",
+  "title": "generators/init_phoenix/gen_swagger",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_swagger.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_user_socket",
+  "title": "generators/init_phoenix/gen_user_socket",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_user_socket.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-gen_vite_supervisor",
+  "title": "generators/init_phoenix/gen_vite_supervisor",
+  "href": "module-docs/internal/modules/generators_init_phoenix_gen_vite_supervisor.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-phx_utils-gen_chunk_util",
+  "title": "generators/init_phoenix/phx_utils/gen_chunk_util",
+  "href": "module-docs/internal/modules/generators_init_phoenix_phx_utils_gen_chunk_util.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-phx_utils-gen_dynamic_query_util",
+  "title": "generators/init_phoenix/phx_utils/gen_dynamic_query_util",
+  "href": "module-docs/internal/modules/generators_init_phoenix_phx_utils_gen_dynamic_query_util.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-phx_utils-gen_map_util",
+  "title": "generators/init_phoenix/phx_utils/gen_map_util",
+  "href": "module-docs/internal/modules/generators_init_phoenix_phx_utils_gen_map_util.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-phx_utils-gen_paginate_util",
+  "title": "generators/init_phoenix/phx_utils/gen_paginate_util",
+  "href": "module-docs/internal/modules/generators_init_phoenix_phx_utils_gen_paginate_util.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_phoenix-phx_utils-index",
+  "title": "generators/init_phoenix/phx_utils/index",
+  "href": "module-docs/internal/modules/generators_init_phoenix_phx_utils_index.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_evolution_brotli_types",
+  "title": "generators/init_react/evolution/gen_evolution_brotli_types",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_evolution_brotli_types.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_evolution_css",
+  "title": "generators/init_react/evolution/gen_evolution_css",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_evolution_css.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_evolution_player",
+  "title": "generators/init_react/evolution/gen_evolution_player",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_evolution_player.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_evolution_reactions",
+  "title": "generators/init_react/evolution/gen_evolution_reactions",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_evolution_reactions.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_evolution_timeline",
+  "title": "generators/init_react/evolution/gen_evolution_timeline",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_evolution_timeline.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_evolution_tsx",
+  "title": "generators/init_react/evolution/gen_evolution_tsx",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_evolution_tsx.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-evolution-gen_vite_brotli",
+  "title": "generators/init_react/evolution/gen_vite_brotli",
+  "href": "module-docs/internal/modules/generators_init_react_evolution_gen_vite_brotli.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_app_css",
+  "title": "generators/init_react/gen_app_css",
+  "href": "module-docs/internal/modules/generators_init_react_gen_app_css.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_app_tsx",
+  "title": "generators/init_react/gen_app_tsx",
+  "href": "module-docs/internal/modules/generators_init_react_gen_app_tsx.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_apps_oxfmt_config",
+  "title": "generators/init_react/gen_apps_oxfmt_config",
+  "href": "module-docs/internal/modules/generators_init_react_gen_apps_oxfmt_config.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_apps_package_json",
+  "title": "generators/init_react/gen_apps_package_json",
+  "href": "module-docs/internal/modules/generators_init_react_gen_apps_package_json.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_apps_pnpm_workspace",
+  "title": "generators/init_react/gen_apps_pnpm_workspace",
+  "href": "module-docs/internal/modules/generators_init_react_gen_apps_pnpm_workspace.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_apps_typedoc_config",
+  "title": "generators/init_react/gen_apps_typedoc_config",
+  "href": "module-docs/internal/modules/generators_init_react_gen_apps_typedoc_config.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_index_css",
+  "title": "generators/init_react/gen_index_css",
+  "href": "module-docs/internal/modules/generators_init_react_gen_index_css.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_index-html",
+  "title": "generators/init_react/gen_index.html",
+  "href": "module-docs/internal/modules/generators_init_react_gen_index.html.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_lorem_utils",
+  "title": "generators/init_react/gen_lorem_utils",
+  "href": "module-docs/internal/modules/generators_init_react_gen_lorem_utils.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_react_config",
+  "title": "generators/init_react/gen_react_config",
+  "href": "module-docs/internal/modules/generators_init_react_gen_react_config.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_request_lib",
+  "title": "generators/init_react/gen_request_lib",
+  "href": "module-docs/internal/modules/generators_init_react_gen_request_lib.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_socket_context",
+  "title": "generators/init_react/gen_socket_context",
+  "href": "module-docs/internal/modules/generators_init_react_gen_socket_context.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_ssr_lib",
+  "title": "generators/init_react/gen_ssr_lib",
+  "href": "module-docs/internal/modules/generators_init_react_gen_ssr_lib.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_store",
+  "title": "generators/init_react/gen_store",
+  "href": "module-docs/internal/modules/generators_init_react_gen_store.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-gen_vitest_configs",
+  "title": "generators/init_react/gen_vitest_configs",
+  "href": "module-docs/internal/modules/generators_init_react_gen_vitest_configs.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-init_react-remove_vite_template_assets",
+  "title": "generators/init_react/remove_vite_template_assets",
+  "href": "module-docs/internal/modules/generators_init_react_remove_vite_template_assets.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-gen_build_envs",
+  "title": "generators/release/gen_build_envs",
+  "href": "module-docs/internal/modules/generators_release_gen_build_envs.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-gen_release_dockerfile",
+  "title": "generators/release/gen_release_dockerfile",
+  "href": "module-docs/internal/modules/generators_release_gen_release_dockerfile.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-gen_release_terraform",
+  "title": "generators/release/gen_release_terraform",
+  "href": "module-docs/internal/modules/generators_release_gen_release_terraform.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-terraform-tf_aws",
+  "title": "generators/release/terraform/tf_aws",
+  "href": "module-docs/internal/modules/generators_release_terraform_tf_aws.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-terraform-tf_azure",
+  "title": "generators/release/terraform/tf_azure",
+  "href": "module-docs/internal/modules/generators_release_terraform_tf_azure.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-terraform-tf_common",
+  "title": "generators/release/terraform/tf_common",
+  "href": "module-docs/internal/modules/generators_release_terraform_tf_common.html"
+ },
+ {
+  "section": "generators",
+  "key": "stack-generators-release-terraform-tf_gcp",
+  "title": "generators/release/terraform/tf_gcp",
+  "href": "module-docs/internal/modules/generators_release_terraform_tf_gcp.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_api-index",
+  "title": "injectors/add_api/index",
+  "href": "module-docs/internal/modules/injectors_add_api.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_api-inject_api_to_config",
+  "title": "injectors/add_api/inject_api_to_config",
+  "href": "module-docs/internal/modules/injectors_add_api_inject_api_to_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_api-inject_api_to_dev_config",
+  "title": "injectors/add_api/inject_api_to_dev_config",
+  "href": "module-docs/internal/modules/injectors_add_api_inject_api_to_dev_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_api-inject_api_to_runtime_config",
+  "title": "injectors/add_api/inject_api_to_runtime_config",
+  "href": "module-docs/internal/modules/injectors_add_api_inject_api_to_runtime_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_api-inject_api_to_umbrella_mix",
+  "title": "injectors/add_api/inject_api_to_umbrella_mix",
+  "href": "module-docs/internal/modules/injectors_add_api_inject_api_to_umbrella_mix.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_config_root",
+  "title": "injectors/add_auth/add_auth_config_root",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_config_root.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_custom_compiler",
+  "title": "injectors/add_auth/add_auth_custom_compiler",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_custom_compiler.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_docker_config",
+  "title": "injectors/add_auth/add_auth_docker_config",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_docker_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_email",
+  "title": "injectors/add_auth/add_auth_email",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_email.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_keys",
+  "title": "injectors/add_auth/add_auth_keys",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_keys.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_mix_dependency",
+  "title": "injectors/add_auth/add_auth_mix_dependency",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_mix_dependency.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_mobile_wiring",
+  "title": "injectors/add_auth/add_auth_mobile_wiring",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_mobile_wiring.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_require_2fa",
+  "title": "injectors/add_auth/add_auth_require_2fa",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_require_2fa.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_test_config",
+  "title": "injectors/add_auth/add_auth_test_config",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_test_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_ui_wiring",
+  "title": "injectors/add_auth/add_auth_ui_wiring",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_ui_wiring.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-add_auth_web_api_auth",
+  "title": "injectors/add_auth/add_auth_web_api_auth",
+  "href": "module-docs/internal/modules/injectors_add_auth_add_auth_web_api_auth.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-index",
+  "title": "injectors/add_auth/index",
+  "href": "module-docs/internal/modules/injectors_add_auth.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_auth-inject_swagger_auth",
+  "title": "injectors/add_auth/inject_swagger_auth",
+  "href": "module-docs/internal/modules/injectors_add_auth_inject_swagger_auth.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_db-index",
+  "title": "injectors/add_db/index",
+  "href": "module-docs/internal/modules/injectors_add_db_index.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_db-phx_ecto_extras",
+  "title": "injectors/add_db/phx_ecto_extras",
+  "href": "module-docs/internal/modules/injectors_add_db_phx_ecto_extras.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_mobile-index",
+  "title": "injectors/add_mobile/index",
+  "href": "module-docs/internal/modules/injectors_add_mobile_index.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_payments-index",
+  "title": "injectors/add_payments/index",
+  "href": "module-docs/internal/modules/injectors_add_payments_index.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_queue-index",
+  "title": "injectors/add_queue/index",
+  "href": "module-docs/internal/modules/injectors_add_queue.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_queue-inject_lib_app_to_umbrella",
+  "title": "injectors/add_queue/inject_lib_app_to_umbrella",
+  "href": "module-docs/internal/modules/injectors_add_queue_inject_lib_app_to_umbrella.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_queue-inject_queue_entry",
+  "title": "injectors/add_queue/inject_queue_entry",
+  "href": "module-docs/internal/modules/injectors_add_queue_inject_queue_entry.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_queue-inject_queue_to_core",
+  "title": "injectors/add_queue/inject_queue_to_core",
+  "href": "module-docs/internal/modules/injectors_add_queue_inject_queue_to_core.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_package_minimal_for_add_ui",
+  "title": "injectors/add_ui/inject_ui_package_minimal_for_add_ui",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_package_minimal_for_add_ui.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_static_serving",
+  "title": "injectors/add_ui/inject_ui_static_serving",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_static_serving.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_to_custom_compiler",
+  "title": "injectors/add_ui/inject_ui_to_custom_compiler",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_to_custom_compiler.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_to_custom_formatter",
+  "title": "injectors/add_ui/inject_ui_to_custom_formatter",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_to_custom_formatter.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_to_page_controller",
+  "title": "injectors/add_ui/inject_ui_to_page_controller",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_to_page_controller.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_to_page_controller_add_ui",
+  "title": "injectors/add_ui/inject_ui_to_page_controller_add_ui",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_to_page_controller_add_ui.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_to_router",
+  "title": "injectors/add_ui/inject_ui_to_router",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_to_router.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_ui-inject_ui_to_vite_supervisor",
+  "title": "injectors/add_ui/inject_ui_to_vite_supervisor",
+  "href": "module-docs/internal/modules/injectors_add_ui_inject_ui_to_vite_supervisor.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-add_worker-index",
+  "title": "injectors/add_worker/index",
+  "href": "module-docs/internal/modules/injectors_add_worker_index.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-gen_channel-inject_channel_to_socket",
+  "title": "injectors/gen_channel/inject_channel_to_socket",
+  "href": "module-docs/internal/modules/injectors_gen_channel_inject_channel_to_socket.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-gen_phoenix-inject_gen_api_auth",
+  "title": "injectors/gen_phoenix/inject_gen_api_auth",
+  "href": "module-docs/internal/modules/injectors_gen_phoenix_inject_gen_api_auth.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-gen_phoenix-inject_gen_db",
+  "title": "injectors/gen_phoenix/inject_gen_db",
+  "href": "module-docs/internal/modules/injectors_gen_phoenix_inject_gen_db.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-gen_phoenix-inject_router",
+  "title": "injectors/gen_phoenix/inject_router",
+  "href": "module-docs/internal/modules/injectors_gen_phoenix_inject_router.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-gen_phoenix-mark_schema",
+  "title": "injectors/gen_phoenix/mark_schema",
+  "href": "module-docs/internal/modules/injectors_gen_phoenix_mark_schema.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-gen_react-add_reducer_to_global",
+  "title": "injectors/gen_react/add_reducer_to_global",
+  "href": "module-docs/internal/modules/injectors_gen_react_add_reducer_to_global.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-index",
+  "title": "injectors/index",
+  "href": "module-docs/internal/modules/injectors_index.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_agents-inject_agents_script_package",
+  "title": "injectors/init_agents/inject_agents_script_package",
+  "href": "module-docs/internal/modules/injectors_init_agents_inject_agents_script_package.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_docker-inject_docker_scripts_package",
+  "title": "injectors/init_docker/inject_docker_scripts_package",
+  "href": "module-docs/internal/modules/injectors_init_docker_inject_docker_scripts_package.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_app_declarations",
+  "title": "injectors/init_phoenix/inject_app_declarations",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_app_declarations.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_cluster_deps",
+  "title": "injectors/init_phoenix/inject_cluster_deps",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_cluster_deps.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_cluster_to_application",
+  "title": "injectors/init_phoenix/inject_cluster_to_application",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_cluster_to_application.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_custom_compile_to_mix_exs",
+  "title": "injectors/init_phoenix/inject_custom_compile_to_mix_exs",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_custom_compile_to_mix_exs.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_custom_format_to_mix_exs",
+  "title": "injectors/init_phoenix/inject_custom_format_to_mix_exs",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_custom_format_to_mix_exs.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_deps_get_aliases_to_mix_exs",
+  "title": "injectors/init_phoenix/inject_deps_get_aliases_to_mix_exs",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_deps_get_aliases_to_mix_exs.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_dev_config",
+  "title": "injectors/init_phoenix/inject_dev_config",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_dev_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_dynamic_port_config",
+  "title": "injectors/init_phoenix/inject_dynamic_port_config",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_dynamic_port_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_env_config_folders",
+  "title": "injectors/init_phoenix/inject_env_config_folders",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_env_config_folders.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_lib_source_paths",
+  "title": "injectors/init_phoenix/inject_lib_source_paths",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_lib_source_paths.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_page_to_router",
+  "title": "injectors/init_phoenix/inject_page_to_router",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_page_to_router.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_phoenix_deps",
+  "title": "injectors/init_phoenix/inject_phoenix_deps",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_phoenix_deps.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_phx_moduledocs",
+  "title": "injectors/init_phoenix/inject_phx_moduledocs",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_phx_moduledocs.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_runtime_keys",
+  "title": "injectors/init_phoenix/inject_runtime_keys",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_runtime_keys.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_scrinever_to_repo",
+  "title": "injectors/init_phoenix/inject_scrinever_to_repo",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_scrinever_to_repo.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_socket_to_endpoint",
+  "title": "injectors/init_phoenix/inject_socket_to_endpoint",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_socket_to_endpoint.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_static_ouput_to_endpoint",
+  "title": "injectors/init_phoenix/inject_static_ouput_to_endpoint",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_static_ouput_to_endpoint.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_status_route",
+  "title": "injectors/init_phoenix/inject_status_route",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_status_route.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_swagger_config",
+  "title": "injectors/init_phoenix/inject_swagger_config",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_swagger_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_swagger_route",
+  "title": "injectors/init_phoenix/inject_swagger_route",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_swagger_route.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_test_config",
+  "title": "injectors/init_phoenix/inject_test_config",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_test_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_test_helper_exclusions",
+  "title": "injectors/init_phoenix/inject_test_helper_exclusions",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_test_helper_exclusions.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_vite_supervisor_to_application_ex",
+  "title": "injectors/init_phoenix/inject_vite_supervisor_to_application_ex",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_vite_supervisor_to_application_ex.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_vite_watcher_to_config",
+  "title": "injectors/init_phoenix/inject_vite_watcher_to_config",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_vite_watcher_to_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-inject_web_endpoint",
+  "title": "injectors/init_phoenix/inject_web_endpoint",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_inject_web_endpoint.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_phoenix-mark_router",
+  "title": "injectors/init_phoenix/mark_router",
+  "href": "module-docs/internal/modules/injectors_init_phoenix_mark_router.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_build_aliases",
+  "title": "injectors/init_react/inject_build_aliases",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_build_aliases.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_display_font",
+  "title": "injectors/init_react/inject_display_font",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_display_font.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_evolution_vite",
+  "title": "injectors/init_react/inject_evolution_vite",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_evolution_vite.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_main_tsx_doc",
+  "title": "injectors/init_react/inject_main_tsx_doc",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_main_tsx_doc.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_package_scripts",
+  "title": "injectors/init_react/inject_package_scripts",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_package_scripts.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_react_deps",
+  "title": "injectors/init_react/inject_react_deps",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_react_deps.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_redux_provider",
+  "title": "injectors/init_react/inject_redux_provider",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_redux_provider.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_socket_provider",
+  "title": "injectors/init_react/inject_socket_provider",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_socket_provider.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_ui_package_minimal",
+  "title": "injectors/init_react/inject_ui_package_minimal",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_ui_package_minimal.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_vite_build_output",
+  "title": "injectors/init_react/inject_vite_build_output",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_vite_build_output.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-init_react-inject_vite_deps",
+  "title": "injectors/init_react/inject_vite_deps",
+  "href": "module-docs/internal/modules/injectors_init_react_inject_vite_deps.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-release-index",
+  "title": "injectors/release/index",
+  "href": "module-docs/internal/modules/injectors_release.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-release-inject_components_config",
+  "title": "injectors/release/inject_components_config",
+  "href": "module-docs/internal/modules/injectors_release_inject_components_config.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-release-inject_packages_to_dep_manager",
+  "title": "injectors/release/inject_packages_to_dep_manager",
+  "href": "module-docs/internal/modules/injectors_release_inject_packages_to_dep_manager.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-release-inject_release_manager_to_mix",
+  "title": "injectors/release/inject_release_manager_to_mix",
+  "href": "module-docs/internal/modules/injectors_release_inject_release_manager_to_mix.html"
+ },
+ {
+  "section": "injectors",
+  "key": "stack-injectors-release-inject_release_runtime_config",
+  "title": "injectors/release/inject_release_runtime_config",
+  "href": "module-docs/internal/modules/injectors_release_inject_release_runtime_config.html"
+ },
+ {
+  "section": "prompts",
+  "key": "stack-prompts-git",
+  "title": "prompts/git",
+  "href": "module-docs/internal/modules/prompts_git.html"
+ },
+ {
+  "section": "prompts",
+  "key": "stack-prompts-index",
+  "title": "prompts/index",
+  "href": "module-docs/internal/modules/prompts_index.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-genfile-gen_target",
+  "title": "readers/genfile/gen_target",
+  "href": "module-docs/internal/modules/readers_genfile_gen_target.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-genfile-generator",
+  "title": "readers/genfile/generator",
+  "href": "module-docs/internal/modules/readers_genfile_generator.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-genfile-index",
+  "title": "readers/genfile/index",
+  "href": "module-docs/internal/modules/readers_genfile_index.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-genfile-typedict",
+  "title": "readers/genfile/typedict",
+  "href": "module-docs/internal/modules/readers_genfile_typedict.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-get_app_data",
+  "title": "readers/get_app_data",
+  "href": "module-docs/internal/modules/readers_get_app_data.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-get_components",
+  "title": "readers/get_components",
+  "href": "module-docs/internal/modules/readers_get_components.html"
+ },
+ {
+  "section": "readers",
+  "key": "stack-readers-get_database",
+  "title": "readers/get_database",
+  "href": "module-docs/internal/modules/readers_get_database.html"
+ },
+ {
+  "section": "repair",
+  "key": "stack-repair-adapters-index",
+  "title": "repair/adapters/index",
+  "href": "module-docs/internal/modules/repair_adapters_index.html"
+ },
+ {
+  "section": "repair",
+  "key": "stack-repair-adapters-openai",
+  "title": "repair/adapters/openai",
+  "href": "module-docs/internal/modules/repair_adapters_openai.html"
+ },
+ {
+  "section": "repair",
+  "key": "stack-repair-index",
+  "title": "repair/index",
+  "href": "module-docs/internal/modules/repair_index.html"
+ },
+ {
+  "section": "repair",
+  "key": "stack-repair-types-full",
+  "title": "repair/types/full",
+  "href": "module-docs/internal/modules/repair_types_full.html"
+ },
+ {
+  "section": "runners",
+  "key": "stack-runners-index",
+  "title": "runners/index",
+  "href": "module-docs/internal/modules/runners_index.html"
+ },
+ {
+  "section": "runners",
+  "key": "stack-runners-nomix",
+  "title": "runners/nomix",
+  "href": "module-docs/internal/modules/runners_nomix.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-chunk",
+  "title": "utils/chunk",
+  "href": "module-docs/internal/modules/utils_chunk.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-command",
+  "title": "utils/command",
+  "href": "module-docs/internal/modules/utils_command.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-config_paths",
+  "title": "utils/config_paths",
+  "href": "module-docs/internal/modules/utils_config_paths.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-cors",
+  "title": "utils/cors",
+  "href": "module-docs/internal/modules/utils_cors.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-database",
+  "title": "utils/database",
+  "href": "module-docs/internal/modules/utils_database.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-db_names",
+  "title": "utils/db_names",
+  "href": "module-docs/internal/modules/utils_db_names.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-dep_cache",
+  "title": "utils/dep_cache",
+  "href": "module-docs/internal/modules/utils_dep_cache.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-edit_once",
+  "title": "utils/edit_once",
+  "href": "module-docs/internal/modules/utils_edit_once.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-exit",
+  "title": "utils/exit",
+  "href": "module-docs/internal/modules/utils_exit.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-flags",
+  "title": "utils/flags",
+  "href": "module-docs/internal/modules/utils_flags.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-format",
+  "title": "utils/format",
+  "href": "module-docs/internal/modules/utils_format.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-gen_header",
+  "title": "utils/gen_header",
+  "href": "module-docs/internal/modules/utils_gen_header.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-git",
+  "title": "utils/git",
+  "href": "module-docs/internal/modules/utils_git.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-history_cache",
+  "title": "utils/history_cache",
+  "href": "module-docs/internal/modules/utils_history_cache.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-imm_libs",
+  "title": "utils/imm_libs",
+  "href": "module-docs/internal/modules/utils_imm_libs.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-logger",
+  "title": "utils/logger",
+  "href": "module-docs/internal/modules/utils_logger.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-lorem",
+  "title": "utils/lorem",
+  "href": "module-docs/internal/modules/utils_lorem.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-map",
+  "title": "utils/map",
+  "href": "module-docs/internal/modules/utils_map.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-mobile_names",
+  "title": "utils/mobile_names",
+  "href": "module-docs/internal/modules/utils_mobile_names.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-moduledoc",
+  "title": "utils/moduledoc",
+  "href": "module-docs/internal/modules/utils_moduledoc.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-name_in_use",
+  "title": "utils/name_in_use",
+  "href": "module-docs/internal/modules/utils_name_in_use.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-os_adapter",
+  "title": "utils/os_adapter",
+  "href": "module-docs/internal/modules/utils_os_adapter.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-path",
+  "title": "utils/path",
+  "href": "module-docs/internal/modules/utils_path.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-profile",
+  "title": "utils/profile",
+  "href": "module-docs/internal/modules/utils_profile.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-quick",
+  "title": "utils/quick",
+  "href": "module-docs/internal/modules/utils_quick.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-settings-index",
+  "title": "utils/settings/index",
+  "href": "module-docs/internal/modules/utils_settings_index.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-shared_typescript",
+  "title": "utils/shared_typescript",
+  "href": "module-docs/internal/modules/utils_shared_typescript.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-string",
+  "title": "utils/string",
+  "href": "module-docs/internal/modules/utils_string.html"
+ },
+ {
+  "section": "utils",
+  "key": "stack-utils-versions",
+  "title": "utils/versions",
+  "href": "module-docs/internal/modules/utils_versions.html"
+ }
+]
