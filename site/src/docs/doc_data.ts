@@ -58,6 +58,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
     description: "Dataflow in the ImmutableStack centers around principles of determinism and composability.",
     content: "dataflow",
   },
+  determinism: {
+    description:
+      'The term "deterministic" applies to any process that, when given the exact same conditions, yields the exact same result.',
+    content: "determinism",
+  },
   composability: {
     description:
       "Software Composability is the degree to which components of a software can be rearranged without additional process edits.",
