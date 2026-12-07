@@ -20,6 +20,7 @@ import { SiteStore } from "./store";
 
 import { lazy, Suspense } from "react";
 import { DocsMenu } from "./docs/DocsMenu";
+import { DocFooter } from "./docs/DocFooter";
 import { Install } from "./install/Install";
 import "./App.css";
 import "./demo/demo.css";
@@ -72,6 +73,7 @@ function App() {
           <Install />
           </Slide>
           <HomePitches />
+          <DocFooter root="./" />
         </Deck>
     </Provider>
   );

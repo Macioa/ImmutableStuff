@@ -9,7 +9,7 @@
  * @example
  * ```ts
  * import { DOC_SECTIONS } from "./sections";
- * DOC_SECTIONS.map(({ title }) => title); // ["What? Why?", "Explainers", ...]
+ * DOC_SECTIONS.map(({ title }) => title); // ["...What? ...Why?", "Explainers", ...]
  * ```
  */
 import INTERNAL_MODULES from "./modules_internal.json" with { type: "json" };
@@ -73,11 +73,8 @@ export const isPending = ({ body, href }: DocPage) => !href && (body?.endsWith(P
 export const DOC_SECTIONS: DocSection[] = [
   {
     key: "what-why",
-    title: "What? Why?",
-    pages: [
-      { key: "what", title: "What is the Immutable Stack?", body: placeholder("What it is") },
-      { key: "why", title: "Why this stack?", body: placeholder("Why it exists") },
-    ],
+    title: "...What? ...Why?",
+    pages: [{ key: "what-why", title: "...What? ...Why?", body: placeholder("What it is and why it exists") }],
   },
   {
     key: "explainers",
@@ -99,19 +96,7 @@ export const DOC_SECTIONS: DocSection[] = [
   {
     key: "getting-started",
     title: "Getting Started",
-    pages: [
-      { key: "install", title: "Install", body: placeholder("Install") },
-      { key: "first-project", title: "Your first project", body: placeholder("First project") },
-    ],
-  },
-  {
-    key: "commands",
-    title: "Commands",
-    pages: [
-      { key: "init", title: "-init", body: placeholder("immutable -init") },
-      { key: "gen", title: "-genfile / -gen", body: placeholder("immutable -genfile and -gen") },
-      { key: "add", title: "-add_* commands", body: placeholder("immutable -add_*") },
-    ],
+    pages: [{ key: "getting-started", title: "Getting Started", body: placeholder("Install and your first project") }],
   },
   {
     key: "deploy",

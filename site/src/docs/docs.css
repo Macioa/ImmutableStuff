@@ -139,21 +139,31 @@
   padding-top: 0;
 }
 
-/* Index of every docs page under the article */
+/* Site footer: every docs page, small and dense, as many columns as fit */
+.doc-footer {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1rem;
+  padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--imm-line);
+}
+
 .doc-index {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1rem 1.5rem;
-  padding: 1rem 0.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.4rem 0.9rem;
+  max-width: 1200px;
+  margin: 0 auto;
   text-align: left;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
 }
 
 .doc-index h2 {
-  margin: 0 0 0.35rem;
-  font-size: 0.7rem;
+  margin: 0 0 0.15rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--imm-muted);
 }
@@ -164,12 +174,20 @@
   list-style: none;
 }
 
-.doc-index li + li {
-  margin-top: 0.2rem;
+.doc-index a,
+.doc-index .doc-pending {
+  display: block;
+  overflow-wrap: anywhere;
 }
 
 .doc-index a {
   color: var(--imm-cyan);
+}
+
+@media (max-width: 360px) {
+  .doc-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* The menu row's link fills the row */
