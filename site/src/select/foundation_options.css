@@ -246,6 +246,7 @@
   inset: 0;
   transform: translateZ(calc(var(--z) * -600px + (0.4 - var(--p)) * 500px));
   opacity: calc(1 - var(--z) * 0.17);
+  will-change: transform;
 }
 
 .fo2-pair i {
@@ -253,8 +254,7 @@
   top: 4%;
   bottom: 4%;
   width: 7vw;
-  background: var(--flutes);
-  box-shadow: inset -10px 0 18px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, 0.45)), var(--flutes);
   border-top: 18px solid #dfe4f4;
   border-bottom: 18px solid #dfe4f4;
 }
@@ -268,14 +268,29 @@
 }
 
 /* Floor and ceiling: long planes laid along the hall, moved by the same scroll offset as the
-   columns (translateZ), so they travel together. Each starts 600px in front of the first pair. */
+   columns (translateZ), so they travel together. Each starts 250px in front of the first pair.
+   Kept as small as the view needs and on their own layers: scrolling only recomposites them. */
 .fo2-floor,
 .fo2-ceiling {
-  --travel: translateZ(calc((0.4 - var(--p)) * 500px + 600px));
+  --travel: translateZ(calc((0.4 - var(--p)) * 500px + 250px));
   position: absolute;
-  left: -50%;
-  width: 200%;
-  height: 3600px;
+  left: -25%;
+  width: 150%;
+  height: 2800px;
+  will-change: transform;
+}
+
+/* Depth fog over floor and ceiling: one static gradient, instead of blurred shadows on the planes */
+.deck-slide.fo2-d::after {
+  content: "";
+  z-index: 0;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 30% at 50% 50%, rgba(13, 13, 26, 0.95), transparent 100%),
+    linear-gradient(rgba(13, 13, 26, 0.6), transparent 22%, transparent 78%, rgba(13, 13, 26, 0.6)),
+    linear-gradient(90deg, rgba(13, 13, 26, 0.6), transparent 18%, transparent 82%, rgba(13, 13, 26, 0.6));
+  pointer-events: none;
 }
 
 /* Marble tiles with a Greek key (meander) border running under each row of columns */
@@ -285,11 +300,10 @@
   transform: var(--travel) rotateX(-90deg);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 0V36H36V8H12V28H28V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
-      28% 0 / 3.6% auto repeat-y,
+      33% 0 / 4.8% auto repeat-y,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 0V36H4V8H28V28H12V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
-      72% 0 / 3.6% auto repeat-y,
+      67% 0 / 4.8% auto repeat-y,
     conic-gradient(#3a4166 25%, #262c47 0 50%, #3a4166 0 75%, #262c47 0) 0 0 / 160px 160px;
-  box-shadow: inset 0 0 220px 80px rgba(13, 13, 26, 0.9);
 }
 
 /* Coffered ceiling: sunken square panels between beams, with a meander frieze over each row */
@@ -299,12 +313,11 @@
   transform: var(--travel) rotateX(90deg);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 40V4H36V32H12V12H28V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
-      28% 0 / 3.6% auto repeat-y,
+      33% 0 / 4.8% auto repeat-y,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 40V4H4V32H28V12H12V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
-      72% 0 / 3.6% auto repeat-y,
+      67% 0 / 4.8% auto repeat-y,
     radial-gradient(circle, rgba(97, 218, 251, 0.25) 0 6px, transparent 7px) 0 0 / 200px 200px,
     linear-gradient(135deg, #1a1f36 0 30%, #2d3352 30% 70%, #1a1f36 70%) 0 0 / 200px 200px;
-  box-shadow: inset 0 0 220px 80px rgba(13, 13, 26, 0.9);
 }
 
 .fo2-d-copy {
@@ -315,7 +328,7 @@
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--imm-radius-lg);
   background: rgba(13, 13, 26, 0.86);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
   text-align: left;
 }
 
@@ -472,4 +485,9 @@
   .fo2-hall-front i {
     height: 8svh;
   }
+}
+
+.fo2-d-copy {
+  position: relative;
+  z-index: 1;
 }

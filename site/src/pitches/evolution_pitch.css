@@ -94,17 +94,18 @@
    glare, and a glow that pulses gently like a lit bulb */
 .ev2-go {
   background:
-    radial-gradient(ellipse 60% 70% at 50% 35%, #eaffef 0%, #7dff9c 30%, #19d94a 60%, #0a8a2c 100%);
+    radial-gradient(ellipse 60% 70% at 50% 35%, #b8f5c6 0%, #4fd472 30%, #16a83b 60%, #0a6b24 100%);
+  -webkit-text-stroke: 1px #0a4d1c;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 2px rgba(57, 255, 106, 0.7)) drop-shadow(0 0 8px rgba(25, 217, 74, 0.3));
+  filter: drop-shadow(0 0 2px rgba(40, 200, 85, 0.45)) drop-shadow(0 0 8px rgba(25, 170, 60, 0.2));
   animation: ev2-go-glow 2.6s ease-in-out infinite;
 }
 
 @keyframes ev2-go-glow {
   50% {
-    filter: drop-shadow(0 0 3px rgba(57, 255, 106, 0.8)) drop-shadow(0 0 12px rgba(25, 217, 74, 0.4));
+    filter: drop-shadow(0 0 3px rgba(40, 200, 85, 0.55)) drop-shadow(0 0 10px rgba(25, 170, 60, 0.28));
   }
 }
 
