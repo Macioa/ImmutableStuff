@@ -30,5 +30,5 @@ SITE_URL=https://example.com npm run build   # + canonical links, sitemap.xml, r
 node scripts/module_docs.mjs internal ../../ImmutableStack
 
 # Project: from a generated umbrella with every command run
-node scripts/module_docs.mjs project ../../docsite2_umbrella
+node scripts/module_docs.mjs project ../../example_project_umbrella
 ```
