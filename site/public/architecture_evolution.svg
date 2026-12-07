@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 480" role="img" aria-labelledby="t d">
   <title id="t">Immutable Stack architecture evolution</title>
-  <desc id="d">Client - Server: a user and browser linked to a server with its queue. Clustered: more users connect to a cluster of three servers, each with its queue. Cloud, micro, or dedicated queues and apis: the busy server detaches its three server stacks and its queue into isolated components that connect to the cluster from above.</desc>
+  <desc id="d">Client - Server: a user and browser linked to a server with its queue. Clustered: more users connect to a cluster of three servers, each with its queue. Cloud, micro, or dedicated queues and apis: the busy server detaches two of its server stacks and its queue into isolated components that connect to the cluster from above, and every cluster node is left with one stack.</desc>
   <!-- Self-contained: inline CSS @keyframes, one 16s loop.
        P1 0-20%, T1 20-30%, P2 30-48%, T2 48-58%, P3 58-88%, reset 88-100% -->
   <style>
@@ -10,7 +10,7 @@
     .client { color: #e6fbff; }
     .srv { color: #61dafb; }
     .wire { stroke: rgba(97, 218, 251, 0.45); stroke-width: 2; fill: none; }
-    .label { font: 700 16px ui-monospace, Consolas, Menlo, monospace; fill: #e6fbff; letter-spacing: 1px; text-anchor: middle; }
+    .label { font: 700 21px ui-monospace, Consolas, Menlo, monospace; fill: #ffffff; letter-spacing: 0.5px; text-anchor: middle; paint-order: stroke; stroke: #0d0d1a; stroke-width: 6px; stroke-linejoin: round; }
     * { animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
 
     /* clients fan out from the first pair */
@@ -68,12 +68,18 @@
       0%, 30% { opacity: 0; color: #61dafb; transform: translate(540px, 290px) scale(0.5); }
       38%, 50% { opacity: 1; color: #61dafb; transform: translate(var(--rx), var(--ry)) scale(0.7); }
       55%, 61% { opacity: 1; color: #ff4500; transform: translate(var(--rx), var(--ry)) scale(0.7); }
-      70%, 88% { opacity: 1; color: #61dafb; transform: translate(var(--tx), 104px) scale(1); }
+      70%, 88% { opacity: 1; color: #61dafb; transform: translate(var(--tx), var(--ty)) scale(var(--ts)); }
       96%, 100% { opacity: 0; color: #61dafb; transform: translate(540px, 290px) scale(0.5); }
     }
+    .shed { animation-name: shed; }
+    @keyframes shed { 0%, 72% { opacity: 1; } 78%, 92% { opacity: 0; } 100% { opacity: 1; } }
     .drops { animation-name: drops; opacity: 0; }
     @keyframes drops { 0%, 68% { opacity: 0; } 74%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
-    .drops path { stroke-dasharray: 6 6; animation-name: flow; animation-timing-function: linear; }
+    .drops path, .trunk1, .trunk2, .mesh path { stroke-dasharray: 6 6; }
+    .drops path, .mesh path { animation-name: flow; animation-timing-function: linear; }
+    .trunk1 { animation-name: trunk1, flow; animation-timing-function: ease-in-out, linear; }
+    .trunk2 { animation-name: trunk2, flow; animation-timing-function: ease-in-out, linear; }
+    .mesh { animation-name: trunk2; opacity: 0; }
     @keyframes flow { to { stroke-dashoffset: -240; } }
 
     .l1 { animation-name: l1; }
@@ -88,10 +94,10 @@
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M20 0H0V20" fill="none" stroke="rgba(97,218,251,0.06)" stroke-width="1" />
     </pattern>
-    <!-- head and body in one colour -->
+    <!-- body drawn like the head: dark fill, outline -->
     <symbol id="user" overflow="visible">
-      <circle class="fill" cx="0" cy="-7" r="7" />
-      <path class="fill" d="M-12 14a12 11 0 0 1 24 0Z" />
+      <circle class="ink solid" cx="0" cy="-7" r="7" />
+      <path class="ink solid" d="M-12 14a12 11 0 0 1 24 0Z" />
     </symbol>
     <symbol id="browser" overflow="visible">
       <rect class="ink solid" x="-18" y="-12" width="36" height="26" rx="3" />
@@ -130,22 +136,25 @@
   <path d="M8 24V8H24M776 8H792V24M792 456V472H776M24 472H8V456" fill="none" stroke="rgba(97,218,251,0.4)" stroke-width="1.5" />
 
   <!-- labels -->
-  <text class="label l1" x="480" y="46">Client - Server</text>
-  <text class="label l2" x="480" y="46">Clustered</text>
-  <text class="label l3" x="480" y="46">Cloud, micro, or dedicated queues and apis</text>
+  <text class="label l1" x="480" y="50">Client - Server</text>
+  <text class="label l2" x="480" y="50">Clustered</text>
+  <text class="label l3" x="480" y="50">Cloud, micro, or dedicated queues and apis</text>
 
   <!-- wiring: the users' bus, one connection to the server, then one to the cluster -->
   <line class="wire bus" x1="170" y1="166" x2="170" y2="446" />
   <line class="wire trunk1" x1="170" y1="306" x2="514" y2="280" />
   <line class="wire trunk2" x1="170" y1="306" x2="420" y2="292" />
   <circle class="cluster" cx="540" cy="290" r="120" fill="rgba(97,218,251,0.04)" stroke="rgba(97,218,251,0.6)" stroke-width="2" />
+  <!-- the cluster nodes talk to each other: a triangle -->
+  <g class="mesh">
+    <path class="wire" d="M540 238L594 336L486 336Z" />
+  </g>
 
   <!-- isolated components connect down to the cluster boundary -->
   <g class="drops">
-    <path class="wire" d="M450 116V211" />
-    <path class="wire" d="M510 116V174" />
-    <path class="wire" d="M570 116V174" />
-    <path class="wire" d="M630 116V211" />
+    <path class="wire" d="M480 116V186" />
+    <path class="wire" d="M540 116V170" />
+    <path class="wire" d="M600 116V186" />
   </g>
 
   <!-- clients: one pair, then fanned out -->
@@ -159,10 +168,10 @@
   <g class="srv core"><use href="#node" xlink:href="#node" /></g>
 
   <!-- phase 2 cluster: two servers that stay, and the busy one in four pieces -->
-  <g class="srv ring" style="--x: 540px; --y: 238px"><use href="#node" xlink:href="#node" /></g>
-  <g class="srv ring" style="--x: 486px; --y: 336px"><use href="#node" xlink:href="#node" /></g>
-  <g class="srv piece" style="--rx: 594px; --ry: 308px; --tx: 450px"><use href="#stack" xlink:href="#stack" /></g>
-  <g class="srv piece" style="--rx: 594px; --ry: 322px; --tx: 510px"><use href="#stack" xlink:href="#stack" /></g>
-  <g class="srv piece" style="--rx: 594px; --ry: 336px; --tx: 570px"><use href="#stack" xlink:href="#stack" /></g>
-  <g class="srv piece" style="--rx: 594px; --ry: 354px; --tx: 630px"><use href="#queue" xlink:href="#queue" /></g>
+  <g class="srv ring" style="--x: 540px; --y: 238px"><use class="shed" href="#stack" xlink:href="#stack" y="-40" /><use class="shed" href="#stack" xlink:href="#stack" y="-20" /><use href="#stack" xlink:href="#stack" y="0" /><use class="shed" href="#queue" xlink:href="#queue" y="26" /></g>
+  <g class="srv ring" style="--x: 486px; --y: 336px"><use class="shed" href="#stack" xlink:href="#stack" y="-40" /><use class="shed" href="#stack" xlink:href="#stack" y="-20" /><use href="#stack" xlink:href="#stack" y="0" /><use class="shed" href="#queue" xlink:href="#queue" y="26" /></g>
+  <g class="srv piece" style="--rx: 594px; --ry: 308px; --tx: 480px; --ty: 104px; --ts: 1"><use href="#stack" xlink:href="#stack" /></g>
+  <g class="srv piece" style="--rx: 594px; --ry: 322px; --tx: 540px; --ty: 104px; --ts: 1"><use href="#stack" xlink:href="#stack" /></g>
+  <g class="srv piece" style="--rx: 594px; --ry: 336px; --tx: 594px; --ty: 336px; --ts: 0.7"><use href="#stack" xlink:href="#stack" /></g>
+  <g class="srv piece" style="--rx: 594px; --ry: 354px; --tx: 600px; --ty: 104px; --ts: 1"><use href="#queue" xlink:href="#queue" /></g>
 </svg>
