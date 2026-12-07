@@ -8,13 +8,16 @@
 .deck-slide.fo2-d {
   justify-items: center;
   perspective: 800px;
-  perspective-origin: calc(50% + var(--mx) * 18%) calc(50% + var(--my) * 10%);
 }
 
+/* The pointer turns the hall a few degrees (a compositor-only transform) instead of moving
+   perspective-origin, which re-projects and repaints the whole scene on every move */
 .fo2-hall {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * -7deg)) rotateX(calc(var(--my) * 4deg));
+  will-change: transform;
 }
 
 .fo2-pair {
