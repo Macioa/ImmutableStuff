@@ -1,7 +1,7 @@
 /**
  * The five pitch slides on the home page deck, after the start slide: 1 the toolkit on a
- * deterministic backbone spine, 2 the architecture animation with its points, 5 blank until its
- * design is picked, 3 a deed of total
+ * deterministic backbone spine, 2 the architecture animation with its points, 5 a colonnade
+ * with travelling floor and ceiling, 3 a deed of total
  * control that tilts with the pointer, 4 security ready as a key ring that swings.
  *
  * @module pitches/HomePitches
@@ -25,10 +25,11 @@ import {
   TeamOutlined,
 } from "@ant-design/icons";
 import { Slide } from "../deck/Deck";
-import { EVOLUTION, OWNERSHIP, SECURE, TOOLKIT } from "./content";
+import { EVOLUTION, FOUNDATIONS, OWNERSHIP, SECURE, TOOLKIT } from "./content";
 import { usePointerVars, vars } from "./shared";
 import "./home_pitches.css";
 import "./evolution_pitch.css";
+import "./foundation_pitch.css";
 
 const ICONS: ReactNode[] = [
   <LockOutlined />,
@@ -92,10 +93,27 @@ const Evolution = () => (
   </Slide>
 );
 
-// 5: blank until a design is picked from its selection page
-const Placeholder = ({ label }: { label: string }) => (
-  <Slide className="hp-placeholder" label={label}>
-    {null}
+// 5: a colonnade you walk into as you scroll; floor and ceiling travel with the columns
+const Foundations = () => (
+  <Slide className="fo2-d" label="Strong foundations">
+    <div className="fo2-hall" aria-hidden="true">
+      <span className="fo2-floor" />
+      <span className="fo2-ceiling" />
+      {[0, 1, 2, 3, 4].map((depth) => (
+        <span key={depth} className="fo2-pair" style={vars({ "--z": depth })}>
+          <i />
+          <i />
+        </span>
+      ))}
+    </div>
+    <div className="fo2-d-copy">
+      <h2 className="pitch-head hot">{FOUNDATIONS.headline}</h2>
+      <ol>
+        {FOUNDATIONS.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ol>
+    </div>
   </Slide>
 );
 
@@ -147,7 +165,7 @@ export const HomePitches = () => {
       <Evolution />
       <Ownership />
       <Security />
-      <Placeholder label="Strong foundations (design pending)" />
+      <Foundations />
     </>
   );
 };
