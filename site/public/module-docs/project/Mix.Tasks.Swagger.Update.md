@@ -2,13 +2,13 @@
 
 Infers an OpenAPI 3.1 spec of each app's /api routes from its router, JSON views and Ecto
 schemas (PhoenixSpec) and writes it to the app's `priv/openapi.json`, which
-`Docsite3.Swagger.Spec` serves at /openapi.json. A release runs it for the apps it holds (when
+`ExampleProject.Swagger.Spec` serves at /openapi.json. A release runs it for the apps it holds (when
 `auto_swagger` is on); run it yourself to see route changes in development.
 
 ## Examples
 
     mix swagger.update                  # every app with a router
-    mix swagger.update docsite3_web        # only the named ones
+    mix swagger.update example_project_web        # only the named ones
 
 # `write`
 

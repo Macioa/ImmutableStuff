@@ -5,10 +5,10 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Docsite3 v0.1.0">
+    <meta name="project" content="ExampleProject v0.1.0">
 
 
-    <title>BillingWeb.Payments.Gateway.Fake — Docsite3 v0.1.0</title>
+    <title>BillingWeb.Payments.Gateway.Fake — ExampleProject v0.1.0</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
@@ -34,7 +34,7 @@
 
       <div>
         <a href="readme.html" class="sidebar-projectName" translate="no">
-Docsite3
+ExampleProject
         </a>
         <div class="sidebar-projectVersion" translate="no">
           v0.1.0
@@ -53,7 +53,7 @@ Docsite3
       <div class="search-settings">
         <form class="search-bar" action="search.html">
           <label class="search-label">
-            <span class="sr-only">Search documentation of Docsite3</span>
+            <span class="sr-only">Search documentation of ExampleProject</span>
             <div class="search-input-wrapper">
               <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
               <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
@@ -94,7 +94,7 @@ Docsite3
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">BillingWeb.<wbr />Payments.<wbr />Gateway.<wbr />Fake</span> 
-      <small class="app-vsn" translate="no">(Docsite3 v0.1.0)</small>
+      <small class="app-vsn" translate="no">(ExampleProject v0.1.0)</small>
 
     </h1>
 
@@ -110,7 +110,7 @@ Docsite3
 
     <section id="moduledoc">
 <p>A gateway that charges nothing: checkouts open at a local URL and complete when <a href="#complete/1"><code class="inline">complete/1</code></a>
-marks them paid. Set it in config/test.exs, or in dev before keys exist:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:docsite3_billing</span><span class="p">,</span><span class="w"> </span><span class="ss">:payments_gateway</span><span class="p">,</span><span class="w"> </span><span class="nc">BillingWeb.Payments.Gateway.Fake</span></code></pre><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">checkout</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">BillingWeb.Payments.Gateway.Fake</span><span class="o">.</span><span class="n">checkout</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">%{</span><span class="ss">provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fake&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span><span class="w">
+marks them paid. Set it in config/test.exs, or in dev before keys exist:</p><pre><code class="makeup elixir" translate="no"><span class="n">config</span><span class="w"> </span><span class="ss">:example_project_billing</span><span class="p">,</span><span class="w"> </span><span class="ss">:payments_gateway</span><span class="p">,</span><span class="w"> </span><span class="nc">BillingWeb.Payments.Gateway.Fake</span></code></pre><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">checkout</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">BillingWeb.Payments.Gateway.Fake</span><span class="o">.</span><span class="n">checkout</span><span class="p" data-group-id="group-2">(</span><span class="p" data-group-id="group-3">%{</span><span class="ss">provider</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fake&quot;</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">)</span><span class="w">
 </span><span class="nc">BillingWeb.Payments.Gateway.Fake</span><span class="o">.</span><span class="n">complete</span><span class="p" data-group-id="group-4">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">id</span><span class="p" data-group-id="group-4">)</span></code></pre>
     </section>
 
@@ -244,7 +244,7 @@ marks them paid. Set it in config/test.exs, or in dev before keys exist:</p><pre
               </a>
 
 
-              <a href="Docsite3.epub">
+              <a href="ExampleProject.epub">
                 Download ePub version
               </a>
 

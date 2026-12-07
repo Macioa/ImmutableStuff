@@ -1,19 +1,19 @@
-# Docsite3.Umbrella
+# ExampleProject.Umbrella
 
 Phoenix umbrella application with React frontend.
 
 ## Structure
 
-- `apps/docsite3/` - Domain Lib (Elixir + TS) ([repository](false/docsite3_lib.git))
-- `apps/docsite3_ui/` - React/TypeScript frontend ([repository](false/docsite3_ui.git))
-- `apps/docsite3_web/` - Phoenix API interface ([repository](false/docsite3_web.git))
+- `apps/example_project/` - Domain Lib (Elixir + TS) ([repository](false/example_project_lib.git))
+- `apps/example_project_ui/` - React/TypeScript frontend ([repository](false/example_project_ui.git))
+- `apps/example_project_web/` - Phoenix API interface ([repository](false/example_project_web.git))
 
 ## Repositories
 
-- [Umbrella Repository](false/docsite3_umbrella.git)
-- [Lib Repository](false/docsite3_lib.git)
-- [UI Repository](false/docsite3_ui.git)
-- [API Repository](false/docsite3_web.git)
+- [Umbrella Repository](false/example_project_umbrella.git)
+- [Lib Repository](false/example_project_lib.git)
+- [UI Repository](false/example_project_ui.git)
+- [API Repository](false/example_project_web.git)
 
 ## Development
 

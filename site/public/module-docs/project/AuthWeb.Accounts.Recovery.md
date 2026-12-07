@@ -1,7 +1,7 @@
 # `AuthWeb.Accounts.Recovery`
 
 Issues recovery codes in the configured batch size:
-`config :docsite3, recovery_code_count: 12` (config/config.exs).
+`config :example_project, recovery_code_count: 12` (config/config.exs).
 
 ## Examples
 

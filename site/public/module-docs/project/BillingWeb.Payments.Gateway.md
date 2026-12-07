@@ -3,7 +3,7 @@
 The payment processor billing calls. The default adapter is `BillingWeb.Payments.Gateway.MishkaPay`
 (Stripe and PayPal through mishka_pay). Write another module with these callbacks and set it:
 
-    config :docsite3_billing, :payments_gateway, MyAdapter
+    config :example_project_billing, :payments_gateway, MyAdapter
 
 Answers follow mishka_pay's structs: statuses are strings of MishkaPay.Payment's and
 MishkaPay.Subscription's statuses.

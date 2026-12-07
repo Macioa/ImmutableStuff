@@ -5,10 +5,10 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Docsite3 v0.1.0">
+    <meta name="project" content="ExampleProject v0.1.0">
 
 
-    <title>API Reference — Docsite3 v0.1.0</title>
+    <title>API Reference — ExampleProject v0.1.0</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
@@ -34,7 +34,7 @@
 
       <div>
         <a href="readme.html" class="sidebar-projectName" translate="no">
-Docsite3
+ExampleProject
         </a>
         <div class="sidebar-projectVersion" translate="no">
           v0.1.0
@@ -53,7 +53,7 @@ Docsite3
       <div class="search-settings">
         <form class="search-bar" action="search.html">
           <label class="search-label">
-            <span class="sr-only">Search documentation of Docsite3</span>
+            <span class="sr-only">Search documentation of ExampleProject</span>
             <div class="search-input-wrapper">
               <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
               <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
@@ -92,7 +92,7 @@ Docsite3
 
 <div id="top-content">
   <div class="heading-with-actions top-heading">
-    <h1>API Reference <small class="app-vsn">Docsite3 v#0.1.0</small></h1>
+    <h1>API Reference <small class="app-vsn">ExampleProject v#0.1.0</small></h1>
 <a href="api-reference.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
   <i class="ri-markdown-line" aria-hidden="true"></i>
   <span class="sr-only">Copy Markdown</span>
@@ -255,7 +255,7 @@ callback and removed once expired.</p></div>
   </div>
 
     <div class="summary-synopsis"><p>Issues recovery codes in the configured batch size:
-<code class="inline">config :docsite3, recovery_code_count: 12</code> (config/config.exs).</p></div>
+<code class="inline">config :example_project, recovery_code_count: 12</code> (config/config.exs).</p></div>
 
 </div>
 <div class="summary-row">
@@ -310,7 +310,7 @@ changesets for registering and changing them.</p></div>
 
   </div>
 
-    <div class="summary-synopsis"><p>What <a href="Docsite3.Swagger.Spec.html"><code class="inline">Docsite3.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
+    <div class="summary-synopsis"><p>What <a href="ExampleProject.Swagger.Spec.html"><code class="inline">ExampleProject.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.</p></div>
 
 </div>
@@ -747,7 +747,7 @@ as controllers, components, channels, and so on.</p></div>
 
   </div>
 
-    <div class="summary-synopsis"><p>What <a href="Docsite3.Swagger.Spec.html"><code class="inline">Docsite3.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
+    <div class="summary-synopsis"><p>What <a href="ExampleProject.Swagger.Spec.html"><code class="inline">ExampleProject.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.</p></div>
 
 </div>
@@ -863,7 +863,7 @@ master account); mishka_pay adds providers beyond Stripe and PayPal as its own p
   </div>
 
     <div class="summary-synopsis"><p>Payment keys per provider and tenant (a master account id). Every tenant shares the project's
-keys, resolved at boot into <code class="inline">config :docsite3_billing, :payments</code> from
+keys, resolved at boot into <code class="inline">config :example_project_billing, :payments</code> from
 config/&lt;env&gt;/external_service_keys/payments.exs, Infisical, or env vars (STRIPE_SECRET_KEY,
 PAYPAL_CLIENT_ID...). Answer per tenant here to give each master account its own.
 A provider whose secret is blank answers nil, so mishka_pay reports MissingCredentials.</p></div>
@@ -994,27 +994,27 @@ channel/3.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.html" translate="no">Docsite3</a>
+    <a href="ExampleProject.html" translate="no">ExampleProject</a>
 
   </div>
 
-    <div class="summary-synopsis"><p>Docsite3 keeps the contexts that define your domain
+    <div class="summary-synopsis"><p>ExampleProject keeps the contexts that define your domain
 and business logic.</p></div>
 
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Application.html" translate="no">Docsite3.<wbr />Application</a>
+    <a href="ExampleProject.Application.html" translate="no">ExampleProject.<wbr />Application</a>
 
   </div>
 
     <div class="summary-synopsis"><p>Starts the lib app: joins the cluster hosts (config :connections or CLUSTER_HOSTS) through
-libcluster, and supervises the cluster monitor and Docsite3.PubSub.</p></div>
+libcluster, and supervises the cluster monitor and ExampleProject.PubSub.</p></div>
 
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.AuthRepo.html" translate="no">Docsite3.<wbr />AuthRepo</a>
+    <a href="ExampleProject.AuthRepo.html" translate="no">ExampleProject.<wbr />AuthRepo</a>
 
   </div>
 
@@ -1024,7 +1024,7 @@ Postgres otherwise.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.ClusterMonitor.html" translate="no">Docsite3.<wbr />ClusterMonitor</a>
+    <a href="ExampleProject.ClusterMonitor.html" translate="no">ExampleProject.<wbr />ClusterMonitor</a>
 
   </div>
 
@@ -1033,7 +1033,7 @@ Postgres otherwise.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.EventsRepo.html" translate="no">Docsite3.<wbr />EventsRepo</a>
+    <a href="ExampleProject.EventsRepo.html" translate="no">ExampleProject.<wbr />EventsRepo</a>
 
   </div>
 
@@ -1043,7 +1043,7 @@ Postgres otherwise.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Infisical.Api.html" translate="no">Docsite3.<wbr />Infisical.<wbr />Api</a>
+    <a href="ExampleProject.Infisical.Api.html" translate="no">ExampleProject.<wbr />Infisical.<wbr />Api</a>
 
   </div>
 
@@ -1052,7 +1052,7 @@ Postgres otherwise.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Infisical.BrowserLogin.html" translate="no">Docsite3.<wbr />Infisical.<wbr />BrowserLogin</a>
+    <a href="ExampleProject.Infisical.BrowserLogin.html" translate="no">ExampleProject.<wbr />Infisical.<wbr />BrowserLogin</a>
 
   </div>
 
@@ -1062,7 +1062,7 @@ for the Infisical web app to POST the session back to a one-shot listener on 127
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Infisical.ConfigProvider.html" translate="no">Docsite3.<wbr />Infisical.<wbr />ConfigProvider</a>
+    <a href="ExampleProject.Infisical.ConfigProvider.html" translate="no">ExampleProject.<wbr />Infisical.<wbr />ConfigProvider</a>
 
   </div>
 
@@ -1071,7 +1071,7 @@ for the Infisical web app to POST the session back to a one-shot listener on 127
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Infisical.Project.html" translate="no">Docsite3.<wbr />Infisical.<wbr />Project</a>
+    <a href="ExampleProject.Infisical.Project.html" translate="no">ExampleProject.<wbr />Infisical.<wbr />Project</a>
 
   </div>
 
@@ -1081,16 +1081,16 @@ into every config/&lt;env&gt;/connections/infisical.exs so other envs use it too
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Invoice.html" translate="no">Docsite3.<wbr />Invoice</a>
+    <a href="ExampleProject.Invoice.html" translate="no">ExampleProject.<wbr />Invoice</a>
 
   </div>
 
-    <div class="summary-synopsis"><p>The Docsite3.Invoice Ecto schema and its changeset.</p></div>
+    <div class="summary-synopsis"><p>The ExampleProject.Invoice Ecto schema and its changeset.</p></div>
 
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.InvoiceContext.html" translate="no">Docsite3.<wbr />InvoiceContext</a>
+    <a href="ExampleProject.InvoiceContext.html" translate="no">ExampleProject.<wbr />InvoiceContext</a>
 
   </div>
 
@@ -1099,7 +1099,7 @@ into every config/&lt;env&gt;/connections/infisical.exs so other envs use it too
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Mailer.html" translate="no">Docsite3.<wbr />Mailer</a>
+    <a href="ExampleProject.Mailer.html" translate="no">ExampleProject.<wbr />Mailer</a>
 
   </div>
 
@@ -1108,7 +1108,7 @@ into every config/&lt;env&gt;/connections/infisical.exs so other envs use it too
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Mailpit.html" translate="no">Docsite3.<wbr />Mailpit</a>
+    <a href="ExampleProject.Mailpit.html" translate="no">ExampleProject.<wbr />Mailpit</a>
 
   </div>
 
@@ -1119,7 +1119,7 @@ Inbox: <a href="http://localhost:8025">http://localhost:8025</a>. Never installe
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.OSAdapter.html" translate="no">Docsite3.<wbr />OSAdapter</a>
+    <a href="ExampleProject.OSAdapter.html" translate="no">ExampleProject.<wbr />OSAdapter</a>
 
   </div>
 
@@ -1128,7 +1128,7 @@ Inbox: <a href="http://localhost:8025">http://localhost:8025</a>. Never installe
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Plugs.ListAsJSON.html" translate="no">Docsite3.<wbr />Plugs.<wbr />ListAsJSON</a>
+    <a href="ExampleProject.Plugs.ListAsJSON.html" translate="no">ExampleProject.<wbr />Plugs.<wbr />ListAsJSON</a>
 
   </div>
 
@@ -1139,7 +1139,7 @@ elevates it to the top level.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Plugs.ValidateBinaryId.html" translate="no">Docsite3.<wbr />Plugs.<wbr />ValidateBinaryId</a>
+    <a href="ExampleProject.Plugs.ValidateBinaryId.html" translate="no">ExampleProject.<wbr />Plugs.<wbr />ValidateBinaryId</a>
 
   </div>
 
@@ -1149,7 +1149,7 @@ UUID. Requires a :fallback controller.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Repo.html" translate="no">Docsite3.<wbr />Repo</a>
+    <a href="ExampleProject.Repo.html" translate="no">ExampleProject.<wbr />Repo</a>
 
   </div>
 
@@ -1159,19 +1159,19 @@ Postgres otherwise.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Swagger.html" translate="no">Docsite3.<wbr />Swagger</a>
+    <a href="ExampleProject.Swagger.html" translate="no">ExampleProject.<wbr />Swagger</a>
 
   </div>
 
     <div class="summary-synopsis"><p>Swagger for every Phoenix app in the umbrella, each on its own server. A release writes each
 app's spec from its router (<a href="Mix.Tasks.Swagger.Update.html"><code class="inline">mix swagger.update</code></a>, when <code class="inline">auto_swagger</code> is on), and the app
 serves it with Swagger UI at /swaggerui (when <code class="inline">serve_swagger</code> is on). Both flags sit under
-<code class="inline">config :docsite3, :swagger</code> in each env's config.</p></div>
+<code class="inline">config :example_project, :swagger</code> in each env's config.</p></div>
 
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Swagger.Spec.html" translate="no">Docsite3.<wbr />Swagger.<wbr />Spec</a>
+    <a href="ExampleProject.Swagger.Spec.html" translate="no">ExampleProject.<wbr />Swagger.<wbr />Spec</a>
 
   </div>
 
@@ -1182,7 +1182,7 @@ run (the auth app's) come from the runtime config.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Tasks.ExportConfig.html" translate="no">Docsite3.<wbr />Tasks.<wbr />ExportConfig</a>
+    <a href="ExampleProject.Tasks.ExportConfig.html" translate="no">ExampleProject.<wbr />Tasks.<wbr />ExportConfig</a>
 
   </div>
 
@@ -1192,7 +1192,7 @@ reads them through import.meta.env.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Utils.Chunk.html" translate="no">Docsite3.<wbr />Utils.<wbr />Chunk</a>
+    <a href="ExampleProject.Utils.Chunk.html" translate="no">ExampleProject.<wbr />Utils.<wbr />Chunk</a>
 
   </div>
 
@@ -1202,7 +1202,7 @@ inserts and updates stay under the database's parameter limits.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Utils.DynamicQuery.html" translate="no">Docsite3.<wbr />Utils.<wbr />DynamicQuery</a>
+    <a href="ExampleProject.Utils.DynamicQuery.html" translate="no">ExampleProject.<wbr />Utils.<wbr />DynamicQuery</a>
 
   </div>
 
@@ -1212,7 +1212,7 @@ Pass the params and schema to by_schema to convert the restful query to a databa
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Utils.MapUtil.html" translate="no">Docsite3.<wbr />Utils.<wbr />MapUtil</a>
+    <a href="ExampleProject.Utils.MapUtil.html" translate="no">ExampleProject.<wbr />Utils.<wbr />MapUtil</a>
 
   </div>
 
@@ -1221,7 +1221,7 @@ Pass the params and schema to by_schema to convert the restful query to a databa
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.Utils.Paginate.html" translate="no">Docsite3.<wbr />Utils.<wbr />Paginate</a>
+    <a href="ExampleProject.Utils.Paginate.html" translate="no">ExampleProject.<wbr />Utils.<wbr />Paginate</a>
 
   </div>
 
@@ -1231,7 +1231,7 @@ page details.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3.ViteDevSupervisor.html" translate="no">Docsite3.<wbr />ViteDevSupervisor</a>
+    <a href="ExampleProject.ViteDevSupervisor.html" translate="no">ExampleProject.<wbr />ViteDevSupervisor</a>
 
   </div>
 
@@ -1243,7 +1243,7 @@ Set <code class="inline">NO_BROWSER=1</code> to skip that.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3AuthDb.Application.html" translate="no">Docsite3AuthDb.<wbr />Application</a>
+    <a href="ExampleProjectAuthDb.Application.html" translate="no">ExampleProjectAuthDb.<wbr />Application</a>
 
   </div>
 
@@ -1253,7 +1253,7 @@ first.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Db.Application.html" translate="no">Docsite3Db.<wbr />Application</a>
+    <a href="ExampleProjectDb.Application.html" translate="no">ExampleProjectDb.<wbr />Application</a>
 
   </div>
 
@@ -1263,7 +1263,7 @@ first.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3EventsDb.Application.html" translate="no">Docsite3EventsDb.<wbr />Application</a>
+    <a href="ExampleProjectEventsDb.Application.html" translate="no">ExampleProjectEventsDb.<wbr />Application</a>
 
   </div>
 
@@ -1273,7 +1273,7 @@ first.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3JobsQueue.html" translate="no">Docsite3JobsQueue</a>
+    <a href="ExampleProjectJobsQueue.html" translate="no">ExampleProjectJobsQueue</a>
 
   </div>
 
@@ -1283,7 +1283,7 @@ Add a worker with <code class="inline">immutable -add_worker &lt;name&gt; -queue
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3MailerQueue.html" translate="no">Docsite3MailerQueue</a>
+    <a href="ExampleProjectMailerQueue.html" translate="no">ExampleProjectMailerQueue</a>
 
   </div>
 
@@ -1293,7 +1293,7 @@ Add a worker with <code class="inline">immutable -add_worker &lt;name&gt; -queue
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3MailerWorker.html" translate="no">Docsite3MailerWorker</a>
+    <a href="ExampleProjectMailerWorker.html" translate="no">ExampleProjectMailerWorker</a>
 
   </div>
 
@@ -1303,7 +1303,7 @@ Return <code class="inline">:ok</code> or `{:ok, </em>}<code class="inline">on s
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.html" translate="no">Docsite3Web</a>
+    <a href="ExampleProjectWeb.html" translate="no">ExampleProjectWeb</a>
 
   </div>
 
@@ -1313,17 +1313,17 @@ as controllers, components, channels, and so on.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.ApiSpec.html" translate="no">Docsite3Web.<wbr />ApiSpec</a>
+    <a href="ExampleProjectWeb.ApiSpec.html" translate="no">ExampleProjectWeb.<wbr />ApiSpec</a>
 
   </div>
 
-    <div class="summary-synopsis"><p>What <a href="Docsite3.Swagger.Spec.html"><code class="inline">Docsite3.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
+    <div class="summary-synopsis"><p>What <a href="ExampleProject.Swagger.Spec.html"><code class="inline">ExampleProject.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.</p></div>
 
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.Application.html" translate="no">Docsite3Web.<wbr />Application</a>
+    <a href="ExampleProjectWeb.Application.html" translate="no">ExampleProjectWeb.<wbr />Application</a>
 
   </div>
 
@@ -1332,7 +1332,7 @@ the server and, once auth is added, its security schemes, with URLs from the run
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.ChatRoomChannel.html" translate="no">Docsite3Web.<wbr />ChatRoomChannel</a>
+    <a href="ExampleProjectWeb.ChatRoomChannel.html" translate="no">ExampleProjectWeb.<wbr />ChatRoomChannel</a>
 
   </div>
 
@@ -1341,7 +1341,7 @@ the server and, once auth is added, its security schemes, with URLs from the run
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.Endpoint.html" translate="no">Docsite3Web.<wbr />Endpoint</a>
+    <a href="ExampleProjectWeb.Endpoint.html" translate="no">ExampleProjectWeb.<wbr />Endpoint</a>
 
   </div>
 
@@ -1351,7 +1351,7 @@ the router, with the session and request plugs in front.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.ErrorJSON.html" translate="no">Docsite3Web.<wbr />ErrorJSON</a>
+    <a href="ExampleProjectWeb.ErrorJSON.html" translate="no">ExampleProjectWeb.<wbr />ErrorJSON</a>
 
   </div>
 
@@ -1360,7 +1360,7 @@ the router, with the session and request plugs in front.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.FallbackController.html" translate="no">Docsite3Web.<wbr />FallbackController</a>
+    <a href="ExampleProjectWeb.FallbackController.html" translate="no">ExampleProjectWeb.<wbr />FallbackController</a>
 
   </div>
 
@@ -1369,7 +1369,7 @@ the router, with the session and request plugs in front.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.Gettext.html" translate="no">Docsite3Web.<wbr />Gettext</a>
+    <a href="ExampleProjectWeb.Gettext.html" translate="no">ExampleProjectWeb.<wbr />Gettext</a>
 
   </div>
 
@@ -1378,7 +1378,7 @@ the router, with the session and request plugs in front.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.InvoiceController.html" translate="no">Docsite3Web.<wbr />InvoiceController</a>
+    <a href="ExampleProjectWeb.InvoiceController.html" translate="no">ExampleProjectWeb.<wbr />InvoiceController</a>
 
   </div>
 
@@ -1387,7 +1387,7 @@ the router, with the session and request plugs in front.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.InvoiceJSON.html" translate="no">Docsite3Web.<wbr />InvoiceJSON</a>
+    <a href="ExampleProjectWeb.InvoiceJSON.html" translate="no">ExampleProjectWeb.<wbr />InvoiceJSON</a>
 
   </div>
 
@@ -1396,7 +1396,7 @@ the router, with the session and request plugs in front.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.PageController.html" translate="no">Docsite3Web.<wbr />PageController</a>
+    <a href="ExampleProjectWeb.PageController.html" translate="no">ExampleProjectWeb.<wbr />PageController</a>
 
   </div>
 
@@ -1406,7 +1406,7 @@ runs apart from this release.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.Plugs.ApiAuth.html" translate="no">Docsite3Web.<wbr />Plugs.<wbr />ApiAuth</a>
+    <a href="ExampleProjectWeb.Plugs.ApiAuth.html" translate="no">ExampleProjectWeb.<wbr />Plugs.<wbr />ApiAuth</a>
 
   </div>
 
@@ -1416,7 +1416,7 @@ checked by its signature, or a session token, checked in the shared database.</p
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.Router.html" translate="no">Docsite3Web.<wbr />Router</a>
+    <a href="ExampleProjectWeb.Router.html" translate="no">ExampleProjectWeb.<wbr />Router</a>
 
   </div>
 
@@ -1426,7 +1426,7 @@ JSON under /api. Generated routes are added below the IMMUTABLE ROUTER marker.</
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.StatusController.html" translate="no">Docsite3Web.<wbr />StatusController</a>
+    <a href="ExampleProjectWeb.StatusController.html" translate="no">ExampleProjectWeb.<wbr />StatusController</a>
 
   </div>
 
@@ -1435,7 +1435,7 @@ JSON under /api. Generated routes are added below the IMMUTABLE ROUTER marker.</
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.Telemetry.html" translate="no">Docsite3Web.<wbr />Telemetry</a>
+    <a href="ExampleProjectWeb.Telemetry.html" translate="no">ExampleProjectWeb.<wbr />Telemetry</a>
 
   </div>
 
@@ -1445,7 +1445,7 @@ LiveDashboard.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Docsite3Web.UserSocket.html" translate="no">Docsite3Web.<wbr />UserSocket</a>
+    <a href="ExampleProjectWeb.UserSocket.html" translate="no">ExampleProjectWeb.<wbr />UserSocket</a>
 
   </div>
 
@@ -1491,13 +1491,13 @@ setting from config/&lt;env&gt;/connections/</em>.exs into the Infisical project
 
     <div class="summary-synopsis"><p>Infers an OpenAPI 3.1 spec of each app's /api routes from its router, JSON views and Ecto
 schemas (PhoenixSpec) and writes it to the app's <code class="inline">priv/openapi.json</code>, which
-<a href="Docsite3.Swagger.Spec.html"><code class="inline">Docsite3.Swagger.Spec</code></a> serves at /openapi.json. A release runs it for the apps it holds (when
+<a href="ExampleProject.Swagger.Spec.html"><code class="inline">ExampleProject.Swagger.Spec</code></a> serves at /openapi.json. A release runs it for the apps it holds (when
 <code class="inline">auto_swagger</code> is on); run it yourself to see route changes in development.</p></div>
 
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="Mix.Tasks.Docsite3Auth.SetupCode.html" translate="no">mix docsite3_auth.<wbr />setup_code</a>
+    <a href="Mix.Tasks.ExampleProjectAuth.SetupCode.html" translate="no">mix example_project_auth.<wbr />setup_code</a>
 
   </div>
 
@@ -1523,7 +1523,7 @@ schemas (PhoenixSpec) and writes it to the app's <code class="inline">priv/opena
               </a>
 
 
-              <a href="Docsite3.epub">
+              <a href="ExampleProject.epub">
                 Download ePub version
               </a>
 

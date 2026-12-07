@@ -1,7 +1,7 @@
 # `BillingWeb.Payments.Keys`
 
 Payment keys per provider and tenant (a master account id). Every tenant shares the project's
-keys, resolved at boot into `config :docsite3_billing, :payments` from
+keys, resolved at boot into `config :example_project_billing, :payments` from
 config/<env>/external_service_keys/payments.exs, Infisical, or env vars (STRIPE_SECRET_KEY,
 PAYPAL_CLIENT_ID...). Answer per tenant here to give each master account its own.
 A provider whose secret is blank answers nil, so mishka_pay reports MissingCredentials.

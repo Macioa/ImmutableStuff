@@ -1,53 +1,53 @@
-# Docsite3 v0.1.0 - API Reference
+# ExampleProject v0.1.0 - API Reference
 
 ## Modules
 
-- docsite3
-  - [Docsite3](Docsite3.md): Docsite3 keeps the contexts that define your domain
+- example_project
+  - [ExampleProject](ExampleProject.md): ExampleProject keeps the contexts that define your domain
 and business logic.
-  - [Docsite3.Application](Docsite3.Application.md): Starts the lib app: joins the cluster hosts (config :connections or CLUSTER_HOSTS) through
-libcluster, and supervises the cluster monitor and Docsite3.PubSub.
-  - [Docsite3.ClusterMonitor](Docsite3.ClusterMonitor.md): Monitors cluster node events and emits telemetry.
-  - [Docsite3.Infisical.Api](Docsite3.Infisical.Api.md): Infisical REST calls: universal auth login and raw secrets.
-  - [Docsite3.Infisical.BrowserLogin](Docsite3.Infisical.BrowserLogin.md): Dev login without the Infisical CLI: opens <base_url>/login?callback_port=<port> and waits
+  - [ExampleProject.Application](ExampleProject.Application.md): Starts the lib app: joins the cluster hosts (config :connections or CLUSTER_HOSTS) through
+libcluster, and supervises the cluster monitor and ExampleProject.PubSub.
+  - [ExampleProject.ClusterMonitor](ExampleProject.ClusterMonitor.md): Monitors cluster node events and emits telemetry.
+  - [ExampleProject.Infisical.Api](ExampleProject.Infisical.Api.md): Infisical REST calls: universal auth login and raw secrets.
+  - [ExampleProject.Infisical.BrowserLogin](ExampleProject.Infisical.BrowserLogin.md): Dev login without the Infisical CLI: opens <base_url>/login?callback_port=<port> and waits
 for the Infisical web app to POST the session back to a one-shot listener on 127.0.0.1.
-  - [Docsite3.Infisical.ConfigProvider](Docsite3.Infisical.ConfigProvider.md): Fills blank external service keys and connection settings from Infisical before the app starts.
-  - [Docsite3.Infisical.Project](Docsite3.Infisical.Project.md): Dev only: finds the Infisical project named after the app, or creates it, and writes its id
+  - [ExampleProject.Infisical.ConfigProvider](ExampleProject.Infisical.ConfigProvider.md): Fills blank external service keys and connection settings from Infisical before the app starts.
+  - [ExampleProject.Infisical.Project](ExampleProject.Infisical.Project.md): Dev only: finds the Infisical project named after the app, or creates it, and writes its id
 into every config/<env>/connections/infisical.exs so other envs use it too.
-  - [Docsite3.Invoice](Docsite3.Invoice.md): The Docsite3.Invoice Ecto schema and its changeset.
-  - [Docsite3.InvoiceContext](Docsite3.InvoiceContext.md): The InvoiceContext context: create, get, list, update and delete invoices, one or many.
-  - [Docsite3.Mailer](Docsite3.Mailer.md): Sends email. The adapter is chosen in config/runtime.exs from external_service_keys/email.exs.
-  - [Docsite3.Mailpit](Docsite3.Mailpit.md): Local email inbox for dev. The web endpoint runs `install_and_run/0` as a watcher:
+  - [ExampleProject.Invoice](ExampleProject.Invoice.md): The ExampleProject.Invoice Ecto schema and its changeset.
+  - [ExampleProject.InvoiceContext](ExampleProject.InvoiceContext.md): The InvoiceContext context: create, get, list, update and delete invoices, one or many.
+  - [ExampleProject.Mailer](ExampleProject.Mailer.md): Sends email. The adapter is chosen in config/runtime.exs from external_service_keys/email.exs.
+  - [ExampleProject.Mailpit](ExampleProject.Mailpit.md): Local email inbox for dev. The web endpoint runs `install_and_run/0` as a watcher:
 it downloads Mailpit 1.34.0 for this OS into _build/mailpit once, then runs it.
 Inbox: http://localhost:8025. Never installed or started outside dev.
-  - [Docsite3.OSAdapter](Docsite3.OSAdapter.md): Simple OS commands with Windows and Unix versions.
-  - [Docsite3.Plugs.ListAsJSON](Docsite3.Plugs.ListAsJSON.md): A plug for controllers that allows lists to be sent as top-level JSON arrays
+  - [ExampleProject.OSAdapter](ExampleProject.OSAdapter.md): Simple OS commands with Windows and Unix versions.
+  - [ExampleProject.Plugs.ListAsJSON](ExampleProject.Plugs.ListAsJSON.md): A plug for controllers that allows lists to be sent as top-level JSON arrays
 without needing to wrap them in an object. It detects the "_json" param and
 elevates it to the top level.
-  - [Docsite3.Plugs.ValidateBinaryId](Docsite3.Plugs.ValidateBinaryId.md): Plug that answers 400 through the fallback controller when the request's "id" param is not a
+  - [ExampleProject.Plugs.ValidateBinaryId](ExampleProject.Plugs.ValidateBinaryId.md): Plug that answers 400 through the fallback controller when the request's "id" param is not a
 UUID. Requires a :fallback controller.
-  - [Docsite3.Swagger](Docsite3.Swagger.md): Swagger for every Phoenix app in the umbrella, each on its own server. A release writes each
+  - [ExampleProject.Swagger](ExampleProject.Swagger.md): Swagger for every Phoenix app in the umbrella, each on its own server. A release writes each
 app's spec from its router (`mix swagger.update`, when `auto_swagger` is on), and the app
 serves it with Swagger UI at /swaggerui (when `serve_swagger` is on). Both flags sit under
-`config :docsite3, :swagger` in each env's config.
-  - [Docsite3.Swagger.Spec](Docsite3.Swagger.Spec.md): Serves an app's OpenAPI spec at /openapi.json: the routes its release wrote to priv, with the
+`config :example_project, :swagger` in each env's config.
+  - [ExampleProject.Swagger.Spec](ExampleProject.Swagger.Spec.md): Serves an app's OpenAPI spec at /openapi.json: the routes its release wrote to priv, with the
 app's ApiSpec overrides merged over them on each request, so URLs that depend on where things
 run (the auth app's) come from the runtime config.
-  - [Docsite3.Tasks.ExportConfig](Docsite3.Tasks.ExportConfig.md): Writes the :ui config groups to a UI's .env as VITE_<GROUP>_<KEY> variables, so the React app
+  - [ExampleProject.Tasks.ExportConfig](ExampleProject.Tasks.ExportConfig.md): Writes the :ui config groups to a UI's .env as VITE_<GROUP>_<KEY> variables, so the React app
 reads them through import.meta.env.
-  - [Docsite3.Utils.Chunk](Docsite3.Utils.Chunk.md): Runs work over a list in chunks (1000 by default) and merges chunked results, so batch
+  - [ExampleProject.Utils.Chunk](ExampleProject.Utils.Chunk.md): Runs work over a list in chunks (1000 by default) and merges chunked results, so batch
 inserts and updates stay under the database's parameter limits.
-  - [Docsite3.Utils.DynamicQuery](Docsite3.Utils.DynamicQuery.md): A utility module for building dynamic queries based on controller level restful query params.
+  - [ExampleProject.Utils.DynamicQuery](ExampleProject.Utils.DynamicQuery.md): A utility module for building dynamic queries based on controller level restful query params.
 Pass the params and schema to by_schema to convert the restful query to a database query.
-  - [Docsite3.Utils.MapUtil](Docsite3.Utils.MapUtil.md): Map helpers for params that may use atom or string keys.
-  - [Docsite3.Utils.Paginate](Docsite3.Utils.Paginate.md): Pagination through Scrivener: runs a query a page at a time and returns the entries with the
+  - [ExampleProject.Utils.MapUtil](ExampleProject.Utils.MapUtil.md): Map helpers for params that may use atom or string keys.
+  - [ExampleProject.Utils.Paginate](ExampleProject.Utils.Paginate.md): Pagination through Scrivener: runs a query a page at a time and returns the entries with the
 page details.
-  - [Docsite3.ViteDevSupervisor](Docsite3.ViteDevSupervisor.md): Dev only: starts each UI's Vite dev server, restarts servers that exit, and stops the Vite
+  - [ExampleProject.ViteDevSupervisor](ExampleProject.ViteDevSupervisor.md): Dev only: starts each UI's Vite dev server, restarts servers that exit, and stops the Vite
 processes it left behind when the web app stops. Under `mix phx.server` it also opens each
 UI (at the URL Vite prints), the LiveDashboard and Swagger UI in the browser, once per run.
 Set `NO_BROWSER=1` to skip that.
 
-- docsite3_auth
+- example_project_auth
   - [AuthWeb](AuthWeb.md): The entrypoint for defining your web interface, such
 as controllers, components, channels, and so on.
   - [AuthWeb.AccountEmailJSONController](AuthWeb.AccountEmailJSONController.md): Changes the signed-in user's email, verifying it first while require_2fa is on.
@@ -73,14 +73,14 @@ same provider too; each provider account belongs to one user.
 callback and removed once expired.
   - [AuthWeb.Accounts.OAuthToken](AuthWeb.Accounts.OAuthToken.md): Ecto schema for a provider's tokens on a linked OAuth account.
   - [AuthWeb.Accounts.Recovery](AuthWeb.Accounts.Recovery.md): Issues recovery codes in the configured batch size:
-`config :docsite3, recovery_code_count: 12` (config/config.exs).
+`config :example_project, recovery_code_count: 12` (config/config.exs).
   - [AuthWeb.Accounts.TwoFactor](AuthWeb.Accounts.TwoFactor.md): Second factors for password sign-in: an authenticator app (TOTP) and codes sent by email.
   - [AuthWeb.Accounts.User](AuthWeb.Accounts.User.md): Ecto schema for a user (through Ithibati): email, hashed password, confirmation and the
 changesets for registering and changing them.
   - [AuthWeb.Accounts.UserAccess](AuthWeb.Accounts.UserAccess.md): Ecto schema giving a user an access tag or group.
   - [AuthWeb.Accounts.UserNotifier](AuthWeb.Accounts.UserNotifier.md): Every email the auth app sends, as themed HTML with a plain-text part.
   - [AuthWeb.Accounts.UserToken](AuthWeb.Accounts.UserToken.md): Ecto schema for session and email tokens: builds them and the queries that verify them.
-  - [AuthWeb.ApiSpec](AuthWeb.ApiSpec.md): What `Docsite3.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
+  - [AuthWeb.ApiSpec](AuthWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.
   - [AuthWeb.ApiTokenJSONController](AuthWeb.ApiTokenJSONController.md): Issues a signed-in user a short-lived access token for the API apps.
   - [AuthWeb.Application](AuthWeb.Application.md): Starts the API app: its telemetry and endpoint.
@@ -140,16 +140,16 @@ session or remember-me cookie, and guards routes and LiveViews.
   - [AuthWeb.UserSocket](AuthWeb.UserSocket.md): The API app's Phoenix socket at /socket: accepts every connection; channels are added with
 channel/3.
 
-- docsite3_auth_db
-  - [Docsite3.AuthRepo](Docsite3.AuthRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
+- example_project_auth_db
+  - [ExampleProject.AuthRepo](ExampleProject.AuthRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
 Postgres otherwise.
-  - [Docsite3AuthDb.Application](Docsite3AuthDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
+  - [ExampleProjectAuthDb.Application](ExampleProjectAuthDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
 first.
 
-- docsite3_billing
+- example_project_billing
   - [BillingWeb](BillingWeb.md): The entrypoint for defining your web interface, such
 as controllers, components, channels, and so on.
-  - [BillingWeb.ApiSpec](BillingWeb.ApiSpec.md): What `Docsite3.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
+  - [BillingWeb.ApiSpec](BillingWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.
   - [BillingWeb.Application](BillingWeb.Application.md): Starts the API app: its telemetry and endpoint.
   - [BillingWeb.Endpoint](BillingWeb.Endpoint.md): The API app's HTTP endpoint: static files, the /socket channels and the router, with the
@@ -169,7 +169,7 @@ marks them paid. Set it in config/test.exs, or in dev before keys exist
   - [BillingWeb.Payments.Gateway.MishkaPay](BillingWeb.Payments.Gateway.MishkaPay.md): Gateway adapter over mishka_pay. Keys come from `BillingWeb.Payments.Keys` for each tenant (the
 master account); mishka_pay adds providers beyond Stripe and PayPal as its own plugins.
   - [BillingWeb.Payments.Keys](BillingWeb.Payments.Keys.md): Payment keys per provider and tenant (a master account id). Every tenant shares the project's
-keys, resolved at boot into `config :docsite3_billing, :payments` from
+keys, resolved at boot into `config :example_project_billing, :payments` from
 config/<env>/external_service_keys/payments.exs, Infisical, or env vars (STRIPE_SECRET_KEY,
 PAYPAL_CLIENT_ID...). Answer per tenant here to give each master account its own.
 A provider whose secret is blank answers nil, so mishka_pay reports MissingCredentials.
@@ -193,59 +193,59 @@ Generated routes are added below the IMMUTABLE ROUTER marker.
   - [BillingWeb.UserSocket](BillingWeb.UserSocket.md): The API app's Phoenix socket at /socket: accepts every connection; channels are added with
 channel/3.
 
-- docsite3_db
-  - [Docsite3.Repo](Docsite3.Repo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
+- example_project_db
+  - [ExampleProject.Repo](ExampleProject.Repo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
 Postgres otherwise.
-  - [Docsite3Db.Application](Docsite3Db.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
+  - [ExampleProjectDb.Application](ExampleProjectDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
 first.
 
-- docsite3_events_db
-  - [Docsite3.EventsRepo](Docsite3.EventsRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
+- example_project_events_db
+  - [ExampleProject.EventsRepo](ExampleProject.EventsRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
 Postgres otherwise.
-  - [Docsite3EventsDb.Application](Docsite3EventsDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
+  - [ExampleProjectEventsDb.Application](ExampleProjectEventsDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
 first.
 
-- docsite3_jobs_queue
-  - [Docsite3JobsQueue](Docsite3JobsQueue.md): The "jobs" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
+- example_project_jobs_queue
+  - [ExampleProjectJobsQueue](ExampleProjectJobsQueue.md): The "jobs" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
 Add a worker with `immutable -add_worker <name> -queue jobs`.
 
-- docsite3_mailer_queue
-  - [Docsite3MailerQueue](Docsite3MailerQueue.md): The "mailer" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
+- example_project_mailer_queue
+  - [ExampleProjectMailerQueue](ExampleProjectMailerQueue.md): The "mailer" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
 Add a worker with `immutable -add_worker <name> -queue mailer`.
 
-- docsite3_mailer_worker
-  - [Docsite3MailerWorker](Docsite3MailerWorker.md): Runs each message of the "mailer" queue (config :imm_queue, config/config.exs).
+- example_project_mailer_worker
+  - [ExampleProjectMailerWorker](ExampleProjectMailerWorker.md): Runs each message of the "mailer" queue (config :imm_queue, config/config.exs).
 Return `:ok` or `{:ok, _}` on success; `{:error, _}`, a raise or an exit fails the message.
 
-- docsite3_web
-  - [Docsite3Web](Docsite3Web.md): The entrypoint for defining your web interface, such
+- example_project_web
+  - [ExampleProjectWeb](ExampleProjectWeb.md): The entrypoint for defining your web interface, such
 as controllers, components, channels, and so on.
-  - [Docsite3Web.ApiSpec](Docsite3Web.ApiSpec.md): What `Docsite3.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
+  - [ExampleProjectWeb.ApiSpec](ExampleProjectWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.
-  - [Docsite3Web.Application](Docsite3Web.Application.md): Starts the web app: telemetry, the endpoint and, in dev, the Vite dev servers for the UIs.
-  - [Docsite3Web.ChatRoomChannel](Docsite3Web.ChatRoomChannel.md): The "chat_room:<room_id>" Phoenix channel: joins a room and answers its messages.
-  - [Docsite3Web.Endpoint](Docsite3Web.Endpoint.md): The web app's HTTP endpoint: serves static files and the UIs, the /socket channels and
+  - [ExampleProjectWeb.Application](ExampleProjectWeb.Application.md): Starts the web app: telemetry, the endpoint and, in dev, the Vite dev servers for the UIs.
+  - [ExampleProjectWeb.ChatRoomChannel](ExampleProjectWeb.ChatRoomChannel.md): The "chat_room:<room_id>" Phoenix channel: joins a room and answers its messages.
+  - [ExampleProjectWeb.Endpoint](ExampleProjectWeb.Endpoint.md): The web app's HTTP endpoint: serves static files and the UIs, the /socket channels and
 the router, with the session and request plugs in front.
-  - [Docsite3Web.ErrorJSON](Docsite3Web.ErrorJSON.md): This module is invoked by your endpoint in case of errors on JSON requests.
-  - [Docsite3Web.FallbackController](Docsite3Web.FallbackController.md): Translates controller action results into valid `Plug.Conn` responses.
-  - [Docsite3Web.Gettext](Docsite3Web.Gettext.md): A module providing Internationalization with a gettext-based API.
-  - [Docsite3Web.InvoiceController](Docsite3Web.InvoiceController.md): JSON endpoints for invoices: index, create, show, update and delete, one or many.
-  - [Docsite3Web.InvoiceJSON](Docsite3Web.InvoiceJSON.md): Renders invoices for the Invoice JSON controller.
-  - [Docsite3Web.PageController](Docsite3Web.PageController.md): Serves a UI's built index.html from priv/static, or redirects to the UI's own server when it
+  - [ExampleProjectWeb.ErrorJSON](ExampleProjectWeb.ErrorJSON.md): This module is invoked by your endpoint in case of errors on JSON requests.
+  - [ExampleProjectWeb.FallbackController](ExampleProjectWeb.FallbackController.md): Translates controller action results into valid `Plug.Conn` responses.
+  - [ExampleProjectWeb.Gettext](ExampleProjectWeb.Gettext.md): A module providing Internationalization with a gettext-based API.
+  - [ExampleProjectWeb.InvoiceController](ExampleProjectWeb.InvoiceController.md): JSON endpoints for invoices: index, create, show, update and delete, one or many.
+  - [ExampleProjectWeb.InvoiceJSON](ExampleProjectWeb.InvoiceJSON.md): Renders invoices for the Invoice JSON controller.
+  - [ExampleProjectWeb.PageController](ExampleProjectWeb.PageController.md): Serves a UI's built index.html from priv/static, or redirects to the UI's own server when it
 runs apart from this release.
-  - [Docsite3Web.Plugs.ApiAuth](Docsite3Web.Plugs.ApiAuth.md): Requires a bearer token issued by the auth app: a PASETO access token,
+  - [ExampleProjectWeb.Plugs.ApiAuth](ExampleProjectWeb.Plugs.ApiAuth.md): Requires a bearer token issued by the auth app: a PASETO access token,
 checked by its signature, or a session token, checked in the shared database.
-  - [Docsite3Web.Router](Docsite3Web.Router.md): Routes requests to the web app's controllers: the UI at /, cluster status at /nodes and
+  - [ExampleProjectWeb.Router](ExampleProjectWeb.Router.md): Routes requests to the web app's controllers: the UI at /, cluster status at /nodes and
 JSON under /api. Generated routes are added below the IMMUTABLE ROUTER marker.
-  - [Docsite3Web.StatusController](Docsite3Web.StatusController.md): Reports the cluster: this node, the connected nodes and their count, as JSON.
-  - [Docsite3Web.Telemetry](Docsite3Web.Telemetry.md): Supervises the telemetry poller and lists the Phoenix, Ecto and VM metrics shown by the
+  - [ExampleProjectWeb.StatusController](ExampleProjectWeb.StatusController.md): Reports the cluster: this node, the connected nodes and their count, as JSON.
+  - [ExampleProjectWeb.Telemetry](ExampleProjectWeb.Telemetry.md): Supervises the telemetry poller and lists the Phoenix, Ecto and VM metrics shown by the
 LiveDashboard.
-  - [Docsite3Web.UserSocket](Docsite3Web.UserSocket.md): The web app's Phoenix socket at /socket: accepts every connection; channels are added with
+  - [ExampleProjectWeb.UserSocket](ExampleProjectWeb.UserSocket.md): The web app's Phoenix socket at /socket: accepts every connection; channels are added with
 channel/3.
 
 ## Mix Tasks
 
-- docsite3
+- example_project
   - [mix compile.custom_compiler](Mix.Tasks.Compile.CustomCompiler.md): Mix compiler that runs after the Elixir compilers: prunes stale files from the _build priv copy,
 writes the Swagger spec of each app a release holds, exports the :ui config to each UI's .env,
 and builds the UIs a release holds.
@@ -254,9 +254,9 @@ setting from config/<env>/connections/*.exs into the Infisical project, as <GROU
 (e.g. email: [api_key: "..."] -> EMAIL_API_KEY, cluster: [hosts: "..."] -> CLUSTER_HOSTS).
   - [mix swagger.update](Mix.Tasks.Swagger.Update.md): Infers an OpenAPI 3.1 spec of each app's /api routes from its router, JSON views and Ecto
 schemas (PhoenixSpec) and writes it to the app's `priv/openapi.json`, which
-`Docsite3.Swagger.Spec` serves at /openapi.json. A release runs it for the apps it holds (when
+`ExampleProject.Swagger.Spec` serves at /openapi.json. A release runs it for the apps it holds (when
 `auto_swagger` is on); run it yourself to see route changes in development.
 
-- docsite3_auth
-  - [mix docsite3_auth.setup_code](Mix.Tasks.Docsite3Auth.SetupCode.md): Run again to rotate the code. Print it only to the operator's terminal.
+- example_project_auth
+  - [mix example_project_auth.setup_code](Mix.Tasks.ExampleProjectAuth.SetupCode.md): Run again to rotate the code. Print it only to the operator's terminal.
 

@@ -5,10 +5,10 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.40.5">
-    <meta name="project" content="Docsite3 v0.1.0">
+    <meta name="project" content="ExampleProject v0.1.0">
 
 
-    <title>AuthWeb.OAuth.Adapter — Docsite3 v0.1.0</title>
+    <title>AuthWeb.OAuth.Adapter — ExampleProject v0.1.0</title>
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
@@ -34,7 +34,7 @@
 
       <div>
         <a href="readme.html" class="sidebar-projectName" translate="no">
-Docsite3
+ExampleProject
         </a>
         <div class="sidebar-projectVersion" translate="no">
           v0.1.0
@@ -53,7 +53,7 @@ Docsite3
       <div class="search-settings">
         <form class="search-bar" action="search.html">
           <label class="search-label">
-            <span class="sr-only">Search documentation of Docsite3</span>
+            <span class="sr-only">Search documentation of ExampleProject</span>
             <div class="search-input-wrapper">
               <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
               <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
@@ -94,7 +94,7 @@ Docsite3
   <div class="heading-with-actions top-heading">
     <h1>
       <span translate="no">AuthWeb.<wbr />OAuth.<wbr />Adapter</span> 
-      <small class="app-vsn" translate="no">(Docsite3 v0.1.0)</small>
+      <small class="app-vsn" translate="no">(ExampleProject v0.1.0)</small>
 
     </h1>
 
@@ -109,7 +109,7 @@ Docsite3
 
 
     <section id="moduledoc">
-<p>Runs the OAuth2 authorization code flow for any <a href="AuthWeb.OAuth.Provider.html"><code class="inline">AuthWeb.OAuth.Provider</code></a>.</p><p>Credentials come from <code class="inline">config :docsite3_auth, :oauth</code> (see <code class="inline">config/&lt;env&gt;/external_service_keys/oauth.exs</code>).
+<p>Runs the OAuth2 authorization code flow for any <a href="AuthWeb.OAuth.Provider.html"><code class="inline">AuthWeb.OAuth.Provider</code></a>.</p><p>Credentials come from <code class="inline">config :example_project_auth, :oauth</code> (see <code class="inline">config/&lt;env&gt;/external_service_keys/oauth.exs</code>).
 A provider without both a client ID and secret is treated as switched off:
 it is left out of <a href="#enabled_providers/0"><code class="inline">enabled_providers/0</code></a> and <a href="#fetch_provider/1"><code class="inline">fetch_provider/1</code></a> refuses it.</p><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">{</span><span class="ss">:ok</span><span class="p">,</span><span class="w"> </span><span class="n">spec</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">AuthWeb.OAuth.Adapter</span><span class="o">.</span><span class="n">fetch_provider</span><span class="p" data-group-id="group-2">(</span><span class="s">&quot;github&quot;</span><span class="p" data-group-id="group-2">)</span><span class="w">
 </span><span class="nc">AuthWeb.OAuth.Adapter</span><span class="o">.</span><span class="n">authorization_url</span><span class="p" data-group-id="group-3">(</span><span class="n">spec</span><span class="p">,</span><span class="w"> </span><span class="n">redirect_uri</span><span class="p" data-group-id="group-3">)</span></code></pre>
@@ -357,7 +357,7 @@ it is left out of <a href="#enabled_providers/0"><code class="inline">enabled_pr
               </a>
 
 
-              <a href="Docsite3.epub">
+              <a href="ExampleProject.epub">
                 Download ePub version
               </a>
 

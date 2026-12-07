@@ -2,7 +2,7 @@
 
 Runs the OAuth2 authorization code flow for any `AuthWeb.OAuth.Provider`.
 
-Credentials come from `config :docsite3_auth, :oauth` (see `config/<env>/external_service_keys/oauth.exs`).
+Credentials come from `config :example_project_auth, :oauth` (see `config/<env>/external_service_keys/oauth.exs`).
 A provider without both a client ID and secret is treated as switched off:
 it is left out of `enabled_providers/0` and `fetch_provider/1` refuses it.
 

@@ -3,7 +3,7 @@
 A gateway that charges nothing: checkouts open at a local URL and complete when `complete/1`
 marks them paid. Set it in config/test.exs, or in dev before keys exist:
 
-    config :docsite3_billing, :payments_gateway, BillingWeb.Payments.Gateway.Fake
+    config :example_project_billing, :payments_gateway, BillingWeb.Payments.Gateway.Fake
 
 ## Examples
 
