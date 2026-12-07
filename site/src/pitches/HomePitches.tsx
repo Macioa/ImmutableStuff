@@ -149,35 +149,22 @@ const Security = () => (
     <div className="hp-keys-copy">
       <h2 className="pitch-head hot">{SECURE.headline}</h2>
       <ul>
-        {SECURE.points.map((point) => (
+        {SECURE.points.slice(0, 1).map((point) => (
           <li key={point}>{point}</li>
         ))}
       </ul>
+      {/* the second point as a warning sign that swings with pointer and scroll */}
+      <div className="hp-sign">
+        <span className="hp-triangle" aria-hidden="true">
+          !
+        </span>
+        <p className="hp-plate">{SECURE.points[1]}!</p>
+      </div>
     </div>
-  </Slide>
-);
-
-// Warning: the sign swings in on its post while caution tape drifts across in both directions
-const WARNING = "Stop sharing env secrets in Slack!";
-
-const Warning = () => (
-  <Slide className="hp-warn" label="Warning">
-    <div className="hp-tape a" aria-hidden="true">
-      {Array.from({ length: 8 }, (_, i) => (
+    <div className="hp-tape" aria-hidden="true">
+      {Array.from({ length: 10 }, (_, i) => (
         <span key={i}>Caution</span>
       ))}
-    </div>
-    <div className="hp-tape b" aria-hidden="true">
-      {Array.from({ length: 8 }, (_, i) => (
-        <span key={i}>Caution</span>
-      ))}
-    </div>
-    <div className="hp-sign">
-      <span className="hp-triangle" aria-hidden="true">
-        !
-      </span>
-      <h2 className="hp-plate">{WARNING}</h2>
-      <span className="hp-post" aria-hidden="true" />
     </div>
   </Slide>
 );
@@ -190,7 +177,6 @@ export const HomePitches = () => {
       <Evolution />
       <Ownership />
       <Security />
-      <Warning />
       <Foundations />
     </>
   );
