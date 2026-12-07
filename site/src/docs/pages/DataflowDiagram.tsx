@@ -134,13 +134,15 @@ export const DataflowDiagram = () => (
 
     {/* Request API → router → Controller */}
     <Arrow d="M622 260 L557 284" />
-    <Arrow d="M502 249 L541 283" />
+    <Arrow d="M502 249 L541 283" dashed />
+    {/* router ⇢ reducers */}
+    <Arrow d="M553 280 C568 240 585 178 619 178" dashed />
     <Arrow d="M541 287 H502" />
     <Arrow d="M541 291 L502 325" />
 
     {/* deletePost → Channel; Channel ⇢ reducers */}
     <Arrow d="M622 322 C570 322 560 415 502 415" />
-    <Arrow d="M500 398 C560 398 565 186 620 186" dashed />
+    <Arrow d="M500 398 C550 398 578 300 590 245 C597 214 604 196 619 196" dashed />
 
     {/* Store, selectors, components */}
     <Arrow d="M674 170 L732 132" />
