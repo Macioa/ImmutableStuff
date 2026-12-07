@@ -148,6 +148,9 @@ export const DataflowDiagram = () => (
     <Arrow d="M930 202 V482" />
     <Arrow d="M880 516 L905 204" dashed />
     <Arrow d="M674 420 V404" />
+    {/* dispatch → Request API → reducers */}
+    <Arrow d="M674 370 V343" />
+    <Arrow d="M674 225 V205" />
     <Arrow d="M700 402 C720 520 820 560 878 583" dashed />
     <Arrow d="M780 506 L812 528" />
     <Arrow d="M780 506 L830 516" />

@@ -98,6 +98,7 @@ export const DOC_SECTIONS: DocSection[] = [
         content: "dataflow",
       },
       { key: "determinism", title: "Determinism", body: placeholder("Determinism") },
+      { key: "composability", title: "Composability", body: placeholder("Composability") },
     ],
   },
   {

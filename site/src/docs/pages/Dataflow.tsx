@@ -31,8 +31,8 @@ export const Dataflow = () => (
     <h2 className="df-subtitle">(in Immutable Stack)</h2>
     <p>
       Dataflow in the ImmutableStack centers around principles of{" "}
-      <a href="https://github.com/Macioa/ImmutableStuff/blob/master/determinism.md">determinism</a> and{" "}
-      <a href="https://github.com/Macioa/ImmutableStuff/blob/master/composability.md">composability</a>.
+      <a href="../determinism/">determinism</a> and{" "}
+      <a href="../composability/">composability</a>.
     </p>
     <p>The two primary mechanisms for data transfer in a basic Immutable application are:</p>
     <table className="df-table">
