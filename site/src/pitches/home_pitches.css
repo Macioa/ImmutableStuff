@@ -254,3 +254,88 @@
     height: 18svh;
   }
 }
+
+/* Warning: a hazard sign on a post that swings with pointer and scroll; caution tape drifts
+   across in opposite directions at two depths */
+.deck-slide.hp-warn {
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding-inline: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hp-tape {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  display: flex;
+  gap: 3rem;
+  padding: 10px 0;
+  background: repeating-linear-gradient(-45deg, #ffcc00 0 28px, #14141f 28px 56px);
+  color: #14141f;
+  font: 800 1.1rem/1 var(--imm-font-body);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hp-tape span {
+  padding: 2px 14px;
+  background: #ffcc00;
+}
+
+.hp-tape.a {
+  top: 22%;
+  transform: rotate(-8deg) translateX(calc(var(--p) * 40vw));
+  opacity: 0.9;
+}
+
+.hp-tape.b {
+  bottom: 20%;
+  transform: rotate(6deg) translateX(calc(var(--p) * -60vw)) scale(0.85);
+  opacity: 0.55;
+  filter: blur(1px);
+}
+
+.hp-sign {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--a) * 40svh)) rotate(calc(var(--mx) * 4deg + var(--p) * -14deg));
+}
+
+.hp-triangle {
+  display: grid;
+  place-items: end center;
+  width: min(34svh, 46vw);
+  aspect-ratio: 1.15;
+  padding-bottom: 6%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: #ffcc00;
+  color: #14141f;
+  font: 900 min(17svh, 22vw) / 1 var(--imm-font-body);
+  filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.35));
+}
+
+.hp-plate {
+  max-width: min(780px, 90vw);
+  margin: 18px 0 0;
+  padding: clamp(14px, 3svh, 26px) clamp(18px, 4vw, 40px);
+  border: 6px solid #14141f;
+  outline: 4px solid #ffcc00;
+  border-radius: 10px;
+  background: #ffcc00;
+  color: #14141f;
+  font: 800 clamp(1.5rem, 3.6vw, 3.2rem) / 1.1 var(--imm-font-display);
+  text-wrap: balance;
+}
+
+.hp-post {
+  width: 16px;
+  height: min(14svh, 120px);
+  background: linear-gradient(90deg, #6b7290, #b9c1dc, #6b7290);
+}

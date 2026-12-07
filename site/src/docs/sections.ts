@@ -50,7 +50,7 @@ export const DOC_SECTIONS: DocSection[] = [
         body: placeholder("Architecture"),
         image: {
           src: "architecture_evolution.svg",
-          alt: "Phase 1 Client - Server, phase 2 Clustered, phase 3 Cloud, micro, or dedicated queues and apis",
+          alt: "Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs",
         },
       },
       { key: "dataflow", title: "Data flow", body: placeholder("Data flow") },

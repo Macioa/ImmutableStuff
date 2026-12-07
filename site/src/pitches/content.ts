@@ -1,6 +1,6 @@
 /**
- * The five pitches in the owner's words: each headline and its points, kept as written (only
- * capitalisation and typos touched). Every pitch slide and draft reads its text from here.
+ * The five pitches in the owner's words: each headline and its points, with spelling, grammar and
+ * capitalisation made consistent (headlines in title case, points in sentence case). Every pitch slide and draft reads its text from here.
  *
  * @module pitches/content
  * @example
@@ -10,46 +10,46 @@
  * ```
  */
 export const TOOLKIT = {
-  headline: "Comprehensive toolkit for business ready applications",
+  headline: "Comprehensive Toolkit for Business-Ready Applications",
   points: ["Authentication", "Accounts", "Billing", "Email", "Web", "Mobile", "IoT"],
-  backbone: "Deterministic backbone for fast, reliable, low token development",
-  easy: "Easy (everything plug-and-play, ADE agnostic graph and tool integration)",
+  backbone: "Deterministic backbone for fast, reliable, low-token development",
+  easy: "Easy: everything plug-and-play, with ADE-agnostic graph and tool integration",
 };
 
 export const EVOLUTION = {
-  headline: "Simple start — EVOLUTIONARY path forward",
+  headline: "Simple Start — EVOLUTIONARY Path Forward",
   points: [
-    "Start with simple client server",
-    "“Pop-off” components to migrate to distributed architecture as needed",
+    "Start with a simple client-server",
+    "“Pop-off” components to migrate to a distributed architecture as needed",
     "Composable code",
     "Composable architecture",
-    "Migratable queues, pubsubs, and logstreams",
+    "Migratable queues, pub-subs, and log streams",
     "Built-in and extensible server monitoring",
     "Built-in and extensible auto-app documentation",
   ],
 };
 
 export const OWNERSHIP = {
-  headline: "Total Control - No Lock In",
+  headline: "Total Control — No Lock-In",
   points: [
-    "Everything can run local, cloud, or self hosted as needed",
+    "Everything can run locally, in the cloud, or self-hosted as needed",
     "No vendor or provider lock-in",
     "Adapter patterns help avoid external dependencies",
-    "Open source, easily modified, and free (only pay for ADE and hosting)",
+    "Open source, easily modified, and free (pay only for your ADE and hosting)",
   ],
 };
 
 export const SECURE = {
   headline: "Security Ready",
-  keys: ["Auth", "OAuth", "Multifactor", "Passkey"],
+  keys: ["Auth", "OAuth", "Multi-factor", "Passkey"],
   points: [
-    "Out-of-the-box auth, OAuth, multifactor, passkey, with modern enterprise security practices (PASETO, sessions, cookies, tenancy)",
+    "Out-of-the-box auth, OAuth, multi-factor, and passkeys, with modern enterprise security practices (PASETO, sessions, cookies, tenancy)",
     "Stop sharing env secrets in Slack",
   ],
 };
 
 export const FOUNDATIONS = {
-  headline: "Strong foundations",
+  headline: "Strong Foundations",
   points: [
     "The language convenience of JavaScript and Ruby, combined with the correctness and composability of functional programming",
     "Built on the distributed-system powerhouses Erlang and Phoenix",

@@ -34,7 +34,7 @@ const Animation = ({ className = "" }: { className?: string }) => (
   <img
     className={`ev2-anim ${className}`}
     src={ANIMATION}
-    alt="Client - Server, then Clustered, then Cloud, micro, or dedicated queues and apis"
+    alt="Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs"
   />
 );
 

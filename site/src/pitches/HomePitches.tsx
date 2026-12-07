@@ -82,7 +82,7 @@ const Evolution = () => (
       <img
         className="ev2-anim"
         src="./architecture_evolution.svg"
-        alt="Client - Server, then Clustered, then Cloud, micro, or dedicated queues and apis"
+        alt="Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs"
       />
       <ul className="ev2-points pane pitch-glass">
         {EVOLUTION.points.map((point) => (
@@ -157,6 +157,31 @@ const Security = () => (
   </Slide>
 );
 
+// Warning: the sign swings in on its post while caution tape drifts across in both directions
+const WARNING = "Stop sharing env secrets in Slack!";
+
+const Warning = () => (
+  <Slide className="hp-warn" label="Warning">
+    <div className="hp-tape a" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => (
+        <span key={i}>Caution</span>
+      ))}
+    </div>
+    <div className="hp-tape b" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, i) => (
+        <span key={i}>Caution</span>
+      ))}
+    </div>
+    <div className="hp-sign">
+      <span className="hp-triangle" aria-hidden="true">
+        !
+      </span>
+      <h2 className="hp-plate">{WARNING}</h2>
+      <span className="hp-post" aria-hidden="true" />
+    </div>
+  </Slide>
+);
+
 export const HomePitches = () => {
   usePointerVars();
   return (
@@ -165,6 +190,7 @@ export const HomePitches = () => {
       <Evolution />
       <Ownership />
       <Security />
+      <Warning />
       <Foundations />
     </>
   );
