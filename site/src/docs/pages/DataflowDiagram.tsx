@@ -134,7 +134,7 @@ export const DataflowDiagram = () => (
 
     {/* Request API → router → Controller */}
     <Arrow d="M622 260 L557 284" />
-    <Arrow d="M541 283 L502 249" />
+    <Arrow d="M502 249 L541 283" />
     <Arrow d="M541 287 H502" />
     <Arrow d="M541 291 L502 325" />
 
