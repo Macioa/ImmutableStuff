@@ -136,9 +136,9 @@
   <path d="M8 24V8H24M776 8H792V24M792 456V472H776M24 472H8V456" fill="none" stroke="rgba(97,218,251,0.4)" stroke-width="1.5" />
 
   <!-- labels -->
-  <text class="label l1" x="480" y="50">Client - Server</text>
-  <text class="label l2" x="480" y="50">Clustered</text>
-  <text class="label l3" x="480" y="50">Cloud, Micro, or Dedicated Queues and APIs</text>
+  <text class="label l1" x="400" y="50">Client - Server</text>
+  <text class="label l2" x="400" y="50">Clustered</text>
+  <text class="label l3" x="400" y="50">Cloud, Micro, or Dedicated Queues and APIs</text>
 
   <!-- wiring: the users' bus, one connection to the server, then one to the cluster -->
   <line class="wire bus" x1="170" y1="166" x2="170" y2="446" />
