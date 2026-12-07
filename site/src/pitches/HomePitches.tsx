@@ -74,7 +74,9 @@ const Evolution = () => (
       EVOLUTIONARY
     </span>
     <h2 className="pitch-head ev2-head">
-      {BEFORE}
+      {/* "Simple Start" lit like the green lamp of a traffic light */}
+      <span className="ev2-go">{BEFORE.replace(" — ", "")}</span>
+      {" — "}
       <em>EVOLUTIONARY</em>
       {AFTER}
     </h2>
