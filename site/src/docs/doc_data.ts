@@ -58,6 +58,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
     description: "Dataflow in the ImmutableStack centers around principles of determinism and composability.",
     content: "dataflow",
   },
+  composability: {
+    description:
+      "Software Composability is the degree to which components of a software can be rearranged without additional process edits.",
+    content: "composability",
+  },
   "getting-started": { body: placeholder("Install and your first project") },
   release: { body: placeholder("immutable -release") },
   internal: { href: "module-docs/internal/index.html" },

@@ -1,7 +1,7 @@
 /**
  * Line icons and arrowheads shared by the docs diagrams, as SVG symbols drawn in currentColor:
  * database, gear (worker), two-way and one-way arrows (channel, request), fork (router), layers
- * (store), merge (reducers), filter (selectors), send (dispatch), component (stateful widget) and screen (render).
+ * (store), merge (reducers), filter (selectors), send (dispatch), component (stateful widget), document (view) and screen (render).
  *
  * @module docs/pages/diagram_icons
  * @example
@@ -69,6 +69,12 @@ export const Icons = () => (
       <g {...LINE}>
         <path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5L12 2.5z" />
         <path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5" />
+      </g>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <g {...LINE}>
+        <path d="M6 2.5h8l4.5 4.5v14.5H6z" />
+        <path d="M14 2.5V7h4.5M9 12h6M9 15.5h6M9 19h4" />
       </g>
     </symbol>
     <symbol id="i-screen" viewBox="0 0 24 24">

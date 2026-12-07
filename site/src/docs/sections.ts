@@ -43,7 +43,7 @@ export const DOC_SECTIONS: OutlineSection[] = [
       { key: "architecture", title: "Architecture", pending: true },
       { key: "dataflow", title: "Data flow" },
       { key: "determinism", title: "Determinism", pending: true },
-      { key: "composability", title: "Composability", pending: true },
+      { key: "composability", title: "Composability" },
     ],
   },
   {

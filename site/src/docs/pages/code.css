@@ -1,0 +1,77 @@
+/* Code examples on written docs pages */
+.code-block {
+  margin: 0.25rem 0;
+  border: 1px solid var(--imm-line);
+  border-radius: var(--imm-radius-sm);
+  background: var(--imm-surface-sunken);
+  overflow: hidden;
+}
+
+.code-block figcaption {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--imm-cyan);
+  border-bottom: 1px solid var(--imm-line);
+  background: rgba(22, 33, 62, 0.6);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-family: var(--imm-font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--imm-text);
+}
+
+.code-str { color: #9ef0b8; }
+.code-atom { color: #d27bff; }
+.code-pipe { color: var(--imm-orange); font-weight: 700; }
+.code-tag { color: var(--imm-cyan); }
+.code-type { color: #61dafb; }
+.code-kw { color: #ff8a5c; }
+.code-num { color: #ffd479; }
+
+/* FRONT / BACK diagram */
+.mirror-head {
+  font-family: var(--imm-font-display);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+}
+
+.mirror-cyan { fill: var(--imm-cyan); }
+.mirror-orange { fill: var(--imm-orange); }
+
+.mirror-divider {
+  stroke: var(--imm-line);
+  stroke-dasharray: 3 5;
+}
+
+.mirror-svg .df-head { fill: var(--imm-cyan); }
+
+/* Composability banner: centred, sized to the column */
+.comp-banner {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin: 0 auto 0.5rem;
+  border-radius: var(--imm-radius);
+  border: 1px solid var(--imm-line);
+  box-shadow: var(--imm-glow);
+}
+
+.df-doc h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  color: var(--imm-cyan);
+}
+
+.df-doc .df-caption {
+  margin-top: -0.25rem;
+  font-size: 0.88rem;
+  color: var(--imm-muted);
+}
