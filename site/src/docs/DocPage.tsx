@@ -40,7 +40,7 @@ export const DocPage = ({ pageKey }: { pageKey: string }) => {
           </span>
         </a>
       </header>
-      <main className="sections">
+      <main className="sections doc-main">
         <article className="panel doc-page">
           <h1 className="panel-title">{page?.title ?? "Page not found"}</h1>
           {page?.image && <img className="doc-figure" src={`${ROOT}${page.image.src}`} alt={page.image.alt} />}

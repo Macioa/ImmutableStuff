@@ -102,7 +102,6 @@ export const DOC_SECTIONS: DocSection[] = [
     key: "vibe-guide",
     title: "Vibe Guide",
     pages: [
-      { key: "vibe", title: "Vibe Guide", body: "Vibe coding on the Immutable Stack: let an agent drive the generators. More guides are on the way." },
       { key: "vibe-agents", title: "Agent setup", body: placeholder("Agent setup") },
       { key: "vibe-genfiles", title: "Prompting with genfiles", body: placeholder("Prompting with genfiles") },
     ],
