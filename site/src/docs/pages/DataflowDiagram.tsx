@@ -146,8 +146,6 @@ export const DataflowDiagram = () => (
     <Arrow d="M674 170 L732 132" />
     <Arrow d="M860 120 L912 168" />
     <Arrow d="M930 202 V482" />
-    {/* selectors ⇢ Stateful Widget */}
-    <Arrow d="M905 204 L880 516" dashed />
     <Arrow d="M674 420 V404" />
     {/* dispatch → Request API → reducers */}
     <Arrow d="M674 370 V343" />
