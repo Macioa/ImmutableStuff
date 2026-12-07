@@ -187,3 +187,9 @@
   border-radius: var(--imm-radius);
   background: rgba(13, 13, 26, 0.6);
 }
+
+/* a page not written yet, listed without a link */
+.doc-pending {
+  opacity: 0.45;
+  cursor: default;
+}
