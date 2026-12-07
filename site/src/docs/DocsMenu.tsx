@@ -26,11 +26,16 @@ type Lists = Record<string, ListEntry[] | null>;
 
 const GROUP_PREFIX = "group-";
 
-const GUIDE_KEYS = new Set([...DOC_SECTIONS.map(({ key }) => key), MODULE_DOCS]);
+// A guide section's menu key: apart from its pages' keys, since a one-page section shares its key
+const SECTION_PREFIX = "section-";
+
+const sectionMenuKey = (key: string) => `${SECTION_PREFIX}${key}`;
 
 // The data file a submenu loads when opened: a group's folders or apps, or a folder's modules
-const listOfMenuKey = (key: string) =>
-  GUIDE_KEYS.has(key) ? undefined : key.startsWith(GROUP_PREFIX) ? key.slice(GROUP_PREFIX.length) : key;
+const listOfMenuKey = (key: string) => {
+  if (key.startsWith(SECTION_PREFIX)) return undefined;
+  return key.startsWith(GROUP_PREFIX) ? key.slice(GROUP_PREFIX.length) : key;
+};
 
 const loadingItem = (key: string) => [{ key: `${key}-loading`, label: "Loading…", disabled: true }];
 
@@ -51,7 +56,7 @@ const moduleLabel = (sectionTitle: string, pageTitle: string) => {
 };
 
 const guideSectionItem = (root: string) => ({ key, title, pages }: OutlineSection) => ({
-  key,
+  key: sectionMenuKey(key),
   label: title,
   children: pages.map((page) =>
     isPending(page) ? { key: page.key, label: page.title, disabled: true } : pageLink(root, page.key, page.title),
@@ -81,7 +86,7 @@ const moduleGroupItem = (root: string, lists: Lists) => (group: string) => ({
 const menuItems = (root: string, lists: Lists) =>
   DOC_SECTIONS.map((section) =>
     section.key === MODULE_DOCS
-      ? { key: section.key, label: section.title, children: Object.keys(MODULE_GROUPS).map(moduleGroupItem(root, lists)) }
+      ? { key: sectionMenuKey(section.key), label: section.title, children: Object.keys(MODULE_GROUPS).map(moduleGroupItem(root, lists)) }
       : guideSectionItem(root)(section),
   );
 
@@ -90,10 +95,11 @@ const openOnLoad = () => new URLSearchParams(window.location.search).has("docs")
 
 // The open submenus for a page: its section, and for a module page Module Docs, its group and folder
 const openKeysOf = (page?: PageData) => {
-  if (!page) return [DOC_SECTIONS[0].key];
-  if (MODULE_GROUPS[page.key]) return [MODULE_DOCS, `${GROUP_PREFIX}${page.key}`];
-  if (page.group) return [MODULE_DOCS, `${GROUP_PREFIX}${page.group}`, page.section ?? ""];
-  return [page.section ?? DOC_SECTIONS[0].key];
+  const moduleDocs = sectionMenuKey(MODULE_DOCS);
+  if (!page) return [sectionMenuKey(DOC_SECTIONS[0].key)];
+  if (MODULE_GROUPS[page.key]) return [moduleDocs, `${GROUP_PREFIX}${page.key}`];
+  if (page.group) return [moduleDocs, `${GROUP_PREFIX}${page.group}`, page.section ?? ""];
+  return [sectionMenuKey(page.section ?? DOC_SECTIONS[0].key)];
 };
 
 export const DocsMenu = ({ root, page }: { root: string; page?: PageData }) => {
