@@ -293,15 +293,8 @@
 
 .hp-triangle {
   flex: none;
-  display: grid;
-  place-items: end center;
   width: clamp(56px, 6vw, 84px);
-  aspect-ratio: 1.15;
-  padding-bottom: 9%;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: #ffcc00;
-  color: #14141f;
-  font: 900 clamp(1.4rem, 2.3vw, 2rem) / 1 var(--imm-font-body);
+  height: auto;
   filter: drop-shadow(0 0 18px rgba(255, 204, 0, 0.4));
 }
 
