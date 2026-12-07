@@ -46,7 +46,7 @@ const staticContent = (page: DocPage, logos: Logos) => {
     ).join(""),
     body = page.href
       ? `<iframe class="doc-frame" src="${ROOT}${page.href}" title="${esc(page.title)}"></iframe><a href="${ROOT}${page.href}" target="_blank" rel="noreferrer">Open in a new tab</a>`
-      : `<p>${esc(page.body ?? "")}</p>`;
+      : `<p>${esc(page.body ?? page.description ?? "")}</p>`;
   const figure = page.image
     ? `<img class="doc-figure" src="${ROOT}${page.image.src}" alt="${esc(page.image.alt)}">`
     : "";

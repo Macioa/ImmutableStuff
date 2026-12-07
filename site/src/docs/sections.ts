@@ -25,6 +25,8 @@ export type DocPage = {
   href?: string;
   /** Path from the site root to a figure shown above the body, with its alt text. */
   image?: { src: string; alt: string };
+  /** A written page's component in docs/pages/index.ts, shown in place of body. */
+  content?: string;
 };
 
 export type DocSection = {
@@ -89,7 +91,12 @@ export const DOC_SECTIONS: DocSection[] = [
           alt: "Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs",
         },
       },
-      { key: "dataflow", title: "Data flow", body: placeholder("Data flow") },
+      {
+        key: "dataflow",
+        title: "Data flow",
+        description: "Dataflow in the ImmutableStack centers around principles of determinism and composability.",
+        content: "dataflow",
+      },
       { key: "determinism", title: "Determinism", body: placeholder("Determinism") },
     ],
   },

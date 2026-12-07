@@ -15,13 +15,15 @@ import "../App.css";
 import { DocsMenu } from "./DocsMenu";
 import { DocFooter } from "./DocFooter";
 import { findPage } from "./sections";
+import { DOC_CONTENT } from "./pages";
 import "./docs.css";
 
 // Docs pages are served from docs/<key>/, two folders below the site root
 const ROOT = "../../";
 
 export const DocPage = ({ pageKey }: { pageKey: string }) => {
-  const page = findPage(pageKey);
+  const page = findPage(pageKey),
+    Content = page?.content ? DOC_CONTENT[page.content] : undefined;
 
   return (
     <>
@@ -51,6 +53,8 @@ export const DocPage = ({ pageKey }: { pageKey: string }) => {
                 Open in a new tab
               </a>
             </>
+          ) : Content ? (
+            <Content />
           ) : (
             <p>{page?.body ?? <a href={ROOT}>Back to the home page</a>}</p>
           )}
