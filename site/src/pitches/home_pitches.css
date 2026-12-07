@@ -79,6 +79,14 @@
   opacity: calc(1 - var(--a) * 1.5);
 }
 
+.hp-spine-foot .easy {
+  font-size: 1.12em;
+}
+
+.hp-spine-foot .easy b {
+  color: var(--imm-text-strong);
+}
+
 .hp-spine-foot .backbone {
   color: var(--imm-orange);
   font-weight: 700;

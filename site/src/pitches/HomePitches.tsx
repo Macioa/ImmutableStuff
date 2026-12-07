@@ -58,8 +58,8 @@ const Toolkit = () => (
     </div>
     <ul className="hp-spine-foot">
       <li className="backbone">{TOOLKIT.backbone}</li>
-      <li>
-        <AppstoreAddOutlined /> {TOOLKIT.easy}
+      <li className="easy">
+        <AppstoreAddOutlined /> <b>{TOOLKIT.easy.split(":")[0]}</b>:{TOOLKIT.easy.slice(TOOLKIT.easy.indexOf(":") + 1)}
       </li>
     </ul>
   </Slide>
