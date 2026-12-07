@@ -70,6 +70,7 @@ function App() {
             <p className="tagline">Elixir · Phoenix · React · Redux</p>
           </header>
           <Evolution />
+          <p className="prerelease-warning" role="note">(pre-release)</p>
           <Install />
           </Slide>
           <HomePitches />
