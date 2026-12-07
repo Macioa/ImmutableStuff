@@ -9,7 +9,7 @@
  * @example
  * ```sh
  * node scripts/module_docs.mjs internal ../../ImmutableStack
- * node scripts/module_docs.mjs project ../../docsite3_umbrella
+ * node scripts/module_docs.mjs project ../../example_project_umbrella
  * ```
  */
 import { execSync } from "node:child_process";

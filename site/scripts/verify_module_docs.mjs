@@ -8,7 +8,7 @@
  * @module scripts/verify_module_docs
  * @example
  * ```sh
- * npm run build && node scripts/verify_module_docs.mjs ../../ImmutableStack ../../docsite3_umbrella
+ * npm run build && node scripts/verify_module_docs.mjs ../../ImmutableStack ../../example_project_umbrella
  * ```
  */
 import { execSync } from "node:child_process";
