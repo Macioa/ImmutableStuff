@@ -154,7 +154,6 @@ const Security = () => (
   <Slide className="hp-keys" label="Security ready">
     <div className="hp-keyrings" aria-hidden="true">
       <KeyRing keys={SECURE.keys} />
-      <KeyRing keys={SECURE.vault} />
     </div>
     <div className="hp-keys-copy">
       <h2 className="pitch-head hot">{SECURE.headline}</h2>
@@ -172,6 +171,9 @@ const Security = () => (
         </svg>
         <p className="hp-plate">{SECURE.points[1]}!</p>
       </div>
+    </div>
+    <div className="hp-keyrings" aria-hidden="true">
+      <KeyRing keys={SECURE.vault} />
     </div>
     <div className="hp-tape" aria-hidden="true">
       {Array.from({ length: 10 }, (_, i) => (

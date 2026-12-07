@@ -139,7 +139,7 @@
 
 /* 4: keys */
 .deck-slide.hp-keys {
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 0.5fr);
   justify-items: stretch;
   align-items: center;
   text-align: left;
@@ -151,15 +151,12 @@
   gap: clamp(1rem, 4vw, 4rem);
 }
 
-/* the second ring hangs a little lower, so the two read as separate bunches */
-.hp-keyring + .hp-keyring {
-  margin-top: 8svh;
-}
+
 
 .hp-keyring {
   position: relative;
   justify-self: center;
-  width: min(180px, 45%);
+  width: min(220px, 90%);
   height: min(60svh, 460px);
 }
 

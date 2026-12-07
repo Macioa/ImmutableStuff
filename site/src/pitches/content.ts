@@ -41,10 +41,10 @@ export const OWNERSHIP = {
 
 export const SECURE = {
   headline: "Security Ready",
-  keys: ["Auth", "OAuth", "Multi-factor", "Passkey", "PASETO"],
-  vault: ["Secrets manager", "Tenancy", "Cookies", "Session"],
+  keys: ["Auth", "OAuth", "Multi-factor", "Passkey", "PASETO", "CORS"],
+  vault: ["Secrets manager", "Tenancy", "Cookies", "Session", "Access control"],
   points: [
-    "Out-of-the-box auth, OAuth, multi-factor, and passkeys, with modern enterprise security practices (PASETO, sessions, cookies, tenancy)",
+    "Out-of-the-box Authentication with modern enterprise security practices",
     "Stop sharing env secrets in Slack",
   ],
 };
