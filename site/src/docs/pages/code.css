@@ -150,3 +150,67 @@
   border-radius: 0 var(--imm-radius-sm) var(--imm-radius-sm) 0;
   background: rgba(255, 69, 0, 0.07);
 }
+
+/* File structure */
+.df-purple { --df-tone: var(--imm-purple); color: #d27bff; }
+
+.fs-card .fs-title {
+  font-family: var(--imm-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fs-card .fs-note {
+  font-size: 10px;
+  font-weight: 400;
+  fill: var(--imm-muted);
+}
+
+.fs-chip rect { fill: rgba(18, 26, 51, 0.9); stroke-width: 1; }
+.fs-chip text { font-size: 10.5px; fill: var(--imm-text); }
+.fs-chip-cyan rect { stroke: var(--imm-line-strong); }
+.fs-chip-orange rect { stroke: rgba(255, 69, 0, 0.6); }
+.fs-chip-purple rect { stroke: rgba(179, 0, 255, 0.6); }
+
+.fs-head {
+  font-family: var(--imm-font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.fs-head-cyan { fill: var(--imm-cyan); }
+.fs-head-orange { fill: var(--imm-orange); }
+
+.fs-link {
+  fill: none;
+  stroke: rgba(230, 251, 255, 0.35);
+  stroke-width: 1.4;
+}
+
+.fs-group {
+  fill: rgba(97, 218, 251, 0.03);
+  stroke: var(--imm-line);
+  stroke-dasharray: 5 4;
+}
+
+.fs-group-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--imm-muted);
+}
+
+.fs-table td {
+  vertical-align: top;
+  font-size: 0.85rem;
+}
+
+.fs-table code {
+  font-family: var(--imm-font-mono);
+  font-size: 0.78rem;
+  color: var(--imm-cyan);
+  overflow-wrap: anywhere;
+}
+
+.fs-table td:first-child { width: 22%; }
+.fs-table td:nth-child(2) { width: 42%; }
