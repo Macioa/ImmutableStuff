@@ -24,6 +24,8 @@ What a sign-in or sign-up answers with when a second factor is needed.
 
 # `challenged_user`
 
+The user a challenge token from challenge/1 stands for, while it is still valid.
+
 # `confirm_email`
 
 Marks the email verified; a correct emailed code proves it.
@@ -34,7 +36,11 @@ Emails a six digit code, replacing any code sent before.
 
 # `disable_email`
 
+Turns off email codes, unless the server requires them.
+
 # `disable_totp`
+
+Turns off authenticator app codes and clears the stored secret.
 
 # `email_available?`
 
@@ -88,6 +94,8 @@ Turns the second-factor requirement on or off; on needs at least one method.
 Everything the account security page shows.
 
 # `totp_uri`
+
+The otpauth URI an authenticator app scans for the given encoded secret.
 
 # `verify`
 

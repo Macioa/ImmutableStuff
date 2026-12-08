@@ -44,6 +44,8 @@ Options:
 
 # `build`
 
+Builds a provider spec from options, filling in defaults and profile field names.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -83,14 +83,25 @@ const elixirApps = (umbrella) =>
       .flatMap((file) => definedModules(file).map((mod) => [mod, app]));
   });
 
+// The lib app's modules (ExampleProject.*) keep their app's snake name in their page key
+// (project-ex-example_project-application), as the published /docs/<key>/ pages have it
+const libKey = (umbrella) => {
+  const app = path.basename(umbrella).replace(/_umbrella$/, ""),
+    mixFile = path.join(umbrella, "apps", app, "mix.exs"),
+    lib = existsSync(mixFile) ? readFileSync(mixFile, "utf8").match(/mod:\s*\{(\w+)\.Application/)?.[1] : null,
+    own = lib && new RegExp(`^${lib}(?=\\.|$)`);
+  return (mod) => slug(`project-ex-${own ? mod.replace(own, app) : mod}`);
+};
+
 const exdocEntries = (umbrella) => {
-  const owner = new Map(elixirApps(umbrella));
+  const owner = new Map(elixirApps(umbrella)),
+    key = libKey(umbrella);
   return readdirSync(out)
     .filter((file) => /^[A-Z][\w.]*\.html$/.test(file))
     .map((file) => file.replace(/\.html$/, ""))
     .map((mod) => ({
       section: `Elixir · ${owner.get(mod) ?? "other"}`,
-      key: slug(`project-ex-${mod}`),
+      key: key(mod),
       title: mod,
       href: `module-docs/project/${mod}.html`,
     }));

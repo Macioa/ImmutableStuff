@@ -31,13 +31,23 @@ When used, dispatch to the appropriate controller/view/etc.
 
 # `channel`
 
+Imports for use AuthWeb, :channel.
+
 # `controller`
+
+Imports and aliases for use AuthWeb, :controller.
 
 # `router`
 
+Imports for use AuthWeb, :router.
+
 # `static_paths`
 
+Static asset folders and files served from priv/static.
+
 # `verified_routes`
+
+Sets up ~p verified routes against this app's endpoint and router.
 
 ---
 

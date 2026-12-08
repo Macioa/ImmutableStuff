@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-528328C6.js"></script>
+    <script defer src="dist/sidebar_items-AA0B8118.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -133,6 +133,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>DELETE /api/users/security/email: disables email codes.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -140,6 +142,8 @@ ExampleProject
         <a href="#disable_totp/2" data-no-tooltip="" translate="no">disable_totp(conn, params)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>DELETE /api/users/security/totp: disables authenticator codes.</p></div>
 
     </div>
 
@@ -149,6 +153,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>PUT /api/users/security/email: enables email codes once the emailed code is entered.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -156,6 +162,8 @@ ExampleProject
         <a href="#enable_totp/2" data-no-tooltip="" translate="no">enable_totp(conn, map)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>PUT /api/users/security/totp: enables authenticator codes once a matching code is entered.</p></div>
 
     </div>
 
@@ -165,6 +173,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>POST /api/users/security/totp: answers a fresh authenticator secret and its otpauth URI.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -172,6 +182,8 @@ ExampleProject
         <a href="#send_email_code/2" data-no-tooltip="" translate="no">send_email_code(conn, params)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>POST /api/users/security/email: emails a code that enables email codes.</p></div>
 
     </div>
 
@@ -181,6 +193,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>GET /api/users/security: answers the account security status.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -188,6 +202,8 @@ ExampleProject
         <a href="#update/2" data-no-tooltip="" translate="no">update(conn, map)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>PUT /api/users/security: turns the second-factor requirement on or off.</p></div>
 
     </div>
 
@@ -220,7 +236,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>DELETE /api/users/security/email: disables email codes.</p>
   </section>
 </section>
 <section class="detail" id="disable_totp/2">
@@ -238,7 +254,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>DELETE /api/users/security/totp: disables authenticator codes.</p>
   </section>
 </section>
 <section class="detail" id="enable_email/2">
@@ -256,7 +272,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>PUT /api/users/security/email: enables email codes once the emailed code is entered.</p>
   </section>
 </section>
 <section class="detail" id="enable_totp/2">
@@ -274,7 +290,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>PUT /api/users/security/totp: enables authenticator codes once a matching code is entered.</p>
   </section>
 </section>
 <section class="detail" id="new_totp/2">
@@ -292,7 +308,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>POST /api/users/security/totp: answers a fresh authenticator secret and its otpauth URI.</p>
   </section>
 </section>
 <section class="detail" id="send_email_code/2">
@@ -310,7 +326,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>POST /api/users/security/email: emails a code that enables email codes.</p>
   </section>
 </section>
 <section class="detail" id="show/2">
@@ -328,7 +344,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>GET /api/users/security: answers the account security status.</p>
   </section>
 </section>
 <section class="detail" id="update/2">
@@ -346,7 +362,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>PUT /api/users/security: turns the second-factor requirement on or off.</p>
   </section>
 </section>
 

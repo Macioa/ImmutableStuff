@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-528328C6.js"></script>
+    <script defer src="dist/sidebar_items-AA0B8118.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -133,6 +133,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>POST /api/payments/checkout: starts a checkout for a plan and answers the pending payment with its checkout url.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -140,6 +142,8 @@ ExampleProject
         <a href="#create_plan/2" data-no-tooltip="" translate="no">create_plan(conn, map)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>POST /api/payments/plans: adds a subscription or purchase plan to an account the user manages.</p></div>
 
     </div>
 
@@ -149,6 +153,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>GET /api/payments/entitlements?account_id=: the active subscriptions and paid purchases covering the account.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -156,6 +162,8 @@ ExampleProject
         <a href="#index/2" data-no-tooltip="" translate="no">index(conn, map)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>GET /api/payments?account_id=: the account's payments, newest first.</p></div>
 
     </div>
 
@@ -165,6 +173,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>GET /api/payments/plans?account_id=: the account's subscription and purchase plans.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -173,6 +183,8 @@ ExampleProject
 
       </div>
 
+        <div class="summary-synopsis"><p>GET /api/payments/providers: the payment provider ids checkout accepts.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -180,6 +192,8 @@ ExampleProject
         <a href="#show/2" data-no-tooltip="" translate="no">show(conn, map)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>GET /api/payments/:id: the payment, synced again from its provider.</p></div>
 
     </div>
 
@@ -212,7 +226,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>POST /api/payments/checkout: starts a checkout for a plan and answers the pending payment with its checkout url.</p>
   </section>
 </section>
 <section class="detail" id="create_plan/2">
@@ -230,7 +244,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>POST /api/payments/plans: adds a subscription or purchase plan to an account the user manages.</p>
   </section>
 </section>
 <section class="detail" id="entitlements/2">
@@ -248,7 +262,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>GET /api/payments/entitlements?account_id=: the active subscriptions and paid purchases covering the account.</p>
   </section>
 </section>
 <section class="detail" id="index/2">
@@ -266,7 +280,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>GET /api/payments?account_id=: the account's payments, newest first.</p>
   </section>
 </section>
 <section class="detail" id="plans/2">
@@ -284,7 +298,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>GET /api/payments/plans?account_id=: the account's subscription and purchase plans.</p>
   </section>
 </section>
 <section class="detail" id="providers/2">
@@ -302,7 +316,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>GET /api/payments/providers: the payment provider ids checkout accepts.</p>
   </section>
 </section>
 <section class="detail" id="show/2">
@@ -320,7 +334,7 @@ ExampleProject
 
   <section class="docstring">
 
-
+<p>GET /api/payments/:id: the payment, synced again from its provider.</p>
   </section>
 </section>
 

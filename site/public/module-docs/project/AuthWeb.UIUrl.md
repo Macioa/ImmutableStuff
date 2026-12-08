@@ -11,7 +11,11 @@ origin is used when it is one of them.
 
 # `link`
 
+The UI link that carries a token as the given query param, e.g. /?reset=token.
+
 # `origin`
+
+The UI origin to link to: the request origin when CORS allows it, else the first allowed origin or the endpoint URL.
 
 ---
 

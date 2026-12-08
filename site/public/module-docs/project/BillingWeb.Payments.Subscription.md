@@ -9,7 +9,11 @@ An account's subscription to a plan. Status and periods are what the provider la
 
 # `changeset`
 
+Casts and validates a subscription for a billing account and plan
+
 # `statuses`
+
+The statuses a subscription can have
 
 ---
 

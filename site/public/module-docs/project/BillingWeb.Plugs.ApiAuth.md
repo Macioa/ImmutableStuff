@@ -10,6 +10,8 @@ signature, or a session token, checked in the auth database.
 
 # `user_from_token`
 
+The user for an API access token or a session token, or nil
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

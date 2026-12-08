@@ -9,7 +9,11 @@ UUID. Requires a :fallback controller.
 
 # `call`
 
+Passes the conn on when its id param is absent or a valid UUID, else hands it to the fallback controller.
+
 # `init`
+
+Checks that opts name a loaded :fallback controller; returns opts or an error tuple.
 
 ---
 

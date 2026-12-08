@@ -61,13 +61,23 @@ Everything that covers the account now
 
 # `get_payment`
 
+The payment with this id, or nil
+
 # `get_plan`
+
+The plan of a kind (subscription or purchase) by id, or nil
 
 # `list_payments`
 
+The account's payments, newest first; [] when it has no billing account
+
 # `list_purchase_plans`
 
+Active one-time purchase plans offered to the account: global ones and those held by it or an ancestor
+
 # `list_subscription_plans`
+
+Active subscription plans offered to the account: global ones and those held by it or an ancestor
 
 # `offered_plan`
 

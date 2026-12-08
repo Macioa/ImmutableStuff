@@ -13,7 +13,11 @@ Utility functions for pagination with Scriniver Lib.
 
 # `default`
 
+Merges opts over the defaults: page 1, page_size 100, max_page_size 1000.
+
 # `split_page_opts`
+
+Splits params into {other params, paging/filter/select/sort params}.
 
 ---
 

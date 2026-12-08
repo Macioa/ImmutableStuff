@@ -17,6 +17,8 @@ Downloads the binary for this OS unless it is already there. Returns its path.
 
 # `install_and_run`
 
+Starts Mailpit for local email, downloading it first if needed; does nothing when it already runs.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

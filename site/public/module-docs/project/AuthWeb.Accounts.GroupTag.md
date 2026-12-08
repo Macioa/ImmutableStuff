@@ -23,6 +23,8 @@ Ecto schema joining an access group to the access tags it grants.
 
 # `changeset`
 
+Casts and validates a group-tag link.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

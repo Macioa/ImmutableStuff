@@ -8,6 +8,8 @@ A one-time purchase. coverage "self" covers the buying account, "subtree" its su
 
 # `changeset`
 
+Casts and validates a plan: positive price, 3-letter currency, self or subtree coverage
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -10,6 +10,8 @@ Issues recovery codes in the configured batch size:
 
 # `count`
 
+How many recovery codes a batch holds (config :recovery_code_count, default 12).
+
 # `issue`
 
 A fresh batch for the user; earlier codes stop working.

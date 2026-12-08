@@ -10,6 +10,8 @@ reads them through import.meta.env.
 
 # `generate_env_file`
 
+Writes env_path/.env with the :ui config values as VITE_ variables for React.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

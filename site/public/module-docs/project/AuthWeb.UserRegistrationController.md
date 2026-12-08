@@ -9,7 +9,11 @@ Browser pages for registering a user.
 
 # `create`
 
+POST /users/register: creates the user, emails confirmation instructions and logs them in, or re-renders the form with errors.
+
 # `new`
+
+GET /users/register: renders the registration form.
 
 ---
 

@@ -10,9 +10,15 @@ Signs users in and out from the UI, and signs out every session.
 
 # `create`
 
+POST /api/users/log_in: checks email and password and answers the signed-in user, or a second-factor challenge when one is required.
+
 # `delete`
 
+DELETE /api/users/log_out: ends the current session.
+
 # `delete_all`
+
+DELETE /api/users/sessions: revokes every session of the current user.
 
 # `signed_in`
 

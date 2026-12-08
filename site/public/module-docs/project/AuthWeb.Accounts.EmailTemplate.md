@@ -18,7 +18,11 @@ Content is a map:
 
 # `html`
 
+The HTML body of an email: app name, message, optional action button and code.
+
 # `text`
+
+The plain-text body of an email: app name, message, optional action link and code.
 
 ---
 

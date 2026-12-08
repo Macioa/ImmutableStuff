@@ -14,7 +14,11 @@ See `Supervisor`.
 
 # `metrics`
 
+The Phoenix and VM metrics shown by the LiveDashboard.
+
 # `start_link`
+
+Starts the telemetry supervisor and its poller.
 
 ---
 

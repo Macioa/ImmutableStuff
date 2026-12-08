@@ -16,6 +16,8 @@ Running it again adds only what is missing.
 
 # `run`
 
+Seeds the plan catalog, a sample account tree and its subscriptions, purchases and payments
+
 # `seed_plans`
 
 Only the plans: the catalog every account is offered

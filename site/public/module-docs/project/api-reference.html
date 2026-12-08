@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-528328C6.js"></script>
+    <script defer src="dist/sidebar_items-AA0B8118.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -104,120 +104,6 @@ ExampleProject
     <section class="details-list">
       <h2 id="modules" class="section-heading">Modules</h2>
       <div class="summary">
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.html" translate="no">AdminWeb</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>The entrypoint for defining your web interface, such
-as controllers, components, channels, and so on.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.ApiSpec.html" translate="no">AdminWeb.<wbr />ApiSpec</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>What <a href="ExampleProject.Swagger.Spec.html"><code class="inline">ExampleProject.Swagger.Spec</code></a> merges over this app's spec each time it serves /openapi.json:
-the server and, once auth is added, its security schemes, with URLs from the runtime config.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.Application.html" translate="no">AdminWeb.<wbr />Application</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Starts the API app: its telemetry and endpoint.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.Endpoint.html" translate="no">AdminWeb.<wbr />Endpoint</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>The API app's HTTP endpoint: static files, the /socket channels and the router, with the
-session and request plugs in front.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.ErrorJSON.html" translate="no">AdminWeb.<wbr />ErrorJSON</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Renders the API app's JSON error bodies, invoked by its endpoint on errors.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.FallbackController.html" translate="no">AdminWeb.<wbr />FallbackController</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Translates controller action results into valid <a href="https://plug.hexdocs.pm/1.20.4/Plug.Conn.html"><code class="inline">Plug.Conn</code></a> responses.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.Gettext.html" translate="no">AdminWeb.<wbr />Gettext</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>A module providing Internationalization with a gettext-based API.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.PageController.html" translate="no">AdminWeb.<wbr />PageController</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Serves a UI's built index.html from priv/static, or redirects to the UI's own server when it
-runs apart from this release.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.Router.html" translate="no">AdminWeb.<wbr />Router</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Routes the API app's requests: cluster status at /nodes, the UI at / and JSON under /api.
-Generated routes are added below the IMMUTABLE ROUTER marker.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.StatusController.html" translate="no">AdminWeb.<wbr />StatusController</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Reports the cluster: this node, the connected nodes and their count, as JSON.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.Telemetry.html" translate="no">AdminWeb.<wbr />Telemetry</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>Supervises the telemetry poller and lists the Phoenix and VM metrics for the API app.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="AdminWeb.UserSocket.html" translate="no">AdminWeb.<wbr />UserSocket</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>The API app's Phoenix socket at /socket: accepts every connection; channels are added with
-channel/3.</p></div>
-
-</div>
 <div class="summary-row">
   <div class="summary-signature">
     <a href="AuthWeb.html" translate="no">AuthWeb</a>
@@ -1176,7 +1062,7 @@ Postgres otherwise.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="ExampleProject.ExampleRepo.html" translate="no">ExampleProject.<wbr />ExampleRepo</a>
+    <a href="ExampleProject.EventsRepo.html" translate="no">ExampleProject.<wbr />EventsRepo</a>
 
   </div>
 
@@ -1220,6 +1106,24 @@ for the Infisical web app to POST the session back to a one-shot listener on 127
 
     <div class="summary-synopsis"><p>Dev only: finds the Infisical project named after the app, or creates it, and writes its id
 into every config/&lt;env&gt;/connections/infisical.exs so other envs use it too.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProject.Invoice.html" translate="no">ExampleProject.<wbr />Invoice</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The ExampleProject.Invoice Ecto schema and its changeset.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProject.InvoiceContext.html" translate="no">ExampleProject.<wbr />InvoiceContext</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The InvoiceContext context: create, get, list, update and delete invoices, one or many.</p></div>
 
 </div>
 <div class="summary-row">
@@ -1396,17 +1300,7 @@ first.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="ExampleProjectEmailsQueue.html" translate="no">ExampleProjectEmailsQueue</a>
-
-  </div>
-
-    <div class="summary-synopsis"><p>The &quot;emails&quot; queue. Its entry is in <code class="inline">config :imm_queue, queues_and_streams</code> (config/config.exs).
-Add a worker with <code class="inline">immutable -add_worker &lt;name&gt; -queue emails</code>.</p></div>
-
-</div>
-<div class="summary-row">
-  <div class="summary-signature">
-    <a href="ExampleProjectExampleDb.Application.html" translate="no">ExampleProjectExampleDb.<wbr />Application</a>
+    <a href="ExampleProjectEventsDb.Application.html" translate="no">ExampleProjectEventsDb.<wbr />Application</a>
 
   </div>
 
@@ -1416,11 +1310,31 @@ first.</p></div>
 </div>
 <div class="summary-row">
   <div class="summary-signature">
-    <a href="ExampleProjectSendEmailWorker.html" translate="no">ExampleProjectSendEmailWorker</a>
+    <a href="ExampleProjectJobsQueue.html" translate="no">ExampleProjectJobsQueue</a>
 
   </div>
 
-    <div class="summary-synopsis"><p>Runs each message of the &quot;emails&quot; queue (config :imm<em>queue, config/config.exs).
+    <div class="summary-synopsis"><p>The &quot;jobs&quot; queue. Its entry is in <code class="inline">config :imm_queue, queues_and_streams</code> (config/config.exs).
+Add a worker with <code class="inline">immutable -add_worker &lt;name&gt; -queue jobs</code>.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProjectMailerQueue.html" translate="no">ExampleProjectMailerQueue</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The &quot;mailer&quot; queue. Its entry is in <code class="inline">config :imm_queue, queues_and_streams</code> (config/config.exs).
+Add a worker with <code class="inline">immutable -add_worker &lt;name&gt; -queue mailer</code>.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProjectMailerWorker.html" translate="no">ExampleProjectMailerWorker</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>Runs each message of the &quot;mailer&quot; queue (config :imm<em>queue, config/config.exs).
 Return <code class="inline">:ok</code> or `{:ok, </em>}<code class="inline">on success;</code>`, a raise or an exit fails the message.</p></div>
 
 </div>
@@ -1451,6 +1365,15 @@ the server and, once auth is added, its security schemes, with URLs from the run
   </div>
 
     <div class="summary-synopsis"><p>Starts the web app: telemetry, the endpoint and, in dev, the Vite dev servers for the UIs.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProjectWeb.ChatRoomChannel.html" translate="no">ExampleProjectWeb.<wbr />ChatRoomChannel</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>The &quot;ChatRoom:&lt;room_id&gt;&quot; Phoenix channel: joins a room and answers its messages.</p></div>
 
 </div>
 <div class="summary-row">
@@ -1488,6 +1411,24 @@ the router, with the session and request plugs in front.</p></div>
   </div>
 
     <div class="summary-synopsis"><p>A module providing Internationalization with a gettext-based API.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProjectWeb.InvoiceController.html" translate="no">ExampleProjectWeb.<wbr />InvoiceController</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>JSON endpoints for invoices: index, create, show, update and delete, one or many.</p></div>
+
+</div>
+<div class="summary-row">
+  <div class="summary-signature">
+    <a href="ExampleProjectWeb.InvoiceJSON.html" translate="no">ExampleProjectWeb.<wbr />InvoiceJSON</a>
+
+  </div>
+
+    <div class="summary-synopsis"><p>Renders invoices for the Invoice JSON controller.</p></div>
 
 </div>
 <div class="summary-row">

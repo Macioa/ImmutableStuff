@@ -8,7 +8,11 @@ What an account bought once. Refunding its payment refunds the purchase.
 
 # `changeset`
 
+Casts and validates a purchase for a billing account and plan
+
 # `statuses`
+
+The statuses a purchase can have
 
 ---
 

@@ -119,17 +119,31 @@ What a checkout sells: built by BillingWeb.Payments from a plan and a payment ro
 
 # `cancel_subscription`
 
+Cancels a subscription at the provider with the tenant's keys
+
 # `checkout`
+
+Opens a provider checkout for the request and answers its id and url
 
 # `fetch_checkout`
 
+Reads a checkout's current state from the provider with the tenant's keys
+
 # `fetch_subscription`
+
+Reads a subscription's status and periods from the provider with the tenant's keys
 
 # `impl`
 
+The configured gateway adapter (:payments_gateway), MishkaPay by default
+
 # `providers`
 
+Provider ids the adapter can check out with
+
 # `refund`
+
+Refunds a provider payment with the tenant's keys
 
 ---
 

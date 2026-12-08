@@ -22,6 +22,8 @@ Ecto schema for an access group: a named set of access tags given to users toget
 
 # `changeset`
 
+Casts and validates access group fields.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

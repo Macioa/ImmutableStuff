@@ -35,6 +35,8 @@ Reloads the configuration given the application environment changes.
 
 # `cors_origins`
 
+The CORS origins allowed by this endpoint, from the CORSPlug config.
+
 # `host`
 
 Returns the host for the given endpoint.

@@ -22,6 +22,8 @@ Ecto schema for an access tag: one permission that routes can require.
 
 # `changeset`
 
+Casts and validates access tag fields.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -13,6 +13,8 @@ Exchanges the operator code for a short-lived proof kept in the session.
 
 # `show`
 
+GET /auth/setup: answers whether the instance still needs its first account claimed.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -9,9 +9,15 @@ Changing, setting and resetting passwords for the UI.
 
 # `request_reset`
 
+POST /api/users/reset_password: emails reset instructions when the email has an account; always answers ok.
+
 # `reset`
 
+PUT /api/users/reset_password/:token: sets a new password for the reset token.
+
 # `update`
+
+PUT /api/users/password: changes the current user password after checking the current one.
 
 ---
 

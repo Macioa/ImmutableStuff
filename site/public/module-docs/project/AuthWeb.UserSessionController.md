@@ -9,9 +9,15 @@ Browser pages for signing in and out.
 
 # `create`
 
+POST /users/log_in: logs the user in with email and password, or re-renders the form with an error.
+
 # `delete`
 
+DELETE /users/log_out: logs the user out.
+
 # `new`
+
+GET /users/log_in: renders the log-in form.
 
 ---
 

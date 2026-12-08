@@ -31,13 +31,23 @@ When used, dispatch to the appropriate controller/view/etc.
 
 # `channel`
 
+Imports for use ExampleProjectWeb, :channel.
+
 # `controller`
+
+Imports and aliases for use ExampleProjectWeb, :controller.
 
 # `router`
 
+Imports for use ExampleProjectWeb, :router.
+
 # `static_paths`
 
+Static asset folders and files served from priv/static.
+
 # `verified_routes`
+
+Sets up ~p verified routes against this app's endpoint and router.
 
 ---
 

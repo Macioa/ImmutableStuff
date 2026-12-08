@@ -9,7 +9,11 @@ runs apart from this release.
 
 # `admin_ui`
 
+Serves the admin_ui UI: its built index.html, a redirect to its own server, or 404.
+
 # `index`
+
+Serves the ui UI: its built index.html, a redirect to its own server, or 404.
 
 ---
 

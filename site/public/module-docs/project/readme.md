@@ -11,11 +11,12 @@ Phoenix umbrella application with React frontend.
 | `apps/example_project_web/` | Phoenix API | `example_project_web` |
 | `apps/example_project_ui/` | React/TypeScript frontend | `example_project_ui` |
 | `apps/example_project_db/` | Database (Ecto repo and migrations) | `example_project_db` |
-| `apps/example_project_admin/` | Phoenix API | `example_project_admin` |
 | `apps/example_project_admin_ui/` | React/TypeScript frontend | `example_project_admin_ui` |
-| `apps/example_project_example_db/` | Database (Ecto repo and migrations) | `example_project_example_db` |
-| `apps/example_project_emails_queue/` | Queue | `example_project_emails_queue` |
-| `apps/example_project_send_email_worker/` | Worker | `example_project_send_email_worker` |
+| `apps/example_project_events_db/` | Database (Ecto repo and migrations) | `example_project_events_db` |
+| `apps/example_project_jobs_queue/` | Queue | `example_project_jobs_queue` |
+| `apps/example_project_mailer_queue/` | Queue | `example_project_mailer_queue` |
+| `apps/example_project_mailer_worker/` | Worker | `example_project_mailer_worker` |
+| `apps/example_project_mobile/` | Expo mobile app | `example_project_mobile` |
 | `apps/example_project_auth/` | Auth API (accounts, sessions, OAuth) | `example_project_auth` |
 | `apps/example_project_auth_db/` | Database (Ecto repo and migrations) | `example_project_auth_db` |
 | `apps/example_project_billing/` | Phoenix API | `example_project_billing` |

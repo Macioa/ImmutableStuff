@@ -8,6 +8,8 @@ Confirms an account from the ?confirm=<token> link in the confirmation email.
 
 # `update`
 
+POST /api/users/confirm/:token: confirms the account the token belongs to.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

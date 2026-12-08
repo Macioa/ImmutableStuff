@@ -11,7 +11,11 @@ Map helpers for params that may use atom or string keys.
 
 # `get`
 
+Gets an atom key, falling back to its string key, then default.
+
 # `id_list_from`
+
+Turns a list of ids or maps with an id into a list of ids.
 
 ---
 

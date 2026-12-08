@@ -9,6 +9,8 @@ the account tree is read from auth when needed, never copied here.
 
 # `changeset`
 
+Casts and validates a billing account; one per auth account
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

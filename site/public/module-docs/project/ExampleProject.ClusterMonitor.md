@@ -18,6 +18,8 @@ See `Supervisor`.
 
 # `start_link`
 
+Starts the cluster monitor, registered under its module name.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

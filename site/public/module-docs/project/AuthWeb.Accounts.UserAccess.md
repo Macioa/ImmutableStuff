@@ -25,6 +25,8 @@ Ecto schema giving a user an access tag or group.
 
 # `changeset`
 
+Casts and validates a user access entry.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

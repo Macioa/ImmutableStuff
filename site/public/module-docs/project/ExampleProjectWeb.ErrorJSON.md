@@ -11,6 +11,8 @@ See config/config.exs.
 
 # `render`
 
+Renders a JSON error body from the status in the template name, e.g. 404.json.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

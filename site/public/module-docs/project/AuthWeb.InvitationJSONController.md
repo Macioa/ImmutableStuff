@@ -10,9 +10,15 @@ Lists, sends and withdraws invitations for operators.
 
 # `create`
 
+POST /api/invitations: creates an invitation and emails its link.
+
 # `delete`
 
+DELETE /api/invitations/:id: revokes an invitation.
+
 # `index`
+
+GET /api/invitations: lists invitations.
 
 ---
 

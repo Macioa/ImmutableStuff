@@ -9,9 +9,15 @@ Browser pages for a user's settings and the email change confirmation link.
 
 # `confirm_email`
 
+GET /users/settings/confirm_email/:token: applies the email change the token confirms.
+
 # `edit`
 
+GET /users/settings: renders the email and password settings forms.
+
 # `update`
+
+PUT /users/settings: updates the email (action update_email) or the password (action update_password).
 
 ---
 

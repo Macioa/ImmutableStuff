@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-528328C6.js"></script>
+    <script defer src="dist/sidebar_items-AA0B8118.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -199,6 +199,8 @@ user's access changes. Refresh it at POST /api/users/token.</p><p>The signing se
 
       </div>
 
+        <div class="summary-synopsis"><p>Verifies a token with the Ed25519 public key: {:ok, message} or :error.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -207,6 +209,8 @@ user's access changes. Refresh it at POST /api/users/token.</p><p>The signing se
 
       </div>
 
+        <div class="summary-synopsis"><p>Signs a message with the Ed25519 secret key into a token with the header.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -214,6 +218,8 @@ user's access changes. Refresh it at POST /api/users/token.</p><p>The signing se
         <a href="#ttl/0" data-no-tooltip="" translate="no">ttl()</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Access token lifetime in seconds (config :ttl, default 900).</p></div>
 
     </div>
 
@@ -377,7 +383,7 @@ without reading the database. <a href="#access_from_token/1"><code class="inline
 
   <section class="docstring">
 
-
+<p>Verifies a token with the Ed25519 public key: {:ok, message} or :error.</p>
   </section>
 </section>
 <section class="detail" id="sign/2">
@@ -395,7 +401,7 @@ without reading the database. <a href="#access_from_token/1"><code class="inline
 
   <section class="docstring">
 
-
+<p>Signs a message with the Ed25519 secret key into a token with the header.</p>
   </section>
 </section>
 <section class="detail" id="ttl/0">
@@ -413,7 +419,7 @@ without reading the database. <a href="#access_from_token/1"><code class="inline
 
   <section class="docstring">
 
-
+<p>Access token lifetime in seconds (config :ttl, default 900).</p>
   </section>
 </section>
 <section class="detail" id="user_from_token/1">

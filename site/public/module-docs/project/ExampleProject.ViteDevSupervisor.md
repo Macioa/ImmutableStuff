@@ -29,7 +29,11 @@ See `Supervisor`.
 
 # `init_state`
 
+The default server state merged with the given map.
+
 # `start_link`
+
+Starts the Vite dev supervisor, registered under its module name.
 
 ---
 

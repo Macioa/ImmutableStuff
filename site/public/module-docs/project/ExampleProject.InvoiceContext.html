@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="ExDoc v0.40.5">
+    <meta name="project" content="ExampleProject v0.1.0">
+
+
+    <title>ExampleProject.InvoiceContext — ExampleProject v0.1.0</title>
+
+    <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
+
+    <script defer src="dist/sidebar_items-AA0B8118.js"></script>
+    <script defer src="docs_config.js"></script>
+    <script defer src="dist/html-LBCGAQQV.js"></script>
+
+  </head>
+  <body>
+    <script>(()=>{var t="ex_doc:settings",e="dark";var o="dark",s="light";var E="sidebar_state",n="closed";var r="sidebar_width";var a="sidebar-open";var i=new URLSearchParams(window.location.search),S=i.get("theme")||JSON.parse(localStorage.getItem(t)||"{}").theme;(S===o||S!==s&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.body.classList.add(e);var d=sessionStorage.getItem(E),A=d!==n&&!window.matchMedia(`screen and (max-width: ${768}px)`).matches;document.body.classList.toggle(a,A);var c=sessionStorage.getItem(r);c&&document.body.style.setProperty("--sidebarWidth",`${c}px`);var p=/(Macintosh|iPhone|iPad|iPod)/.test(window.navigator.userAgent);document.documentElement.classList.toggle("apple-os",p);})();
+</script>
+
+<div class="body-wrapper">
+
+<button id="sidebar-menu" class="sidebar-button sidebar-toggle" aria-label="toggle sidebar" aria-controls="sidebar">
+  <i class="ri-menu-line ri-lg" title="Collapse/expand sidebar"></i>
+</button>
+
+<nav id="sidebar" class="sidebar">
+
+  <div class="sidebar-header">
+    <div class="sidebar-projectInfo">
+
+      <div>
+        <a href="readme.html" class="sidebar-projectName" translate="no">
+ExampleProject
+        </a>
+        <div class="sidebar-projectVersion" translate="no">
+          v0.1.0
+        </div>
+      </div>
+    </div>
+    <ul id="sidebar-list-nav" class="sidebar-list-nav" role="tablist" data-extras="Pages"></ul>
+  </div>
+</nav>
+
+<output role="status" id="toast"></output>
+
+<main class="content page-module" id="main" data-type="modules">
+  <div id="content" class="content-inner">
+    <div class="top-search">
+      <div class="search-settings">
+        <form class="search-bar" action="search.html">
+          <label class="search-label">
+            <span class="sr-only">Search documentation of ExampleProject</span>
+            <div class="search-input-wrapper">
+              <input name="q" type="text" class="search-input" placeholder="Press / to search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" tabindex="-1" class="search-close-button" aria-hidden="true">
+                <i class="ri-close-line ri-lg" title="Cancel search"></i>
+              </button>
+            </div>
+          </label>
+        </form>
+        <div class="autocomplete">
+        </div>
+        <div class="engine-selector" data-multiple="false">
+          <button type="button" class="engine-button" aria-label="Select search engine" aria-haspopup="true" aria-expanded="false">
+            <i class="ri-search-2-line" aria-hidden="true"></i>
+            <span class="engine-name">Default</span>
+            <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="engine-dropdown" hidden role="menu">
+
+              <button type="button"
+                      class="engine-option"
+                      data-engine-url="search.html?q="
+                      role="menuitemradio"
+                      aria-checked="true">
+                <span class="name">Default</span>
+                <span class="help">In-browser search</span>
+              </button>
+
+          </div>
+        </div>
+        <button class="icon-settings display-settings">
+          <i class="ri-settings-3-line"></i>
+          <span class="sr-only">Settings</span>
+        </button>
+      </div>
+    </div>
+
+<div id="top-content">
+  <div class="heading-with-actions top-heading">
+    <h1>
+      <span translate="no">ExampleProject.<wbr />InvoiceContext</span> 
+      <small class="app-vsn" translate="no">(ExampleProject v0.1.0)</small>
+
+    </h1>
+
+<a href="ExampleProject.InvoiceContext.md" title="Copy Markdown (hold Ctrl/Cmd and click it to open as Markdown)" class="copy-markdown icon-action" rel="help">
+  <i class="ri-markdown-line" aria-hidden="true"></i>
+  <span class="sr-only">Copy Markdown</span>
+</a>
+
+
+
+  </div>
+
+
+    <section id="moduledoc">
+<p>The InvoiceContext context: create, get, list, update and delete invoices, one or many.</p><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="nc">ExampleProject.InvoiceContext</span><span class="o">.</span><span class="n">create_invoice</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">%{</span><span class="p" data-group-id="group-2">}</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="nc">ExampleProject.InvoiceContext</span><span class="o">.</span><span class="n">list_invoices</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">%{</span><span class="s">&quot;page&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-3">)</span><span class="w">
+</span><span class="nc">ExampleProject.InvoiceContext</span><span class="o">.</span><span class="n">get_invoice</span><span class="p" data-group-id="group-5">(</span><span class="n">id</span><span class="p" data-group-id="group-5">)</span></code></pre>
+    </section>
+
+</div>
+
+  <section id="summary" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#summary">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Summary</span>
+    </h2>
+<div class="summary-functions summary">
+  <h3>
+    <a href="#functions">Functions</a>
+  </h3>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#change_invoice/1" data-no-tooltip="" translate="no">change_invoice(attrs \\ %{})</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>change_invoice(invoices) when is_list invoices -&gt; Returns a list of <code class="inline">%Ecto.Changeset{}</code> for tracking invoice changes</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#change_invoice/2" data-no-tooltip="" translate="no">change_invoice(invoice, attrs)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#create_invoice/1" data-no-tooltip="" translate="no">create_invoice(attrs)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Create invoices by id.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#delete_invoice/1" data-no-tooltip="" translate="no">delete_invoice(invoices)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Delete invoices by id.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_invoice/1" data-no-tooltip="" translate="no">get_invoice(id)</a>
+
+      </div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#get_invoice!/1" data-no-tooltip="" translate="no">get_invoice!(invoices)</a>
+
+      </div>
+
+        <div class="summary-synopsis"></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_invoices/1" data-no-tooltip="" translate="no">list_invoices(page_query \\ %{})</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the list of invoices.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#list_invoices_by/2" data-no-tooltip="" translate="no">list_invoices_by(entity_queries, page_queries \\ %{})</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Use a Dynamic Query to get a list of invoices with specific values for any directly queryable fields.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#update_invoice/1" data-no-tooltip="" translate="no">update_invoice(invoices)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Update invoices records.</p></div>
+
+    </div>
+
+</div>
+
+  </section>
+
+
+  <section id="functions" class="details-list">
+    <h2 class="section-heading">
+      <a class="hover-link" href="#functions">
+        <i class="ri-link-m" aria-hidden="true"></i>
+      </a>
+      <span class="text">Functions</span>
+    </h2>
+
+    <div class="functions-list">
+<section class="detail" id="change_invoice/1">
+
+    <span id="change_invoice/0"></span>
+
+  <div class="detail-header">
+    <a href="#change_invoice/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">change_invoice(attrs \\ %{})</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>change_invoice(invoices) when is_list invoices -&gt; Returns a list of <code class="inline">%Ecto.Changeset{}</code> for tracking invoice changes</p><h2 id="change_invoice/1-examples" class="section-heading"><a href="#change_invoice/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">change_invoice</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">{</span><span class="n">invoice1</span><span class="p">,</span><span class="w"> </span><span class="n">attrs1</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-4">{</span><span class="n">invoice2</span><span class="p">,</span><span class="w"> </span><span class="n">attrs2</span><span class="p" data-group-id="group-4">}</span><span class="p" data-group-id="group-2">]</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-5">%</span><span class="nc" data-group-id="group-5">Ecto.Changeset</span><span class="p" data-group-id="group-5">{</span><span class="ss">data</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-6">[</span><span class="p" data-group-id="group-7">%</span><span class="nc" data-group-id="group-7">Invoice</span><span class="p" data-group-id="group-7">{</span><span class="p" data-group-id="group-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-8">%</span><span class="nc" data-group-id="group-8">Invoice</span><span class="p" data-group-id="group-8">{</span><span class="p" data-group-id="group-8">}</span><span class="p" data-group-id="group-6">]</span><span class="p" data-group-id="group-5">}</span></code></pre><p>change_invoice(%Invoice{} = invoice, attrs \ %{}) -&gt; Returns <code class="inline">%Ecto.Changeset{}</code> for tracking invoice changes.</p><h2 id="change_invoice/1-examples-1" class="section-heading"><a href="#change_invoice/1-examples-1" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">change_invoice</span><span class="p" data-group-id="group-1">(</span><span class="n">invoice</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Ecto.Changeset</span><span class="p" data-group-id="group-2">{</span><span class="ss">data</span><span class="p">:</span><span class="w"> </span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Invoice</span><span class="p" data-group-id="group-3">{</span><span class="p" data-group-id="group-3">}</span><span class="p" data-group-id="group-2">}</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="change_invoice/2">
+
+  <div class="detail-header">
+    <a href="#change_invoice/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">change_invoice(invoice, attrs)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="create_invoice/1">
+
+  <div class="detail-header">
+    <a href="#create_invoice/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">create_invoice(attrs)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Create invoices by id.</p><h2 id="create_invoice/1-examples" class="section-heading"><a href="#create_invoice/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>create_invoice(attrs) when is_list attrs -&gt; Creates invoices from an array of attrs.</p><h2 id="create_invoice/1-examples-1" class="section-heading"><a href="#create_invoice/1-examples-1" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>  iex&gt; create_invoice([%{field: value}, %{field: value}])
+  {:ok, [%Invoice{}, %Invoice{}]}</p><p>create_invoice(attrs  %{}) -&gt; Creates a invoice.</p><h2 id="create_invoice/1-examples-2" class="section-heading"><a href="#create_invoice/1-examples-2" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>  iex&gt; create_invoice(%{field: value})
+  {:ok, %Invoice{}}
+  iex&gt; create_invoice(%{field: bad_value})
+  {:error, %Ecto.Changeset{}}</p>
+  </section>
+</section>
+<section class="detail" id="delete_invoice/1">
+
+  <div class="detail-header">
+    <a href="#delete_invoice/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">delete_invoice(invoices)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Delete invoices by id.</p><h2 id="delete_invoice/1-examples" class="section-heading"><a href="#delete_invoice/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><h2 id="delete_invoice/1-examples-1" class="section-heading"><a href="#delete_invoice/1-examples-1" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>  iex&gt; delete_invoice([invoice, invoice])
+  {:ok, [%Invoice{}, %Invoice{}]}</p><h2 id="delete_invoice/1-examples-2" class="section-heading"><a href="#delete_invoice/1-examples-2" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>  iex&gt; delete_invoice(invoice)
+  {:ok, %Invoice{}}
+  iex&gt; delete_invoice(invoice)
+  {:error, %Ecto.Changeset{}}</p><h2 id="delete_invoice/1-examples-3" class="section-heading"><a href="#delete_invoice/1-examples-3" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>  iex&gt; delete_invoice(invoice)
+  {:ok, %Invoice{}}
+  iex&gt; delete_invoice(invoice)
+  {:error, %Ecto.Changeset{}}</p>
+  </section>
+</section>
+<section class="detail" id="get_invoice/1">
+
+  <div class="detail-header">
+    <a href="#get_invoice/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_invoice(id)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+
+  </section>
+</section>
+<section class="detail" id="get_invoice!/1">
+
+  <div class="detail-header">
+    <a href="#get_invoice!/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">get_invoice!(invoices)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<pre><code class="makeup elixir" translate="no"><span class="nc">Retrieve</span><span class="w"> </span><span class="n">invoices</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">id</span><span class="o">.</span><span class="w">
+
+</span><span class="c1">## Examples</span><span class="w">
+
+</span><span class="n">get_invoice!</span><span class="p" data-group-id="group-1">(</span><span class="n">ids</span><span class="p" data-group-id="group-1">)</span><span class="w"> </span><span class="ow">when</span><span class="w"> </span><span class="n">is_list</span><span class="p" data-group-id="group-2">(</span><span class="n">ids</span><span class="p" data-group-id="group-2">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="nc">Gets</span><span class="w"> </span><span class="n">specified</span><span class="w"> </span><span class="n">invoices</span><span class="o">.</span><span class="w">
+
+</span><span class="gp unselectable">iex&gt; </span><span class="n">get_invoice!</span><span class="p" data-group-id="group-3">(</span><span class="p" data-group-id="group-4">[</span><span class="mi">123</span><span class="p">,</span><span class="w"> </span><span class="mi">456</span><span class="p" data-group-id="group-4">]</span><span class="p" data-group-id="group-3">)</span><span class="w">
+  </span><span class="p" data-group-id="group-5">[</span><span class="p" data-group-id="group-6">%</span><span class="nc" data-group-id="group-6">Invoice</span><span class="p" data-group-id="group-6">{</span><span class="p" data-group-id="group-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="group-7">%</span><span class="nc" data-group-id="group-7">Invoice</span><span class="p" data-group-id="group-7">{</span><span class="p" data-group-id="group-7">}</span><span class="p" data-group-id="group-5">]</span><span class="w">
+  </span><span class="p" data-group-id="group-8">%</span><span class="nc" data-group-id="group-8">Invoice</span><span class="p" data-group-id="group-8">{</span><span class="p" data-group-id="group-8">}</span></code></pre><p>  get_invoice!(id) -&gt; Gets a single invoice.</p><pre><code class="makeup elixir" translate="no"><span class="w">  </span><span class="nc">Raises</span><span class="w"> </span><span class="err">`</span><span class="nc">Ecto.NoResultsError</span><span class="err">`</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="nc">Invoice</span><span class="w"> </span><span class="n">does</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">exist</span><span class="o">.</span></code></pre><p>  ## Examples</p><pre><code class="makeup elixir" translate="no"><span class="w">  </span><span class="gp unselectable">iex&gt; </span><span class="n">get_invoice!</span><span class="p" data-group-id="group-1">(</span><span class="mi">123</span><span class="p" data-group-id="group-1">)</span><span class="w">
+  </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Invoice</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="w">
+  </span><span class="gp unselectable">iex&gt; </span><span class="n">get_invoice!</span><span class="p" data-group-id="group-3">(</span><span class="mi">456</span><span class="p" data-group-id="group-3">)</span><span class="w">
+  </span><span class="gt">** (Ecto.NoResultsError)    </span></code></pre><p>  get_invoice!(id) -&gt; Gets a single invoice.</p><pre><code class="makeup elixir" translate="no"><span class="w">  </span><span class="nc">Raises</span><span class="w"> </span><span class="err">`</span><span class="nc">Ecto.NoResultsError</span><span class="err">`</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="nc">Invoice</span><span class="w"> </span><span class="n">does</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">exist</span><span class="o">.</span></code></pre><p>  ## Examples</p><pre><code class="makeup elixir" translate="no"><span class="w">  </span><span class="gp unselectable">iex&gt; </span><span class="n">get_invoice!</span><span class="p" data-group-id="group-1">(</span><span class="mi">123</span><span class="p" data-group-id="group-1">)</span><span class="w">
+  </span><span class="p" data-group-id="group-2">%</span><span class="nc" data-group-id="group-2">Invoice</span><span class="p" data-group-id="group-2">{</span><span class="p" data-group-id="group-2">}</span><span class="w">
+  </span><span class="gp unselectable">iex&gt; </span><span class="n">get_invoice!</span><span class="p" data-group-id="group-3">(</span><span class="mi">456</span><span class="p" data-group-id="group-3">)</span><span class="w">
+  </span><span class="gt">** (Ecto.NoResultsError)    </span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_invoices/1">
+
+    <span id="list_invoices/0"></span>
+
+  <div class="detail-header">
+    <a href="#list_invoices/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_invoices(page_query \\ %{})</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the list of invoices.</p><h2 id="list_invoices/1-examples" class="section-heading"><a href="#list_invoices/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="gp unselectable">iex&gt; </span><span class="n">list_invoices</span><span class="p" data-group-id="group-1">(</span><span class="p" data-group-id="group-1">)</span><span class="w">
+</span><span class="p" data-group-id="group-2">[</span><span class="p" data-group-id="group-3">%</span><span class="nc" data-group-id="group-3">Invoice</span><span class="p" data-group-id="group-3">{</span><span class="p" data-group-id="group-3">}</span><span class="p">,</span><span class="w"> </span><span class="n">...</span><span class="p" data-group-id="group-2">]</span></code></pre>
+  </section>
+</section>
+<section class="detail" id="list_invoices_by/2">
+
+    <span id="list_invoices_by/1"></span>
+
+  <div class="detail-header">
+    <a href="#list_invoices_by/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">list_invoices_by(entity_queries, page_queries \\ %{})</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Use a Dynamic Query to get a list of invoices with specific values for any directly queryable fields.</p>
+  </section>
+</section>
+<section class="detail" id="update_invoice/1">
+
+  <div class="detail-header">
+    <a href="#update_invoice/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">update_invoice(invoices)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Update invoices records.</p><h2 id="update_invoice/1-examples" class="section-heading"><a href="#update_invoice/1-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>update_invoice(invoices) when is_list invoices -&gt; Updates invoices with an array of tuples [{invoice, attrs}].</p><h2 id="update_invoice/1-examples-1" class="section-heading"><a href="#update_invoice/1-examples-1" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>iex&gt; update_invoice([{%{field: new_value}}, {%{field: new_value}}])
+{:ok, [%Invoice{}, %Invoice{}]}</p><p>update_invoice(%Invoice{} = invoice, attrs) -&gt; Updates a invoice.</p><h2 id="update_invoice/1-examples-2" class="section-heading"><a href="#update_invoice/1-examples-2" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><p>iex&gt; update_invoice(invoice, %{field: new_value})
+{:ok, %Invoice{}}
+iex&gt; update_invoice(invoice, %{field: bad_value})
+{:error, %Ecto.Changeset{}}</p>
+  </section>
+</section>
+
+    </div>
+  </section>
+
+    <footer class="footer">
+
+        <p>
+
+          <span class="line">
+            <button class="a-main footer-button display-quick-switch" title="Go to package docs">
+              Go to package docs
+            </button>
+
+              <a href="llms.txt" target="_blank">
+                View llms.txt
+              </a>
+
+
+              <a href="ExampleProject.epub">
+                Download ePub version
+              </a>
+
+          </span>
+        </p>
+
+        <p class="built-using">
+          Built using
+          <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.40.5) for the
+
+            <a href="https://elixir-lang.org" title="Elixir" target="_blank" translate="no">Elixir programming language</a>
+
+        </p>
+
+
+    </footer>
+  </div>
+</main>
+</div>
+
+  </body>
+</html>

@@ -10,7 +10,11 @@ elevates it to the top level.
 
 # `call`
 
+Replaces the params with a top-level JSON array sent as _json; other conns pass through.
+
 # `init`
+
+Returns the options unchanged.
 
 ---
 

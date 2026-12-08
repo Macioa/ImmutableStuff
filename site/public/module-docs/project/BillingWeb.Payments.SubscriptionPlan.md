@@ -8,6 +8,8 @@ A recurring plan. coverage "self" covers the subscribing account, "subtree" its 
 
 # `changeset`
 
+Casts and validates a plan: positive price, 3-letter currency, self or subtree coverage
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

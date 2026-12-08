@@ -1,121 +1,133 @@
 [
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject",
+  "key": "project-ex-example_project",
   "title": "ExampleProject",
   "href": "module-docs/project/ExampleProject.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-application",
+  "key": "project-ex-example_project-application",
   "title": "ExampleProject.Application",
   "href": "module-docs/project/ExampleProject.Application.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-clustermonitor",
+  "key": "project-ex-example_project-clustermonitor",
   "title": "ExampleProject.ClusterMonitor",
   "href": "module-docs/project/ExampleProject.ClusterMonitor.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-infisical-api",
+  "key": "project-ex-example_project-infisical-api",
   "title": "ExampleProject.Infisical.Api",
   "href": "module-docs/project/ExampleProject.Infisical.Api.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-infisical-browserlogin",
+  "key": "project-ex-example_project-infisical-browserlogin",
   "title": "ExampleProject.Infisical.BrowserLogin",
   "href": "module-docs/project/ExampleProject.Infisical.BrowserLogin.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-infisical-configprovider",
+  "key": "project-ex-example_project-infisical-configprovider",
   "title": "ExampleProject.Infisical.ConfigProvider",
   "href": "module-docs/project/ExampleProject.Infisical.ConfigProvider.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-infisical-project",
+  "key": "project-ex-example_project-infisical-project",
   "title": "ExampleProject.Infisical.Project",
   "href": "module-docs/project/ExampleProject.Infisical.Project.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-mailer",
+  "key": "project-ex-example_project-invoice",
+  "title": "ExampleProject.Invoice",
+  "href": "module-docs/project/ExampleProject.Invoice.html"
+ },
+ {
+  "section": "Elixir · example_project",
+  "key": "project-ex-example_project-invoicecontext",
+  "title": "ExampleProject.InvoiceContext",
+  "href": "module-docs/project/ExampleProject.InvoiceContext.html"
+ },
+ {
+  "section": "Elixir · example_project",
+  "key": "project-ex-example_project-mailer",
   "title": "ExampleProject.Mailer",
   "href": "module-docs/project/ExampleProject.Mailer.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-mailpit",
+  "key": "project-ex-example_project-mailpit",
   "title": "ExampleProject.Mailpit",
   "href": "module-docs/project/ExampleProject.Mailpit.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-osadapter",
+  "key": "project-ex-example_project-osadapter",
   "title": "ExampleProject.OSAdapter",
   "href": "module-docs/project/ExampleProject.OSAdapter.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-plugs-listasjson",
+  "key": "project-ex-example_project-plugs-listasjson",
   "title": "ExampleProject.Plugs.ListAsJSON",
   "href": "module-docs/project/ExampleProject.Plugs.ListAsJSON.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-plugs-validatebinaryid",
+  "key": "project-ex-example_project-plugs-validatebinaryid",
   "title": "ExampleProject.Plugs.ValidateBinaryId",
   "href": "module-docs/project/ExampleProject.Plugs.ValidateBinaryId.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-swagger",
+  "key": "project-ex-example_project-swagger",
   "title": "ExampleProject.Swagger",
   "href": "module-docs/project/ExampleProject.Swagger.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-swagger-spec",
+  "key": "project-ex-example_project-swagger-spec",
   "title": "ExampleProject.Swagger.Spec",
   "href": "module-docs/project/ExampleProject.Swagger.Spec.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-tasks-exportconfig",
+  "key": "project-ex-example_project-tasks-exportconfig",
   "title": "ExampleProject.Tasks.ExportConfig",
   "href": "module-docs/project/ExampleProject.Tasks.ExportConfig.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-utils-chunk",
+  "key": "project-ex-example_project-utils-chunk",
   "title": "ExampleProject.Utils.Chunk",
   "href": "module-docs/project/ExampleProject.Utils.Chunk.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-utils-dynamicquery",
+  "key": "project-ex-example_project-utils-dynamicquery",
   "title": "ExampleProject.Utils.DynamicQuery",
   "href": "module-docs/project/ExampleProject.Utils.DynamicQuery.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-utils-maputil",
+  "key": "project-ex-example_project-utils-maputil",
   "title": "ExampleProject.Utils.MapUtil",
   "href": "module-docs/project/ExampleProject.Utils.MapUtil.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-utils-paginate",
+  "key": "project-ex-example_project-utils-paginate",
   "title": "ExampleProject.Utils.Paginate",
   "href": "module-docs/project/ExampleProject.Utils.Paginate.html"
  },
  {
   "section": "Elixir · example_project",
-  "key": "project-ex-exampleproject-vitedevsupervisor",
+  "key": "project-ex-example_project-vitedevsupervisor",
   "title": "ExampleProject.ViteDevSupervisor",
   "href": "module-docs/project/ExampleProject.ViteDevSupervisor.html"
  },
@@ -142,78 +154,6 @@
   "key": "project-ex-mix-tasks-swagger-update",
   "title": "Mix.Tasks.Swagger.Update",
   "href": "module-docs/project/Mix.Tasks.Swagger.Update.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb",
-  "title": "AdminWeb",
-  "href": "module-docs/project/AdminWeb.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-apispec",
-  "title": "AdminWeb.ApiSpec",
-  "href": "module-docs/project/AdminWeb.ApiSpec.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-application",
-  "title": "AdminWeb.Application",
-  "href": "module-docs/project/AdminWeb.Application.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-endpoint",
-  "title": "AdminWeb.Endpoint",
-  "href": "module-docs/project/AdminWeb.Endpoint.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-errorjson",
-  "title": "AdminWeb.ErrorJSON",
-  "href": "module-docs/project/AdminWeb.ErrorJSON.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-fallbackcontroller",
-  "title": "AdminWeb.FallbackController",
-  "href": "module-docs/project/AdminWeb.FallbackController.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-gettext",
-  "title": "AdminWeb.Gettext",
-  "href": "module-docs/project/AdminWeb.Gettext.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-pagecontroller",
-  "title": "AdminWeb.PageController",
-  "href": "module-docs/project/AdminWeb.PageController.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-router",
-  "title": "AdminWeb.Router",
-  "href": "module-docs/project/AdminWeb.Router.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-statuscontroller",
-  "title": "AdminWeb.StatusController",
-  "href": "module-docs/project/AdminWeb.StatusController.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-telemetry",
-  "title": "AdminWeb.Telemetry",
-  "href": "module-docs/project/AdminWeb.Telemetry.html"
- },
- {
-  "section": "Elixir · example_project_admin",
-  "key": "project-ex-adminweb-usersocket",
-  "title": "AdminWeb.UserSocket",
-  "href": "module-docs/project/AdminWeb.UserSocket.html"
  },
  {
   "section": "Elixir · example_project_auth",
@@ -631,7 +571,7 @@
  },
  {
   "section": "Elixir · example_project_auth_db",
-  "key": "project-ex-exampleproject-authrepo",
+  "key": "project-ex-example_project-authrepo",
   "title": "ExampleProject.AuthRepo",
   "href": "module-docs/project/ExampleProject.AuthRepo.html"
  },
@@ -811,7 +751,7 @@
  },
  {
   "section": "Elixir · example_project_billing_db",
-  "key": "project-ex-exampleproject-billingrepo",
+  "key": "project-ex-example_project-billingrepo",
   "title": "ExampleProject.BillingRepo",
   "href": "module-docs/project/ExampleProject.BillingRepo.html"
  },
@@ -823,7 +763,7 @@
  },
  {
   "section": "Elixir · example_project_db",
-  "key": "project-ex-exampleproject-repo",
+  "key": "project-ex-example_project-repo",
   "title": "ExampleProject.Repo",
   "href": "module-docs/project/ExampleProject.Repo.html"
  },
@@ -834,28 +774,34 @@
   "href": "module-docs/project/ExampleProjectDb.Application.html"
  },
  {
-  "section": "Elixir · example_project_emails_queue",
-  "key": "project-ex-exampleprojectemailsqueue",
-  "title": "ExampleProjectEmailsQueue",
-  "href": "module-docs/project/ExampleProjectEmailsQueue.html"
+  "section": "Elixir · example_project_events_db",
+  "key": "project-ex-example_project-eventsrepo",
+  "title": "ExampleProject.EventsRepo",
+  "href": "module-docs/project/ExampleProject.EventsRepo.html"
  },
  {
-  "section": "Elixir · example_project_example_db",
-  "key": "project-ex-exampleproject-examplerepo",
-  "title": "ExampleProject.ExampleRepo",
-  "href": "module-docs/project/ExampleProject.ExampleRepo.html"
+  "section": "Elixir · example_project_events_db",
+  "key": "project-ex-exampleprojecteventsdb-application",
+  "title": "ExampleProjectEventsDb.Application",
+  "href": "module-docs/project/ExampleProjectEventsDb.Application.html"
  },
  {
-  "section": "Elixir · example_project_example_db",
-  "key": "project-ex-exampleprojectexampledb-application",
-  "title": "ExampleProjectExampleDb.Application",
-  "href": "module-docs/project/ExampleProjectExampleDb.Application.html"
+  "section": "Elixir · example_project_jobs_queue",
+  "key": "project-ex-exampleprojectjobsqueue",
+  "title": "ExampleProjectJobsQueue",
+  "href": "module-docs/project/ExampleProjectJobsQueue.html"
  },
  {
-  "section": "Elixir · example_project_send_email_worker",
-  "key": "project-ex-exampleprojectsendemailworker",
-  "title": "ExampleProjectSendEmailWorker",
-  "href": "module-docs/project/ExampleProjectSendEmailWorker.html"
+  "section": "Elixir · example_project_mailer_queue",
+  "key": "project-ex-exampleprojectmailerqueue",
+  "title": "ExampleProjectMailerQueue",
+  "href": "module-docs/project/ExampleProjectMailerQueue.html"
+ },
+ {
+  "section": "Elixir · example_project_mailer_worker",
+  "key": "project-ex-exampleprojectmailerworker",
+  "title": "ExampleProjectMailerWorker",
+  "href": "module-docs/project/ExampleProjectMailerWorker.html"
  },
  {
   "section": "Elixir · example_project_web",
@@ -874,6 +820,12 @@
   "key": "project-ex-exampleprojectweb-application",
   "title": "ExampleProjectWeb.Application",
   "href": "module-docs/project/ExampleProjectWeb.Application.html"
+ },
+ {
+  "section": "Elixir · example_project_web",
+  "key": "project-ex-exampleprojectweb-chatroomchannel",
+  "title": "ExampleProjectWeb.ChatRoomChannel",
+  "href": "module-docs/project/ExampleProjectWeb.ChatRoomChannel.html"
  },
  {
   "section": "Elixir · example_project_web",
@@ -898,6 +850,18 @@
   "key": "project-ex-exampleprojectweb-gettext",
   "title": "ExampleProjectWeb.Gettext",
   "href": "module-docs/project/ExampleProjectWeb.Gettext.html"
+ },
+ {
+  "section": "Elixir · example_project_web",
+  "key": "project-ex-exampleprojectweb-invoicecontroller",
+  "title": "ExampleProjectWeb.InvoiceController",
+  "href": "module-docs/project/ExampleProjectWeb.InvoiceController.html"
+ },
+ {
+  "section": "Elixir · example_project_web",
+  "key": "project-ex-exampleprojectweb-invoicejson",
+  "title": "ExampleProjectWeb.InvoiceJSON",
+  "href": "module-docs/project/ExampleProjectWeb.InvoiceJSON.html"
  },
  {
   "section": "Elixir · example_project_web",
@@ -1081,6 +1045,36 @@
  },
  {
   "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-components-chatroomchannel",
+  "title": "example_project/lib/typescript/components/ChatRoomChannel",
+  "href": "module-docs/project/typescript/modules/components_ChatRoomChannel.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-components-invoice-create",
+  "title": "example_project/lib/typescript/components/invoice/create",
+  "href": "module-docs/project/typescript/modules/components_invoice_create.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-components-invoice-index",
+  "title": "example_project/lib/typescript/components/invoice/index",
+  "href": "module-docs/project/typescript/modules/components_invoice.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-components-invoice-list",
+  "title": "example_project/lib/typescript/components/invoice/list",
+  "href": "module-docs/project/typescript/modules/components_invoice_list.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-components-invoice-show",
+  "title": "example_project/lib/typescript/components/invoice/show",
+  "href": "module-docs/project/typescript/modules/components_invoice_show.html"
+ },
+ {
+  "section": "TypeScript · example_project",
   "key": "project-ts-example_project-lib-typescript-components-usermenu",
   "title": "example_project/lib/typescript/components/UserMenu",
   "href": "module-docs/project/typescript/modules/components_UserMenu.html"
@@ -1093,9 +1087,27 @@
  },
  {
   "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-requests-chatroomchannel",
+  "title": "example_project/lib/typescript/requests/ChatRoomChannel",
+  "href": "module-docs/project/typescript/modules/requests_ChatRoomChannel.html"
+ },
+ {
+  "section": "TypeScript · example_project",
   "key": "project-ts-example_project-lib-typescript-requests-index",
   "title": "example_project/lib/typescript/requests/index",
   "href": "module-docs/project/typescript/modules/requests.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-requests-invoice",
+  "title": "example_project/lib/typescript/requests/Invoice",
+  "href": "module-docs/project/typescript/modules/requests_Invoice.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-requests-invoiceresponse",
+  "title": "example_project/lib/typescript/requests/InvoiceResponse",
+  "href": "module-docs/project/typescript/modules/requests_InvoiceResponse.html"
  },
  {
   "section": "TypeScript · example_project",
@@ -1144,6 +1156,12 @@
   "key": "project-ts-example_project-lib-typescript-ssr-vite",
   "title": "example_project/lib/typescript/ssr/vite",
   "href": "module-docs/project/typescript/modules/ssr_vite.html"
+ },
+ {
+  "section": "TypeScript · example_project",
+  "key": "project-ts-example_project-lib-typescript-state-invoice",
+  "title": "example_project/lib/typescript/state/Invoice",
+  "href": "module-docs/project/typescript/modules/state_Invoice.html"
  },
  {
   "section": "TypeScript · example_project",
@@ -1198,6 +1216,30 @@
   "key": "project-ts-example_project_admin_ui-src-store-index",
   "title": "example_project_admin_ui/src/store/index",
   "href": "module-docs/project/typescript/modules/example_project_admin_ui_store.html"
+ },
+ {
+  "section": "TypeScript · example_project_mobile",
+  "key": "project-ts-example_project_mobile-src-app",
+  "title": "example_project_mobile/src/App",
+  "href": "module-docs/project/typescript/modules/example_project_mobile_App.html"
+ },
+ {
+  "section": "TypeScript · example_project_mobile",
+  "key": "project-ts-example_project_mobile-src-components-panel",
+  "title": "example_project_mobile/src/components/Panel",
+  "href": "module-docs/project/typescript/modules/components_Panel.html"
+ },
+ {
+  "section": "TypeScript · example_project_mobile",
+  "key": "project-ts-example_project_mobile-src-components-signin",
+  "title": "example_project_mobile/src/components/SignIn",
+  "href": "module-docs/project/typescript/modules/components_SignIn.html"
+ },
+ {
+  "section": "TypeScript · example_project_mobile",
+  "key": "project-ts-example_project_mobile-src-store-index",
+  "title": "example_project_mobile/src/store/index",
+  "href": "module-docs/project/typescript/modules/example_project_mobile_store.html"
  },
  {
   "section": "TypeScript · example_project_ui",

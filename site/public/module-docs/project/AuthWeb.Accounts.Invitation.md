@@ -18,6 +18,8 @@ Returns metadata declared by `use Ithibati.Schema.Invitation`.
 
 # `changeset`
 
+Casts and validates an invitation.
+
 # `invitation_changeset`
 
 Returns a changeset with the identifier validated, a token prepared and an expiry set.

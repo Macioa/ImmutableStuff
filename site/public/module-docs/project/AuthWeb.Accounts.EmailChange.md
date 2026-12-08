@@ -19,6 +19,8 @@ Saves the new email, or emails a code to it first. Returns {:ok, user} or {:ok, 
 
 # `verification_required?`
 
+Whether a new email must be verified with a code before it is saved.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

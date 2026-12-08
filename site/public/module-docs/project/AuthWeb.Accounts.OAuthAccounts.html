@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-528328C6.js"></script>
+    <script defer src="dist/sidebar_items-AA0B8118.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -148,6 +148,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
       </div>
 
+        <div class="summary-synopsis"><p>Whether the email chosen for an OAuth sign-up must be verified with a code.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -176,6 +178,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
       </div>
 
+        <div class="summary-synopsis"><p>The user a link token from link_token/1 stands for: {:ok, user} or :error.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -183,6 +187,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
         <a href="#list/1" data-no-tooltip="" translate="no">list(user)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The provider accounts linked to the user, oldest first.</p></div>
 
     </div>
 
@@ -192,6 +198,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
       </div>
 
+        <div class="summary-synopsis"><p>An encrypted token holding a provider sign-up until the user picks an email.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -199,6 +207,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
         <a href="#pending_details/1" data-no-tooltip="" translate="no">pending_details(pending)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Decrypts a pending sign-up token: {:ok, attrs} or {:error, :expired}.</p></div>
 
     </div>
 
@@ -208,6 +218,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
       </div>
 
+        <div class="summary-synopsis"><p>The profile email, or nil when missing or an undeliverable placeholder.</p></div>
+
     </div>
 
     <div class="summary-row">
@@ -215,6 +227,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
         <a href="#provider_user_id/1" data-no-tooltip="" translate="no">provider_user_id(profile)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>The provider user id from a profile (id or sub), as a string.</p></div>
 
     </div>
 
@@ -233,6 +247,8 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
         <a href="#unlink/2" data-no-tooltip="" translate="no">unlink(user, id)</a>
 
       </div>
+
+        <div class="summary-synopsis"><p>Unlinks one of the user provider accounts; {:error, :not_found} when it is not theirs.</p></div>
 
     </div>
 
@@ -295,7 +311,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>Whether the email chosen for an OAuth sign-up must be verified with a code.</p>
   </section>
 </section>
 <section class="detail" id="link/4">
@@ -349,7 +365,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>The user a link token from link_token/1 stands for: {:ok, user} or :error.</p>
   </section>
 </section>
 <section class="detail" id="list/1">
@@ -367,7 +383,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>The provider accounts linked to the user, oldest first.</p>
   </section>
 </section>
 <section class="detail" id="pending/3">
@@ -385,7 +401,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>An encrypted token holding a provider sign-up until the user picks an email.</p>
   </section>
 </section>
 <section class="detail" id="pending_details/1">
@@ -403,7 +419,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>Decrypts a pending sign-up token: {:ok, attrs} or {:error, :expired}.</p>
   </section>
 </section>
 <section class="detail" id="provider_email/1">
@@ -421,7 +437,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>The profile email, or nil when missing or an undeliverable placeholder.</p>
   </section>
 </section>
 <section class="detail" id="provider_user_id/1">
@@ -439,7 +455,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>The provider user id from a profile (id or sub), as a string.</p>
   </section>
 </section>
 <section class="detail" id="send_signup_code/2">
@@ -475,7 +491,7 @@ nothing is stored before the account exists.</p><h2 id="module-examples" class="
 
   <section class="docstring">
 
-
+<p>Unlinks one of the user provider accounts; {:error, :not_found} when it is not theirs.</p>
   </section>
 </section>
 <section class="detail" id="user_for/2">

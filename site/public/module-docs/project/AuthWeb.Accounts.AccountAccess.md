@@ -24,6 +24,8 @@ Ecto schema joining a user to an account they can reach.
 
 # `changeset`
 
+Casts and validates an account access entry.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

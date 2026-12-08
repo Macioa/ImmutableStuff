@@ -45,9 +45,15 @@ Signs an access token for the user, their access and the session it came from.
 
 # `open`
 
+Verifies a token with the Ed25519 public key: {:ok, message} or :error.
+
 # `sign`
 
+Signs a message with the Ed25519 secret key into a token with the header.
+
 # `ttl`
+
+Access token lifetime in seconds (config :ttl, default 900).
 
 # `user_from_token`
 

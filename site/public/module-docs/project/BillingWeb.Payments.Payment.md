@@ -9,7 +9,11 @@ reference the provider echoes back.
 
 # `changeset`
 
+Casts and validates a payment; it pays for exactly one subscription or one purchase
+
 # `statuses`
+
+The statuses a payment can have
 
 ---
 

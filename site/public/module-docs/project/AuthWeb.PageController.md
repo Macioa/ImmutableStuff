@@ -9,6 +9,8 @@ runs apart from this release.
 
 # `index`
 
+Responds with this API app's name and an ok status.
+
 ---
 
 *Consult [api-reference.md](api-reference.md) for complete listing*

@@ -10,9 +10,15 @@ Lists, renames and removes the signed-in user's passkeys.
 
 # `delete`
 
+DELETE /api/users/passkeys/:id: removes a passkey.
+
 # `index`
 
+GET /api/users/passkeys: lists the current user passkeys.
+
 # `update`
+
+PUT /api/users/passkeys/:id: renames a passkey.
 
 ---
 
