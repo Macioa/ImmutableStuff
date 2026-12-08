@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D05386F4.js"></script>
+    <script defer src="dist/sidebar_items-528328C6.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -113,7 +113,8 @@ ExampleProject
 schemas (PhoenixSpec) and writes it to the app's <code class="inline">priv/openapi.json</code>, which
 <a href="ExampleProject.Swagger.Spec.html"><code class="inline">ExampleProject.Swagger.Spec</code></a> serves at /openapi.json. A release runs it for the apps it holds (when
 <code class="inline">auto_swagger</code> is on); run it yourself to see route changes in development.</p><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="n">mix</span><span class="w"> </span><span class="n">swagger</span><span class="o">.</span><span class="n">update</span><span class="w">                  </span><span class="c1"># every app with a router</span><span class="w">
-</span><span class="n">mix</span><span class="w"> </span><span class="n">swagger</span><span class="o">.</span><span class="n">update</span><span class="w"> </span><span class="n">example_project_web</span><span class="w">        </span><span class="c1"># only the named ones</span></code></pre>
+</span><span class="n">mix</span><span class="w"> </span><span class="n">swagger</span><span class="o">.</span><span class="n">update</span><span class="w"> </span><span class="n">example_project_web</span><span class="w">        </span><span class="c1"># only the named ones</span><span class="w">
+</span><span class="n">mix</span><span class="w"> </span><span class="n">swagger</span><span class="o">.</span><span class="n">update</span><span class="w"> </span><span class="o">--</span><span class="n">auto</span><span class="w">           </span><span class="c1"># every app, when auto_swagger is on</span></code></pre>
     </section>
 
 </div>
@@ -137,7 +138,8 @@ schemas (PhoenixSpec) and writes it to the app's <code class="inline">priv/opena
       </div>
 
         <div class="summary-synopsis"><p>Writes one app's spec, to its priv in the source and in the build (which a release has
-already copied). Apps without a router are skipped.</p></div>
+already copied, and which an app without a priv folder does not have yet). Apps without a
+router are skipped.</p></div>
 
     </div>
 
@@ -171,7 +173,8 @@ already copied). Apps without a router are skipped.</p></div>
   <section class="docstring">
 
 <p>Writes one app's spec, to its priv in the source and in the build (which a release has
-already copied). Apps without a router are skipped.</p>
+already copied, and which an app without a priv folder does not have yet). Apps without a
+router are skipped.</p>
   </section>
 </section>
 

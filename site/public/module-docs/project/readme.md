@@ -2,18 +2,30 @@
 
 Phoenix umbrella application with React frontend.
 
+<!-- immutable:apps -->
 ## Structure
 
-- `apps/example_project/` - Domain Lib (Elixir + TS) ([repository](false/example_project_lib.git))
-- `apps/example_project_ui/` - React/TypeScript frontend ([repository](false/example_project_ui.git))
-- `apps/example_project_web/` - Phoenix API interface ([repository](false/example_project_web.git))
+| App | What it is | Repository |
+|---|---|---|
+| `apps/example_project/` | Domain Lib (Elixir + TS) | `example_project_lib` |
+| `apps/example_project_web/` | Phoenix API | `example_project_web` |
+| `apps/example_project_ui/` | React/TypeScript frontend | `example_project_ui` |
+| `apps/example_project_db/` | Database (Ecto repo and migrations) | `example_project_db` |
+| `apps/example_project_admin/` | Phoenix API | `example_project_admin` |
+| `apps/example_project_admin_ui/` | React/TypeScript frontend | `example_project_admin_ui` |
+| `apps/example_project_example_db/` | Database (Ecto repo and migrations) | `example_project_example_db` |
+| `apps/example_project_emails_queue/` | Queue | `example_project_emails_queue` |
+| `apps/example_project_send_email_worker/` | Worker | `example_project_send_email_worker` |
+| `apps/example_project_auth/` | Auth API (accounts, sessions, OAuth) | `example_project_auth` |
+| `apps/example_project_auth_db/` | Database (Ecto repo and migrations) | `example_project_auth_db` |
+| `apps/example_project_billing/` | Phoenix API | `example_project_billing` |
+| `apps/example_project_billing_db/` | Database (Ecto repo and migrations) | `example_project_billing_db` |
 
 ## Repositories
 
-- [Umbrella Repository](false/example_project_umbrella.git)
-- [Lib Repository](false/example_project_lib.git)
-- [UI Repository](false/example_project_ui.git)
-- [API Repository](false/example_project_web.git)
+The umbrella holds each app as its own repository: `example_project_umbrella`.
+Set a git domain (`immutable -settings gitDom: github.com/my_org`) to link them.
+<!-- /immutable:apps -->
 
 ## Development
 

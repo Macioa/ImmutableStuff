@@ -12,7 +12,7 @@
 
     <link rel="stylesheet" href="dist/html-elixir-RXHHCTJW.css" />
 
-    <script defer src="dist/sidebar_items-D05386F4.js"></script>
+    <script defer src="dist/sidebar_items-528328C6.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-LBCGAQQV.js"></script>
 
@@ -110,9 +110,11 @@ ExampleProject
 
     <section id="moduledoc">
 <p>Short-lived PASETO v4.public access tokens for API nodes.</p><p>The session token stays the refresh token: it lives in the database and is
-revoked on log out. An access token is signed with Ed25519 and checked
-without a session lookup, so it stays valid until it expires (default 15
-minutes) even after its session is revoked. Refresh it at POST /api/users/token.</p><p>The signing seed is the api_token keys file (API_TOKEN_SIGNING_SEED),
+revoked on log out. An access token is signed with Ed25519 and carries the
+user's id, email and access (tag and group ids), so an API node checks it
+without any database, even one running apart from the auth app. It stays valid
+until it expires (default 15 minutes) even after its session is revoked or the
+user's access changes. Refresh it at POST /api/users/token.</p><p>The signing seed is the api_token keys file (API_TOKEN_SIGNING_SEED),
 32 bytes in url-safe base64.</p><h2 id="module-examples" class="section-heading"><a href="#module-examples" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Examples</span></h2><pre><code class="makeup elixir" translate="no"><span class="p" data-group-id="group-1">%{</span><span class="s">&quot;access_token&quot;</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">token</span><span class="p" data-group-id="group-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">AuthWeb.Accounts.ApiToken</span><span class="o">.</span><span class="n">grant</span><span class="p" data-group-id="group-2">(</span><span class="n">session_token</span><span class="p" data-group-id="group-2">)</span><span class="w">
 </span><span class="nc">AuthWeb.Accounts.ApiToken</span><span class="o">.</span><span class="n">user_from_token</span><span class="p" data-group-id="group-3">(</span><span class="n">token</span><span class="p" data-group-id="group-3">)</span></code></pre>
     </section>
@@ -133,11 +135,31 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
 
     <div class="summary-row">
       <div class="summary-signature">
+        <a href="#access_from_token/1" data-no-tooltip="" translate="no">access_from_token(token)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Returns the tag and group ids a valid access token carries, or nil.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
         <a href="#access_token?/1" data-no-tooltip="" translate="no">access_token?(arg1)</a>
 
       </div>
 
         <div class="summary-synopsis"><p>True when the string looks like an access token rather than a session token.</p></div>
+
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-signature">
+        <a href="#decode_session/1" data-no-tooltip="" translate="no">decode_session(encoded)</a>
+
+      </div>
+
+        <div class="summary-synopsis"><p>Decodes a url-safe base64 session token, or returns nil.</p></div>
 
     </div>
 
@@ -167,7 +189,7 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
 
       </div>
 
-        <div class="summary-synopsis"><p>Signs an access token for the user and the session it came from.</p></div>
+        <div class="summary-synopsis"><p>Signs an access token for the user, their access and the session it came from.</p></div>
 
     </div>
 
@@ -201,7 +223,8 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
 
       </div>
 
-        <div class="summary-synopsis"><p>Returns the user of a valid access token, or nil.</p></div>
+        <div class="summary-synopsis"><p>Returns the user of a valid access token from its claims alone, or nil: the id and email,
+without reading the database. <a href="#access_from_token/1"><code class="inline">access_from_token/1</code></a> gives the tags and groups it carries.</p></div>
 
     </div>
 
@@ -229,6 +252,24 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
     </h2>
 
     <div class="functions-list">
+<section class="detail" id="access_from_token/1">
+
+  <div class="detail-header">
+    <a href="#access_from_token/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">access_from_token(token)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Returns the tag and group ids a valid access token carries, or nil.</p>
+  </section>
+</section>
 <section class="detail" id="access_token?/1">
 
   <div class="detail-header">
@@ -245,6 +286,24 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
   <section class="docstring">
 
 <p>True when the string looks like an access token rather than a session token.</p>
+  </section>
+</section>
+<section class="detail" id="decode_session/1">
+
+  <div class="detail-header">
+    <a href="#decode_session/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
+      <i class="ri-link-m" aria-hidden="true"></i>
+    </a>
+    <div class="heading-with-actions">
+      <h1 class="signature" translate="no">decode_session(encoded)</h1>
+
+
+    </div>
+  </div>
+
+  <section class="docstring">
+
+<p>Decodes a url-safe base64 session token, or returns nil.</p><pre><code class="makeup elixir" translate="no"><span class="nc">AuthWeb.Accounts.ApiToken</span><span class="o">.</span><span class="n">decode_session</span><span class="p" data-group-id="group-1">(</span><span class="nc">Base</span><span class="o">.</span><span class="n">url_encode64</span><span class="p" data-group-id="group-2">(</span><span class="n">session_token</span><span class="p" data-group-id="group-2">)</span><span class="p" data-group-id="group-1">)</span></code></pre>
   </section>
 </section>
 <section class="detail" id="grant/1">
@@ -300,7 +359,7 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
 
   <section class="docstring">
 
-<p>Signs an access token for the user and the session it came from.</p>
+<p>Signs an access token for the user, their access and the session it came from.</p>
   </section>
 </section>
 <section class="detail" id="open/2">
@@ -372,7 +431,8 @@ minutes) even after its session is revoked. Refresh it at POST /api/users/token.
 
   <section class="docstring">
 
-<p>Returns the user of a valid access token, or nil.</p>
+<p>Returns the user of a valid access token from its claims alone, or nil: the id and email,
+without reading the database. <a href="#access_from_token/1"><code class="inline">access_from_token/1</code></a> gives the tags and groups it carries.</p>
   </section>
 </section>
 <section class="detail" id="verify/2">

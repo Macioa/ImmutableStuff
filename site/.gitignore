@@ -1,2 +1,3 @@
 node_modules
-dist
+# The site build only: public/module-docs/project/dist holds ExDoc assets the docs need
+/dist

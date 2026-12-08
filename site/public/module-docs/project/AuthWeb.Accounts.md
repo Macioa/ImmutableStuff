@@ -236,6 +236,11 @@ Updates the user password.
 
 Stores or updates an OAuth token for a user.
 
+# `user_access`
+
+The tag and group ids the user holds, for the claims of an API access token. A tag granted
+through a group only counts while that group still contains it.
+
 # `user_has_access?`
 
 Returns true when the user holds any of the given tags or groups.

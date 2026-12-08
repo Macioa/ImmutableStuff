@@ -14,12 +14,8 @@ for the Infisical web app to POST the session back to a one-shot listener on 127
   - [ExampleProject.Infisical.ConfigProvider](ExampleProject.Infisical.ConfigProvider.md): Fills blank external service keys and connection settings from Infisical before the app starts.
   - [ExampleProject.Infisical.Project](ExampleProject.Infisical.Project.md): Dev only: finds the Infisical project named after the app, or creates it, and writes its id
 into every config/<env>/connections/infisical.exs so other envs use it too.
-  - [ExampleProject.Invoice](ExampleProject.Invoice.md): The ExampleProject.Invoice Ecto schema and its changeset.
-  - [ExampleProject.InvoiceContext](ExampleProject.InvoiceContext.md): The InvoiceContext context: create, get, list, update and delete invoices, one or many.
   - [ExampleProject.Mailer](ExampleProject.Mailer.md): Sends email. The adapter is chosen in config/runtime.exs from external_service_keys/email.exs.
-  - [ExampleProject.Mailpit](ExampleProject.Mailpit.md): Local email inbox for dev. The web endpoint runs `install_and_run/0` as a watcher:
-it downloads Mailpit 1.34.0 for this OS into _build/mailpit once, then runs it.
-Inbox: http://localhost:8025. Never installed or started outside dev.
+  - [ExampleProject.Mailpit](ExampleProject.Mailpit.md): Local email inbox for dev.
   - [ExampleProject.OSAdapter](ExampleProject.OSAdapter.md): Simple OS commands with Windows and Unix versions.
   - [ExampleProject.Plugs.ListAsJSON](ExampleProject.Plugs.ListAsJSON.md): A plug for controllers that allows lists to be sent as top-level JSON arrays
 without needing to wrap them in an object. It detects the "_json" param and
@@ -46,6 +42,26 @@ page details.
 processes it left behind when the web app stops. Under `mix phx.server` it also opens each
 UI (at the URL Vite prints), the LiveDashboard and Swagger UI in the browser, once per run.
 Set `NO_BROWSER=1` to skip that.
+
+- example_project_admin
+  - [AdminWeb](AdminWeb.md): The entrypoint for defining your web interface, such
+as controllers, components, channels, and so on.
+  - [AdminWeb.ApiSpec](AdminWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
+the server and, once auth is added, its security schemes, with URLs from the runtime config.
+  - [AdminWeb.Application](AdminWeb.Application.md): Starts the API app: its telemetry and endpoint.
+  - [AdminWeb.Endpoint](AdminWeb.Endpoint.md): The API app's HTTP endpoint: static files, the /socket channels and the router, with the
+session and request plugs in front.
+  - [AdminWeb.ErrorJSON](AdminWeb.ErrorJSON.md): Renders the API app's JSON error bodies, invoked by its endpoint on errors.
+  - [AdminWeb.FallbackController](AdminWeb.FallbackController.md): Translates controller action results into valid `Plug.Conn` responses.
+  - [AdminWeb.Gettext](AdminWeb.Gettext.md): A module providing Internationalization with a gettext-based API.
+  - [AdminWeb.PageController](AdminWeb.PageController.md): Serves a UI's built index.html from priv/static, or redirects to the UI's own server when it
+runs apart from this release.
+  - [AdminWeb.Router](AdminWeb.Router.md): Routes the API app's requests: cluster status at /nodes, the UI at / and JSON under /api.
+Generated routes are added below the IMMUTABLE ROUTER marker.
+  - [AdminWeb.StatusController](AdminWeb.StatusController.md): Reports the cluster: this node, the connected nodes and their count, as JSON.
+  - [AdminWeb.Telemetry](AdminWeb.Telemetry.md): Supervises the telemetry poller and lists the Phoenix and VM metrics for the API app.
+  - [AdminWeb.UserSocket](AdminWeb.UserSocket.md): The API app's Phoenix socket at /socket: accepts every connection; channels are added with
+channel/3.
 
 - example_project_auth
   - [AuthWeb](AuthWeb.md): The entrypoint for defining your web interface, such
@@ -80,6 +96,8 @@ changesets for registering and changing them.
   - [AuthWeb.Accounts.UserAccess](AuthWeb.Accounts.UserAccess.md): Ecto schema giving a user an access tag or group.
   - [AuthWeb.Accounts.UserNotifier](AuthWeb.Accounts.UserNotifier.md): Every email the auth app sends, as themed HTML with a plain-text part.
   - [AuthWeb.Accounts.UserToken](AuthWeb.Accounts.UserToken.md): Ecto schema for session and email tokens: builds them and the queries that verify them.
+  - [AuthWeb.ApiSchemas](AuthWeb.ApiSchemas.md): OpenAPI schemas shared by the JSON controllers' `__openapi__/0` declarations: the user that
+AuthWeb.UserJSON renders and the bodies every sign-in path answers with.
   - [AuthWeb.ApiSpec](AuthWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.
   - [AuthWeb.ApiTokenJSONController](AuthWeb.ApiTokenJSONController.md): Issues a signed-in user a short-lived access token for the API apps.
@@ -149,6 +167,8 @@ first.
 - example_project_billing
   - [BillingWeb](BillingWeb.md): The entrypoint for defining your web interface, such
 as controllers, components, channels, and so on.
+  - [BillingWeb.ApiSchemas](BillingWeb.ApiSchemas.md): OpenAPI schemas for PaymentsJSONController's `__openapi__/0`: plans, payments, subscriptions and
+purchases as the controller renders them (Map.take of the schema fields).
   - [BillingWeb.ApiSpec](BillingWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.
   - [BillingWeb.Application](BillingWeb.Application.md): Starts the API app: its telemetry and endpoint.
@@ -164,8 +184,7 @@ runs apart from this release.
 the account tree is read from auth when needed, never copied here.
   - [BillingWeb.Payments.Gateway](BillingWeb.Payments.Gateway.md): The payment processor billing calls. The default adapter is `BillingWeb.Payments.Gateway.MishkaPay`
 (Stripe and PayPal through mishka_pay). Write another module with these callbacks and set it
-  - [BillingWeb.Payments.Gateway.Fake](BillingWeb.Payments.Gateway.Fake.md): A gateway that charges nothing: checkouts open at a local URL and complete when `complete/1`
-marks them paid. Set it in config/test.exs, or in dev before keys exist
+  - [BillingWeb.Payments.Gateway.Fake](BillingWeb.Payments.Gateway.Fake.md): A gateway that charges nothing, for tests and for dev before keys exist.
   - [BillingWeb.Payments.Gateway.MishkaPay](BillingWeb.Payments.Gateway.MishkaPay.md): Gateway adapter over mishka_pay. Keys come from `BillingWeb.Payments.Keys` for each tenant (the
 master account); mishka_pay adds providers beyond Stripe and PayPal as its own plugins.
   - [BillingWeb.Payments.Keys](BillingWeb.Payments.Keys.md): Payment keys per provider and tenant (a master account id). Every tenant shares the project's
@@ -193,28 +212,30 @@ Generated routes are added below the IMMUTABLE ROUTER marker.
   - [BillingWeb.UserSocket](BillingWeb.UserSocket.md): The API app's Phoenix socket at /socket: accepts every connection; channels are added with
 channel/3.
 
+- example_project_billing_db
+  - [ExampleProject.BillingRepo](ExampleProject.BillingRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
+Postgres otherwise.
+  - [ExampleProjectBillingDb.Application](ExampleProjectBillingDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
+first.
+
 - example_project_db
   - [ExampleProject.Repo](ExampleProject.Repo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
 Postgres otherwise.
   - [ExampleProjectDb.Application](ExampleProjectDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
 first.
 
-- example_project_events_db
-  - [ExampleProject.EventsRepo](ExampleProject.EventsRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
+- example_project_emails_queue
+  - [ExampleProjectEmailsQueue](ExampleProjectEmailsQueue.md): The "emails" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
+Add a worker with `immutable -add_worker <name> -queue emails`.
+
+- example_project_example_db
+  - [ExampleProject.ExampleRepo](ExampleProject.ExampleRepo.md): The Ecto repo for this database: SQLite in dev and test when the project uses SQLite,
 Postgres otherwise.
-  - [ExampleProjectEventsDb.Application](ExampleProjectEventsDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
+  - [ExampleProjectExampleDb.Application](ExampleProjectExampleDb.Application.md): Starts the database app's repo. Apps that use this database depend on its app, so it starts
 first.
 
-- example_project_jobs_queue
-  - [ExampleProjectJobsQueue](ExampleProjectJobsQueue.md): The "jobs" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
-Add a worker with `immutable -add_worker <name> -queue jobs`.
-
-- example_project_mailer_queue
-  - [ExampleProjectMailerQueue](ExampleProjectMailerQueue.md): The "mailer" queue. Its entry is in `config :imm_queue, queues_and_streams` (config/config.exs).
-Add a worker with `immutable -add_worker <name> -queue mailer`.
-
-- example_project_mailer_worker
-  - [ExampleProjectMailerWorker](ExampleProjectMailerWorker.md): Runs each message of the "mailer" queue (config :imm_queue, config/config.exs).
+- example_project_send_email_worker
+  - [ExampleProjectSendEmailWorker](ExampleProjectSendEmailWorker.md): Runs each message of the "emails" queue (config :imm_queue, config/config.exs).
 Return `:ok` or `{:ok, _}` on success; `{:error, _}`, a raise or an exit fails the message.
 
 - example_project_web
@@ -223,14 +244,11 @@ as controllers, components, channels, and so on.
   - [ExampleProjectWeb.ApiSpec](ExampleProjectWeb.ApiSpec.md): What `ExampleProject.Swagger.Spec` merges over this app's spec each time it serves /openapi.json:
 the server and, once auth is added, its security schemes, with URLs from the runtime config.
   - [ExampleProjectWeb.Application](ExampleProjectWeb.Application.md): Starts the web app: telemetry, the endpoint and, in dev, the Vite dev servers for the UIs.
-  - [ExampleProjectWeb.ChatRoomChannel](ExampleProjectWeb.ChatRoomChannel.md): The "chat_room:<room_id>" Phoenix channel: joins a room and answers its messages.
   - [ExampleProjectWeb.Endpoint](ExampleProjectWeb.Endpoint.md): The web app's HTTP endpoint: serves static files and the UIs, the /socket channels and
 the router, with the session and request plugs in front.
   - [ExampleProjectWeb.ErrorJSON](ExampleProjectWeb.ErrorJSON.md): This module is invoked by your endpoint in case of errors on JSON requests.
   - [ExampleProjectWeb.FallbackController](ExampleProjectWeb.FallbackController.md): Translates controller action results into valid `Plug.Conn` responses.
   - [ExampleProjectWeb.Gettext](ExampleProjectWeb.Gettext.md): A module providing Internationalization with a gettext-based API.
-  - [ExampleProjectWeb.InvoiceController](ExampleProjectWeb.InvoiceController.md): JSON endpoints for invoices: index, create, show, update and delete, one or many.
-  - [ExampleProjectWeb.InvoiceJSON](ExampleProjectWeb.InvoiceJSON.md): Renders invoices for the Invoice JSON controller.
   - [ExampleProjectWeb.PageController](ExampleProjectWeb.PageController.md): Serves a UI's built index.html from priv/static, or redirects to the UI's own server when it
 runs apart from this release.
   - [ExampleProjectWeb.Plugs.ApiAuth](ExampleProjectWeb.Plugs.ApiAuth.md): Requires a bearer token issued by the auth app: a PASETO access token,
@@ -247,11 +265,15 @@ channel/3.
 
 - example_project
   - [mix compile.custom_compiler](Mix.Tasks.Compile.CustomCompiler.md): Mix compiler that runs after the Elixir compilers: prunes stale files from the _build priv copy,
-writes the Swagger spec of each app a release holds, exports the :ui config to each UI's .env,
-and builds the UIs a release holds.
+exports the :ui config to each UI's .env, and builds the UIs a release holds.
   - [mix infisical.add_local_keys](Mix.Tasks.Infisical.AddLocalKeys.md): Copies every non-blank key from config/<env>/external_service_keys/*.exs and every non-blank
 setting from config/<env>/connections/*.exs into the Infisical project, as <GROUP>_<KEY>
 (e.g. email: [api_key: "..."] -> EMAIL_API_KEY, cluster: [hosts: "..."] -> CLUSTER_HOSTS).
+  - [mix release.component](Mix.Tasks.Release.Component.md): Releases one component (`mix release <name>`) together with the databases it depends on,
+so their repos start with it, and moves the release to a directory. A database joins only
+when it is declared in `config :imm_release_manager, components:` (`db: {:my_app_db, db: []}`)
+and the component reaches its app through `in_umbrella` deps. Others stay out. The release
+is started as `bin/<name>` whichever databases it holds.
   - [mix swagger.update](Mix.Tasks.Swagger.Update.md): Infers an OpenAPI 3.1 spec of each app's /api routes from its router, JSON views and Ecto
 schemas (PhoenixSpec) and writes it to the app's `priv/openapi.json`, which
 `ExampleProject.Swagger.Spec` serves at /openapi.json. A release runs it for the apps it holds (when

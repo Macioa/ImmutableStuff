@@ -9,11 +9,13 @@ schemas (PhoenixSpec) and writes it to the app's `priv/openapi.json`, which
 
     mix swagger.update                  # every app with a router
     mix swagger.update example_project_web        # only the named ones
+    mix swagger.update --auto           # every app, when auto_swagger is on
 
 # `write`
 
 Writes one app's spec, to its priv in the source and in the build (which a release has
-already copied). Apps without a router are skipped.
+already copied, and which an app without a priv folder does not have yet). Apps without a
+router are skipped.
 
 ---
 

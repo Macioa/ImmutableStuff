@@ -1,7 +1,8 @@
 # `BillingWeb.Payments.Gateway.Fake`
 
-A gateway that charges nothing: checkouts open at a local URL and complete when `complete/1`
-marks them paid. Set it in config/test.exs, or in dev before keys exist:
+A gateway that charges nothing, for tests and for dev before keys exist.
+
+Checkouts open at a local URL and complete when `complete/1` marks them paid. Set it in config/test.exs, or in dev before keys exist:
 
     config :example_project_billing, :payments_gateway, BillingWeb.Payments.Gateway.Fake
 
