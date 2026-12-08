@@ -131,12 +131,13 @@
 }
 
 /* The docs column: one centered, readable width the page and footer share */
-.doc-main {
+/* .sections.doc-main outranks App.css's wide-screen .sections split, whatever order the build emits them */
+.sections.doc-main {
   /* One column: the 3fr/2fr .sections split held the old side index */
   grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
   width: 100%;
-  max-width: 64rem;
+  max-width: none;
   margin: 0 auto 1rem;
 }
 
@@ -154,6 +155,8 @@
 /* The page wrapper's top padding would push the logo below the docs button */
 #root:has(.doc-hero) {
   padding-top: 0;
+  /* Docs pages size to .doc-main, not the home page's 1280px column */
+  max-width: none;
 }
 
 /* Site footer: every docs page, small and dense, as many columns as fit */
@@ -249,4 +252,11 @@
 .doc-pending {
   opacity: 0.45;
   cursor: default;
+}
+
+/* Wide screens: the docs column takes 80% of the window; phones keep the full width */
+@media (min-width: 900px) {
+  .sections.doc-main {
+    width: 80%;
+  }
 }
