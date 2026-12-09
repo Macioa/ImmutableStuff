@@ -322,6 +322,23 @@
   fill: var(--imm-orange);
 }
 
+/* Live data (SSE) path */
+.df-edge-live {
+  stroke: var(--imm-cyan);
+  stroke-width: 1.8;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+.df-head-live {
+  fill: var(--imm-cyan);
+}
+
+.df-legend text {
+  fill: rgba(230, 251, 255, 0.75);
+  font-size: 11px;
+}
+
 /* Channels diagram */
 .ch-svg { --cyan:#61dafb; --orange:#ff4500; --purple:#b300ff; --text:#e6fbff; --muted:rgba(230,251,255,.55); --line:rgba(97,218,251,.25); }
 .ch-svg { display:block; width:100%; height:auto; }
@@ -346,4 +363,13 @@
 
 .df-chain li { display: flex; align-items: center; justify-content: center; gap: .6rem; }
 .df-chain-icon { color: var(--imm-cyan); font-size: 1.05rem; display: inline-flex; }
-.df-chain-orange .df-chain-icon { color: var(--imm-orange); }
+.df-chain-orange .df-chain-icon,
+.df-chain li:first-child .df-chain-icon,
+.df-chain li:last-child .df-chain-icon { color: var(--imm-orange); }
+
+/* Linked headers in the state flow diagram */
+.df-svg .df-link { cursor: pointer; }
+.df-svg .df-link text,
+.df-svg .df-link tspan { fill: var(--imm-cyan); }
+.df-svg .df-link:hover text,
+.df-svg .df-link:hover tspan { text-decoration: underline; }

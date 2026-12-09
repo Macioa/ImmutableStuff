@@ -107,7 +107,7 @@ const CHAIN: [ComponentType, string, string | null, string, string?][] = [
   [ApiOutlined, "Request", WIKI("REST"), " (Request API)", WIKI("REST")],
   [FunctionOutlined, "Reducer", "https://redux.js.org/tutorials/fundamentals/part-3-state-actions-reducers", " (set state)"],
   [DatabaseOutlined, "Store", "https://redux.js.org/api/store", " (global app store)", "https://redux.js.org/api/store"],
-  [FilterOutlined, "Selector", null, " (select data from global state)"],
+  [FilterOutlined, "Selector", "https://redux.js.org/usage/deriving-data-selectors", " (select data from global state)"],
   [DesktopOutlined, "Render", L.render, " Component"],
 ];
 

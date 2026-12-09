@@ -111,5 +111,8 @@ export const Markers = () => (
     <marker id="df-head-dashed" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
       <path d="M0 1 L9 5 L0 9 z" className="df-head-dashed" />
     </marker>
+    <marker id="df-head-live" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" className="df-head-live" />
+    </marker>
   </>
 );
