@@ -50,6 +50,7 @@ export const DOC_SECTIONS: OutlineSection[] = [
     pages: [
       { key: "dataflow", title: "State flow" },
       { key: "architecture", title: "Architecture", pending: true },
+      { key: "codegen", title: "Code Generation" },
       { key: "filestructure", title: "Immutable Stack File Structure" },
     ],
   },

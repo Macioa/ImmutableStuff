@@ -282,3 +282,7 @@
   border-radius: 999px;
   background: var(--imm-cyan);
 }
+
+/* Code Generation: a command and its comment on one line, wrapping on narrow screens */
+.cg-command .code-block pre { white-space: pre-wrap; overflow-x: visible; }
+.code-trailing-comment { color: #6a9955; }

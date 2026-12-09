@@ -15,5 +15,6 @@ export const DOC_CONTENT: Record<string, LazyExoticComponent<ComponentType>> = {
   dataflow: lazy(() => import("./Dataflow").then(({ Dataflow }) => ({ default: Dataflow }))),
   determinism: lazy(() => import("./Determinism").then(({ Determinism }) => ({ default: Determinism }))),
   filestructure: lazy(() => import("./FileStructure").then(({ FileStructure }) => ({ default: FileStructure }))),
+  codegen: lazy(() => import("./CodeGeneration").then(({ CodeGeneration }) => ({ default: CodeGeneration }))),
   composability: lazy(() => import("./Composability").then(({ Composability }) => ({ default: Composability }))),
 };

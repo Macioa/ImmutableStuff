@@ -64,6 +64,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
       'The term "deterministic" applies to any process that, when given the exact same conditions, yields the exact same result.',
     content: "determinism",
   },
+  codegen: {
+    description:
+      "Code generation in Immutable Stack combines deterministic flows with agentic coding: a built in MCP, ADE agnostic rulesets, Graphify navigation and a templated genfile entity generator.",
+    content: "codegen",
+  },
   filestructure: {
     description:
       "The Immutable Stack is generated with Phoenix's umbrella app generator. Code is divided into three categories in the app folder.",

@@ -44,11 +44,15 @@ const colour = (code: string) =>
     return cls ? <span key={i} className={`code-${cls}`}>{part}</span> : part;
   });
 
-export const CodeBlock = ({ lang, code }: { lang: string; code: string }) => (
+/** A trailing comment, shown as is in the comment colour rather than tokenized. */
+export const CodeBlock = ({ lang, code, comment }: { lang: string; code: string; comment?: string }) => (
   <figure className="code-block">
     <figcaption>{lang}</figcaption>
     <pre>
-      <code>{colour(code)}</code>
+      <code>
+        {colour(code)}
+        {comment && <span className="code-trailing-comment"> {comment}</span>}
+      </code>
     </pre>
   </figure>
 );
