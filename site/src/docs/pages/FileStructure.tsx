@@ -9,6 +9,7 @@
  * <FileStructure />
  * ```
  */
+import type { ReactNode } from "react";
 import { StructureDiagram } from "./StructureDiagram";
 import "./dataflow.css";
 import "./code.css";
@@ -112,11 +113,26 @@ const Table = ({ rows, lib }: { rows: Entry[]; lib?: boolean }) => (
   </table>
 );
 
+const STACK = "https://github.com/macioa/immutablestack";
+
+const PHOENIX = "https://www.phoenixframework.org/";
+
+const UMBRELLA = "https://hexdocs.pm/elixir/dependencies-and-umbrella-projects.html#umbrella-projects";
+
+const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a href={href} target="_blank" rel="noreferrer">{children}</a>
+);
+
 export const FileStructure = () => (
   <div className="df-doc">
     <p>
-      The Immutable Stack is generated with Phoenix's umbrella app generator. Code is divided into three categories in
-      the app folder. Additional services can be added as a new 'app' here
+      The <Ext href={STACK}>Immutable Stack</Ext> is generated with <Ext href={PHOENIX}>Phoenix</Ext>'s{" "}
+      <Ext href={UMBRELLA}>umbrella app generator</Ext>. Additional services can be added as a new 'app' here.{" "}
+      <Ext href={STACK}>ImmutableStack</Ext> closely mirrors the <Ext href={UMBRELLA}>umbrella</Ext> structure in{" "}
+      <Ext href={PHOENIX}>Phoenix</Ext> with only slight modifications. It is expanded to integrate multiple{" "}
+      <Ext href="https://react.dev/">React</Ext> and <Ext href="https://reactnative.dev/">React Native</Ext> apps with
+      shared libraries and has a fanned out config structure for convenience. Code is divided into three categories in
+      the app folder.
     </p>
     <ul className="det-list">
       <li className="fs-pill-lib">Domain Libraries (80%)</li>

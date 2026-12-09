@@ -41,6 +41,7 @@ const L = {
   store: "https://redux.js.org/api/store",
   redux: "https://redux.js.org/",
   react: "https://react.dev/",
+  stack: "https://github.com/macioa/immutablestack",
   elixir: "https://elixir-lang.org/",
   phoenix: "https://www.phoenixframework.org/",
   render: "https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0",
@@ -112,9 +113,9 @@ const CHAIN: [ComponentType, string, string | null, string, string?][] = [
 
 export const Dataflow = () => (
   <div className="df-doc">
-    <h2 className="df-subtitle">(in Immutable Stack)</h2>
+    <h2 className="df-subtitle">(in <Ext href={L.stack}>Immutable Stack</Ext>)</h2>
     <p>
-      State flow in the ImmutableStack centers around principles of{" "}
+      State flow in the <Ext href={L.stack}>ImmutableStack</Ext> centers around principles of{" "}
       <a href="../determinism/">determinism</a> and{" "}
       <a href="../composability/">composability</a>.
     </p>
@@ -160,7 +161,7 @@ export const Dataflow = () => (
 
     <h2>Front End (<Ext href={L.react}>React</Ext> / <Ext href={L.redux}>Redux</Ext>)</h2>
     <p>
-      Primary state in Immutable stack is handled through <Ext href={L.redux}>Redux</Ext>. When used with a <Ext href={L.hoc}>Higher Order</Ext>{" "}
+      Primary state in <Ext href={L.stack}>Immutable stack</Ext> is handled through <Ext href={L.redux}>Redux</Ext>. When used with a <Ext href={L.hoc}>Higher Order</Ext>{" "}
       / <Ext href={L.render}>Render</Ext> pattern, the <Ext href={L.hoc}>higher order</Ext> component handles behavior and the <Ext href={L.render}>render</Ext> component
       handles rendering.
     </p>
@@ -206,7 +207,7 @@ export const Dataflow = () => (
     </p>
     <p>
       Updates themselves still travel as ordinary <Ext href={L.rest}>RESTful API</Ext> requests. Live data only flows one way, from the server to the
-      client, so it adds no new way to write: it is what everyone else hears after a write. Because the stream is plain
+      client, so it adds no new way to write: it is what everyone else hears after a write. Because the stream is plain{" "}
       <Ext href={L.http}>HTTP</Ext>, it passes through the same routes, proxies and auth as the{" "}
       <Ext href={L.rest}>API</Ext>.
     </p>

@@ -22,6 +22,14 @@ const DETERMINISM = "../determinism/";
 
 const MINCURRYPIPE = "https://github.com/Macioa/MinCurryPipe";
 
+const ELIXIR = "https://elixir-lang.org/";
+
+const REACT = "https://react.dev/";
+
+const REDUX = "https://redux.js.org/";
+
+const RENDER = "https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0";
+
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noreferrer">
     {children}
@@ -96,7 +104,9 @@ export const Composability = () => (
     <CodeBlock lang="elixir" code={PIPE_INSPECT} />
     <p className="df-caption">
       <em>
-        Functions like Composable Ecto queries and Elixir's inspect can be 'popped' on and off of a pipe without
+        Functions like Composable <Ext href="https://hexdocs.pm/ecto/Ecto.Query.html">Ecto queries</Ext> and{" "}
+        <Ext href={ELIXIR}>Elixir</Ext>'s <Ext href="https://hexdocs.pm/elixir/IO.html#inspect/2">inspect</Ext> can be
+        'popped' on and off of a pipe without
         modification of surrounding code
       </em>
     </p>
@@ -132,47 +142,53 @@ export const Composability = () => (
       improves composability. When implemented at a system level or coupled with techniques like{" "}
       <Wiki page="Currying">currying</Wiki>, pipelining passes the result of one function directly into the next
       function. When performed with interfaces designed for pipelining, pipelines become a great example of composable
-      code <em>(see elixir example above)</em>, allowing simple code changes for simple process changes.
+      code <em>(see <Ext href={ELIXIR}>elixir</Ext> example above)</em>, allowing simple code changes for simple process changes.
     </p>
 
-    <h2>Composability in Elixir</h2>
+    <h2>Composability in <Ext href={ELIXIR}>Elixir</Ext></h2>
     <p>
-      Elixir is a functional programming language with built-in implicit pipelining so it provides high composability
-      inherently. We can use design patterns like the pipeline pattern described above to improve that composability
+      <Ext href={ELIXIR}>Elixir</Ext> is a <Wiki page="Functional_programming">functional programming</Wiki> language
+      with built-in implicit <Ext href="https://hexdocs.pm/elixir/Kernel.html#%7C%3E/2">pipelining</Ext> so it provides
+      high composability inherently. We can use design patterns like the{" "}
+      <Wiki page="Pipeline_(software)">pipeline pattern</Wiki> described above to improve that composability
       further.
     </p>
     <p>
       <Wiki page="Pattern_matching">Pattern Matching</Wiki> and{" "}
-      <Ext href="https://hexdocs.pm/elixir/main/patterns-and-guards.html">guard clauses</Ext> in Elixir can also be used
+      <Ext href="https://hexdocs.pm/elixir/main/patterns-and-guards.html">guard clauses</Ext> in{" "}
+      <Ext href={ELIXIR}>Elixir</Ext> can also be used
       to improve the specificity of our functions by separating edge cases and error handling from our primary function
       specification.
     </p>
     <CodeBlock lang="elixir" code={FIB} />
     <p className="df-caption">
       <em>
-        Fibonacci Pattern in Elixir - <Wiki page="Pattern_matching">Pattern Matching</Wiki>,{" "}
+        <Wiki page="Fibonacci_sequence">Fibonacci</Wiki> Pattern in <Ext href={ELIXIR}>Elixir</Ext> - <Wiki page="Pattern_matching">Pattern Matching</Wiki>,{" "}
         <Ext href="https://hexdocs.pm/elixir/main/patterns-and-guards.html">guard clauses</Ext>, and{" "}
         <Wiki page="Tail_call_optimization">Tail Call Optimization</Wiki> allow us to break this sequence down into its
-        most atomic level while maintaining O(1) <Wiki page="Space_complexity">spatial complexity</Wiki>.
+        most atomic level while maintaining <Wiki page="Big_O_notation">O(1)</Wiki> <Wiki page="Space_complexity">spatial complexity</Wiki>.
       </em>
     </p>
 
-    <h2>Composability in React / Redux</h2>
+    <h2>
+      Composability in <Ext href={REACT}>React</Ext> / <Ext href={REDUX}>Redux</Ext>
+    </h2>
     <p>
-      Like most UI development frameworks, React offers a reusable component system that offers some degree of
+      Like most UI development frameworks, <Ext href={REACT}>React</Ext> offers a reusable component system that offers some degree of
       composability out of the box. It has functional paradigms that allow the creation of{" "}
-      <a href={DETERMINISM}>deterministic render components</a>, a key ingredient for our composable front end.
+      <a href={DETERMINISM}>deterministic</a> <Ext href={RENDER}>render components</Ext>, a key ingredient for our composable front end.
     </p>
     <CodeBlock lang="tsx" code={USER_RENDER} />
     <p className="df-caption">
       <em>
-        Example Render Component in React. We <Wiki page="Assignment_(computer_science)">deconstruct</Wiki> the name and
-        email properties from a user and provide an HTML definition for them
+        Example <Ext href={RENDER}>Render Component</Ext> in <Ext href={REACT}>React</Ext>. We <Wiki page="Assignment_(computer_science)">deconstruct</Wiki> the name and
+        email properties from a user and provide an <Wiki page="HTML">HTML</Wiki> definition for them
       </em>
     </p>
     <p>
-      Redux substantially increases the composability of React, particularly when used with{" "}
-      <Wiki page="Higher-order_function">Higher Order</Wiki> / Render patterns. When designed in this manner our
+      <Ext href={REDUX}>Redux</Ext> substantially increases the composability of <Ext href={REACT}>React</Ext>,
+      particularly when used with <Wiki page="Higher-order_function">Higher Order</Wiki> /{" "}
+      <Ext href={RENDER}>Render</Ext> patterns. When designed in this manner our
       front-end architecture starts to mirror our back-end{" "}
       <Wiki page="Model%E2%80%93view%E2%80%93controller">MVC</Wiki> pattern:
     </p>
@@ -184,18 +200,25 @@ export const Composability = () => (
     </figure>
     <p className="df-caption">
       <em>
-        Higher order patterns provide high separation of concerns. In a basic example, in order to render a User, we must
+        <Wiki page="Higher-order_function">Higher order</Wiki> patterns provide high{" "}
+        <Wiki page="Separation_of_concerns">separation of concerns</Wiki>. In a basic example, in order to render a User, we must
         fetch the user data, set the user's data in state, then retrieve and render the data.
       </em>
     </p>
     <p>In this pattern we break each task into an atomic function:</p>
     <ul>
       <li>fetching - Request Library Function</li>
-      <li>set/retrieve state - Redux Reducers / Selectors</li>
-      <li>render - Render Component</li>
+      <li>
+        set/retrieve state - <Ext href={REDUX}>Redux</Ext>{" "}
+        <Ext href="https://redux.js.org/tutorials/fundamentals/part-3-state-actions-reducers">Reducers</Ext> /{" "}
+        <Ext href="https://redux.js.org/usage/deriving-data-selectors">Selectors</Ext>
+      </li>
+      <li>
+        render - <Ext href={RENDER}>Render Component</Ext>
+      </li>
     </ul>
     <p>
-      Then we can <em>compose</em> these tasks to create our Higher Order Component. We can combine a form of{" "}
+      Then we can <em>compose</em> these tasks to create our <Wiki page="Higher-order_function">Higher Order</Wiki> Component. We can combine a form of{" "}
       <Wiki page="Dependency_injection">dependency injection</Wiki> with{" "}
       <Ext href={MINCURRYPIPE}>javascript pipelining</Ext> to maximize our composability, turning the UserComponent into
       a thin routing layer.
