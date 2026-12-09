@@ -120,7 +120,8 @@
 }
 
 .df-chain li:first-child,
-.df-chain li:last-child {
+.df-chain li:last-child,
+.df-chain li.df-chain-orange {
   border-color: var(--imm-orange);
 }
 
@@ -338,3 +339,11 @@
 .ch-svg .code { font-size:11.5px; fill:var(--text); }
 .ch-svg .t { font-size:13px; font-weight:700; }
 .ch-svg .rule { stroke:var(--line); }
+
+/* Live data (SSE) section */
+.df-callout { border-left: 3px solid var(--imm-cyan); padding: .6em 1em; background: rgba(97,218,251,.08); color: var(--imm-cyan); font-size: 1.1em; }
+.df-callout strong { color: var(--imm-cyan); }
+
+.df-chain li { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.df-chain-icon { color: var(--imm-cyan); font-size: 1.05rem; display: inline-flex; }
+.df-chain-orange .df-chain-icon { color: var(--imm-orange); }

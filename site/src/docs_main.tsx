@@ -5,7 +5,7 @@
  * @module docs_main
  * @example
  * ```html
- * <script type="application/json" id="doc-page-data">{"key":"dataflow","title":"Data flow"}</script>
+ * <script type="application/json" id="doc-page-data">{"key":"dataflow","title":"State flow"}</script>
  * <div id="root"></div>
  * <script type="module" src="/src/docs_main.tsx"></script>
  * ```

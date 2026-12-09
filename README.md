@@ -72,7 +72,7 @@ The Immutable Stack provides comprehensive tooling for creating applications wit
 ## Documentation
 * [Quickest Start (Docker)](https://github.com/Macioa/ImmutableStuff/blob/master/quickeststart.md)
 * [Quick Start (local dev)](https://github.com/Macioa/ImmutableStuff/blob/master/quickstart.md)
-* [Dataflow in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/dataflow.md)
+* [State flow in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/dataflow.md)
 * [File Structure in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/filestructure.md)
 * [Architecture in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/architecture.md)
 * [Automated File Repair](https://github.com/Macioa/ImmutableStuff/blob/master/filerepair.md)

@@ -1,5 +1,5 @@
 /**
- * The Immutable Stack data flow diagram, redrawn from dataflow.drawio in the site theme: the same
+ * The Immutable Stack state flow diagram, redrawn from dataflow.drawio in the site theme: the same
  * boxes nested the same way, the same links, with icons beside the labels.
  *
  * @module docs/pages/DataflowDiagram
@@ -60,15 +60,15 @@ const SCHEMA = [{ label: "Users", y: 247 }, { label: "Posts", y: 287 }];
 const REQ =[{ label: "fetchUser", y: 270 }, { label: "fetchUsers", y: 296 }, { label: "deletePost", y: 322 }];
 
 export const DataflowDiagram = () => (
-  <svg className="df-svg" viewBox="0 0 1000 650" role="img" aria-label="Immutable Data Flow">
+  <svg className="df-svg" viewBox="0 0 1000 650" role="img" aria-label="Immutable State Flow">
     <defs>
       <Icons />
       <Markers />
     </defs>
 
-    {/* Immutable Stack Data Flow: the whole frame */}
+    {/* Immutable Stack State Flow: the whole frame */}
     <rect x={2} y={2} width={996} height={646} rx={14} className="df-outer" />
-    <text x={500} y={30} textAnchor="middle" className="df-outer-title">Immutable Stack Data Flow</text>
+    <text x={500} y={30} textAnchor="middle" className="df-outer-title">Immutable Stack State Flow</text>
 
     {/* Database, outside Phoenix */}
     <g className="df-db">

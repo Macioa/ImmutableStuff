@@ -26,5 +26,5 @@ The browser-driven front end makes distribution easy across environments and pro
 ![distributed system](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/distributed.drawio.svg)
 
 ## See also
-* [Dataflow in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/dataflow.md)
+* [State flow in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/dataflow.md)
 * [Composability in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/composability.md)

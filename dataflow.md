@@ -1,7 +1,7 @@
-# Dataflow
+# State Flow
 ## (in Immutable Stack)
 
-Dataflow in the ImmutableStack centers around principles of [determinism](https://github.com/Macioa/ImmutableStuff/blob/master/determinism.md) and [composability](https://github.com/Macioa/ImmutableStuff/blob/master/composability.md).  
+State flow in the ImmutableStack centers around principles of [determinism](https://github.com/Macioa/ImmutableStuff/blob/master/determinism.md) and [composability](https://github.com/Macioa/ImmutableStuff/blob/master/composability.md).  
 
 The two primary mechanisms for data transfer in a basic Immutable application are:
 <br>
@@ -12,13 +12,13 @@ The two primary mechanisms for data transfer in a basic Immutable application ar
 
 <br><br>
 
-![Immutable Data Flow](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/dataflow.drawio.svg)
+![Immutable State Flow](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/dataflow.drawio.svg)
 
 <br><br>
 
 ## Back End (Elixir / Phoenix)
 
-Data flow in Phoenix follows a standard MVCC pattern:
+State flow in Phoenix follows a standard MVCC pattern:
 * Model - Ecto Schema for data definitions, life cycles, and validations
 * View - JSON Handler for standardized responses
 * Context - internal API layer

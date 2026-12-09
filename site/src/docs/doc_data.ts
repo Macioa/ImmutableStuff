@@ -55,7 +55,8 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
     },
   },
   dataflow: {
-    description: "Dataflow in the ImmutableStack centers around principles of determinism and composability.",
+    description:
+      "State flow in the ImmutableStack centers around principles of determinism and composability: RESTful API requests, live data over a socket with pub/sub, and Phoenix channels.",
     content: "dataflow",
   },
   determinism: {

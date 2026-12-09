@@ -11,7 +11,7 @@
  * @module docs/DocsMenu
  * @example
  * ```tsx
- * <DocsMenu root="../../" page={{ key: "dataflow", title: "Data flow", section: "explainers" }} />
+ * <DocsMenu root="../../" page={{ key: "dataflow", title: "State flow", section: "stack-doc" }} />
  * ```
  */
 import { useEffect, useState } from "react";

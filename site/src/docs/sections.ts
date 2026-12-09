@@ -40,10 +40,16 @@ export const DOC_SECTIONS: OutlineSection[] = [
     key: "explainers",
     title: "Explainers",
     pages: [
-      { key: "architecture", title: "Architecture", pending: true },
-      { key: "dataflow", title: "Data flow" },
-      { key: "determinism", title: "Determinism vs Apparent Determinism" },
       { key: "composability", title: "Composability" },
+      { key: "determinism", title: "Determinism vs Apparent Determinism (FP)" },
+    ],
+  },
+  {
+    key: "stack-doc",
+    title: "Stack Doc",
+    pages: [
+      { key: "dataflow", title: "State flow" },
+      { key: "architecture", title: "Architecture", pending: true },
       { key: "filestructure", title: "Immutable Stack File Structure" },
     ],
   },
