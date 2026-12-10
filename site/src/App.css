@@ -181,6 +181,17 @@
   }
 }
 
+/* Narrow screens: clear the fixed Docs and account buttons above the title, and drop the install panel */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 5rem;
+  }
+
+  .install {
+    display: none;
+  }
+}
+
 @media (min-width: 1100px) {
   .sections {
     grid-template-columns: 3fr 2fr;
