@@ -54,10 +54,10 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
       alt: "Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs",
     },
   },
-  dataflow: {
+  stateflow: {
     description:
       "State flow in the ImmutableStack centers around principles of determinism and composability: RESTful API requests, live data over a socket with pub/sub, and Phoenix channels.",
-    content: "dataflow",
+    content: "stateflow",
   },
   determinism: {
     description:
@@ -78,6 +78,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
     description:
       "Software Composability is the degree to which components of a software can be rearranged without additional process edits.",
     content: "composability",
+  },
+  security: {
+    description:
+      "Authentication and security in the Immutable Stack: Infisical secrets, service isolation, account security, tag/group access, cookie-only PASETO tokens and the secure vault.",
+    content: "security",
   },
   "getting-started": { body: placeholder("Install and your first project") },
   release: { body: placeholder("immutable -release") },

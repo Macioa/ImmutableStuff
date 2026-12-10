@@ -1,0 +1,109 @@
+/* Authentication & Security page: one framed, coloured panel per main section, sub-cards inside */
+.sec-section {
+  --sec-tone: var(--imm-cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--sec-tone);
+  border-left: 6px solid var(--sec-tone);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sec-tone) 5%, transparent);
+}
+
+.sec-section.sec-orange { --sec-tone: var(--imm-orange); }
+.sec-section.sec-violet { --sec-tone: #a78bfa; }
+.sec-section.sec-green { --sec-tone: #4ade80; }
+.sec-section.sec-rose { --sec-tone: #fb7185; }
+
+.df-doc .sec-section > h2 {
+  margin: 0;
+  color: var(--sec-tone);
+}
+
+.sec-section .sec-why {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sec-tone) 12%, transparent);
+}
+
+.sec-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--sec-tone) 45%, transparent);
+  border-radius: 8px;
+}
+
+.sec-sub h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--imm-text-strong);
+}
+
+.sec-sub h3::before {
+  content: "▸ ";
+  color: var(--sec-tone);
+}
+
+.sec-sub p,
+.sec-section p {
+  margin: 0;
+}
+
+.sec-placeholder {
+  padding: 0.8rem 1rem;
+  border: 2px dashed var(--sec-tone);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--imm-muted);
+}
+
+.sec-placeholder strong {
+  color: var(--imm-text-strong);
+}
+
+.sec-placeholder dl {
+  margin: 0.4rem 0 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+}
+
+.sec-placeholder dt {
+  font-weight: 600;
+  color: var(--sec-tone);
+}
+
+.sec-placeholder dd {
+  margin: 0;
+}
+
+.sec-warning {
+  padding: 0.8rem 1rem;
+  border: 1px solid #f59e0b;
+  border-left: 6px solid #f59e0b;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.sec-warning strong:first-child {
+  color: #f59e0b;
+}
+
+.sec-steps {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.sec-steps li + li {
+  margin-top: 0.35rem;
+}
+
+.sec-toc {
+  margin: 0;
+  padding-left: 1.25rem;
+}

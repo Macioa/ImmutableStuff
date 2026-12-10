@@ -48,10 +48,11 @@ export const DOC_SECTIONS: OutlineSection[] = [
     key: "stack-doc",
     title: "Stack Doc",
     pages: [
-      { key: "dataflow", title: "State flow" },
+      { key: "stateflow", title: "State flow" },
       { key: "architecture", title: "Architecture", pending: true },
       { key: "codegen", title: "Code Generation" },
       { key: "filestructure", title: "Immutable Stack File Structure" },
+      { key: "security", title: "Authentication & Security" },
     ],
   },
   {

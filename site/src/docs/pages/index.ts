@@ -6,15 +6,16 @@
  * @module docs/pages/index
  * @example
  * ```tsx
- * const Content = DOC_CONTENT["dataflow"]; // <Suspense><Content /></Suspense>
+ * const Content = DOC_CONTENT["stateflow"]; // <Suspense><Content /></Suspense>
  * ```
  */
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
 export const DOC_CONTENT: Record<string, LazyExoticComponent<ComponentType>> = {
-  dataflow: lazy(() => import("./Dataflow").then(({ Dataflow }) => ({ default: Dataflow }))),
+  stateflow: lazy(() => import("./Dataflow").then(({ Dataflow }) => ({ default: Dataflow }))),
   determinism: lazy(() => import("./Determinism").then(({ Determinism }) => ({ default: Determinism }))),
   filestructure: lazy(() => import("./FileStructure").then(({ FileStructure }) => ({ default: FileStructure }))),
   codegen: lazy(() => import("./CodeGeneration").then(({ CodeGeneration }) => ({ default: CodeGeneration }))),
   composability: lazy(() => import("./Composability").then(({ Composability }) => ({ default: Composability }))),
+  security: lazy(() => import("./Security").then(({ Security }) => ({ default: Security }))),
 };
