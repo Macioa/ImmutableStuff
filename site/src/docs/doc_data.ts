@@ -74,6 +74,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
       "The Immutable Stack is generated with Phoenix's umbrella app generator. Code is divided into three categories in the app folder.",
     content: "filestructure",
   },
+  "react-liveview": {
+    description:
+      "React and Phoenix LiveView in the Immutable Stack: generated live data follows LiveView patterns, so one generated stream serves a React UI over SSE and a LiveView page alike.",
+    content: "react-liveview",
+  },
   composability: {
     description:
       "Software Composability is the degree to which components of a software can be rearranged without additional process edits.",

@@ -52,6 +52,7 @@ export const DOC_SECTIONS: OutlineSection[] = [
       { key: "architecture", title: "Architecture", pending: true },
       { key: "codegen", title: "Code Generation" },
       { key: "filestructure", title: "Immutable Stack File Structure" },
+      { key: "react-liveview", title: "React & LiveView" },
       { key: "security", title: "Authentication & Security" },
     ],
   },
