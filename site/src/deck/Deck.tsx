@@ -55,6 +55,8 @@ const MAX_GLIDE_MS = 2400;
 const COMMIT_SHARE = 0.15;
 // Any of these from the reader cancels a glide at once, so it never fights their scrolling
 const READER_INPUT = ["wheel", "touchstart", "pointerdown", "keydown"];
+// Lifting the last finger hands the scroll back to the deck (a fling's momentum still runs first)
+const TOUCH_UP = ["touchend", "touchcancel"];
 
 // Which slide to rest on, from where the deck is and the way the reader last scrolled
 // (1 down, -1 up, 0 unknown: nearest)
@@ -105,10 +107,16 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
   // single eased glide carries the deck onto the nearest slide
   useEffect(() => {
     const deck = ref.current,
-      state = { frame: 0, settle: 0, glide: 0, lastTop: 0, direction: 0 },
+      state = { frame: 0, settle: 0, glide: 0, lastTop: 0, direction: 0, touching: false },
       stopGlide = () => (cancelAnimationFrame(state.glide), (state.glide = 0)),
+      // A finger on the screen owns the scroll: a pause mid-drag must not start a glide under it
+      touchDown = () => ((state.touching = true), stopGlide()),
+      touchUp = (event: TouchEvent) => {
+        state.touching = event.touches.length > 0;
+        if (!state.touching) schedule();
+      },
       glide = () => {
-        if (!deck || state.glide) return;
+        if (!deck || state.glide || state.touching) return;
         const from = deck.scrollTop,
           to = restingPoint(deck, state.direction),
           duration = glideMs(Math.abs(to - from), deck.clientHeight),
@@ -145,11 +153,15 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
     deck.addEventListener("scroll", schedule, { passive: true });
     deck.addEventListener("scrollend", glide);
     READER_INPUT.forEach((type) => deck.addEventListener(type, stopGlide, { passive: true }));
+    deck.addEventListener("touchstart", touchDown, { passive: true });
+    TOUCH_UP.forEach((type) => deck.addEventListener(type, touchUp, { passive: true }));
     window.addEventListener("resize", schedule);
     return () => {
       deck.removeEventListener("scroll", schedule);
       deck.removeEventListener("scrollend", glide);
       READER_INPUT.forEach((type) => deck.removeEventListener(type, stopGlide));
+      deck.removeEventListener("touchstart", touchDown);
+      TOUCH_UP.forEach((type) => deck.removeEventListener(type, touchUp));
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(state.frame);
       stopGlide();
