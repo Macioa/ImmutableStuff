@@ -1,8 +1,8 @@
 /**
  * The Authentication & Security docs page: secrets with Infisical, what Phoenix provides, service
  * isolation, account security, tag/group data access and browser security (cookie-only PASETO
- * tokens and the secure vault). Each main section sits in its own coloured frame; diagrams are
- * placeholders that describe what they will show.
+ * tokens and the secure vault). Each main section sits in its own coloured frame,
+ * with its diagram drawn in SecurityDiagrams.tsx and VaultDiagrams.tsx.
  *
  * @module docs/pages/Security
  * @example
@@ -12,6 +12,14 @@
  */
 import type { ReactNode } from "react";
 import { CodeBlock } from "./CodeBlock";
+import {
+  AccessDiagram,
+  IsolationDiagram,
+  KeySourceDiagram,
+  SignInDiagram,
+  TokenLifecycleDiagram,
+} from "./SecurityDiagrams";
+import { VaultDiagrams } from "./VaultDiagrams";
 import "./dataflow.css";
 import "./code.css";
 import "./security.css";
@@ -88,30 +96,6 @@ const Why = ({ children }: { children: ReactNode }) => (
   <p className="sec-why">
     <strong>Why it matters:</strong> {children}
   </p>
-);
-
-const Diagram = ({
-  title,
-  contents,
-  purpose,
-  helps,
-}: {
-  title: string;
-  contents: ReactNode;
-  purpose: ReactNode;
-  helps: ReactNode;
-}) => (
-  <figure className="sec-placeholder">
-    <strong>Diagram placeholder: {title}</strong>
-    <dl>
-      <dt>Contents</dt>
-      <dd>{contents}</dd>
-      <dt>Purpose</dt>
-      <dd>{purpose}</dd>
-      <dt>Why a diagram</dt>
-      <dd>{helps}</dd>
-    </dl>
-  </figure>
 );
 
 const KEYS_FILE = `# config/dev/external_service_keys/email.exs
@@ -333,18 +317,9 @@ export const Security = () => (
           </p>
         </Sub>
 
-        <Diagram
-          title="Where a key's value comes from"
-          contents={
-            <>
-              A config file entry flowing through three checks: value in file →
-              Infisical (<code>GROUP_KEY</code>) → env var (dev only), ending at
-              the running app.
-            </>
-          }
-          purpose="Show the order of precedence and that production never falls back to env vars."
-          helps="Precedence rules are easy to misread in prose; a left-to-right flow makes the 'first non-blank wins' rule obvious."
-        />
+        <figure className="df-figure">
+          <KeySourceDiagram />
+        </figure>
       </Sub>
 
       <Sub title="Inherited from Phoenix">
@@ -456,12 +431,9 @@ export const Security = () => (
         </p>
       </Sub>
 
-      <Diagram
-        title="Umbrella to isolated releases"
-        contents="The umbrella on the left; arrows to separate release boxes (web, api, worker, db), each showing only the secrets and database it holds."
-        purpose="Show which credentials each running service actually receives."
-        helps="Least privilege is about what is absent; side-by-side boxes make the missing secrets visible."
-      />
+      <figure className="df-figure">
+        <IsolationDiagram />
+      </figure>
     </Section>
 
     {/* ---------------- Accounts ---------------- */}
@@ -542,12 +514,9 @@ export const Security = () => (
         </p>
       </Sub>
 
-      <Diagram
-        title="Sign-in paths"
-        contents="Three entry points (password, passkey, OAuth) merging into an optional second-factor step (TOTP or email code), then a session; a side branch shows recovery codes and password reset."
-        purpose="Show every way into an account and where two-factor sits."
-        helps="Readers can see at a glance that each path converges on the same second-factor gate."
-      />
+      <figure className="df-figure">
+        <SignInDiagram />
+      </figure>
     </Section>
 
     {/* ---------------- Access ---------------- */}
@@ -612,12 +581,9 @@ export const Security = () => (
         </p>
       </Sub>
 
-      <Diagram
-        title="How a request is granted"
-        contents="User → UserAccess (tag or group) → GroupTag → RequireAccess plug → controller; red exits for 401 and 403."
-        purpose="Show the two routes to a grant and where a request is stopped."
-        helps="The direct-vs-group path is a small graph; drawing it beats describing joins."
-      />
+      <figure className="df-figure">
+        <AccessDiagram />
+      </figure>
     </Section>
 
     {/* ---------------- Browser ---------------- */}
@@ -672,12 +638,9 @@ export const Security = () => (
           an XSS bug can't read a token that scripts never see, and a stolen
           refresh token stops working the first time either party uses it.
         </Why>
-        <Diagram
-          title="Token lifecycle"
-          contents="Timeline: sign in → access cookie (15 min) → refresh → new pair; a second lane shows an old refresh token being replayed and the family being revoked."
-          purpose="Explain rotation and reuse detection."
-          helps="Rotation is a sequence over time; a timeline shows it far more clearly than text."
-        />
+        <figure className="df-figure">
+          <TokenLifecycleDiagram />
+        </figure>
       </Sub>
 
       <Sub title="B. Secure data renders: the vault">
@@ -768,20 +731,9 @@ export const Security = () => (
           </Why>
         </Sub>
 
-        <Diagram
-          title="Vault reveal sequence"
-          contents={
-            <>
-              Sequence diagram: React VaultPanel → API{" "}
-              <code>POST /:id/vault_token</code> (RequireAccess, rate limit,
-              audit, step-up) → token to iframe on{" "}
-              <code>vault.example.com</code> → <code>/vault_api/reveal</code> →
-              decrypt → closed shadow root. Shade the two origins differently.
-            </>
-          }
-          purpose="Show where the plaintext exists and, just as important, where it never goes."
-          helps="The security comes from boundaries between origins; a sequence with shaded origin lanes makes those boundaries visible."
-        />
+        <figure className="df-figure">
+          <VaultDiagrams />
+        </figure>
 
         <Sub title="Setting it up">
           <ol className="sec-steps">
