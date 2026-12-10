@@ -111,8 +111,8 @@ export const Deck = ({ children, label = "Pitch deck" }: { children: ReactNode; 
       stopGlide = () => (cancelAnimationFrame(state.glide), (state.glide = 0)),
       // A finger on the screen owns the scroll: a pause mid-drag must not start a glide under it
       touchDown = () => ((state.touching = true), stopGlide()),
-      touchUp = (event: TouchEvent) => {
-        state.touching = event.touches.length > 0;
+      touchUp = (event: Event) => {
+        state.touching = (event as TouchEvent).touches.length > 0;
         if (!state.touching) schedule();
       },
       glide = () => {
