@@ -25,6 +25,7 @@ import {
   TeamOutlined,
 } from "@ant-design/icons";
 import { Slide } from "../deck/Deck";
+import { InlineSvg } from "./InlineSvg";
 import { EVOLUTION, FOUNDATIONS, OWNERSHIP, SECURE, TOOLKIT } from "./content";
 import { usePointerVars, vars } from "./shared";
 import "./home_pitches.css";
@@ -81,10 +82,10 @@ const Evolution = () => (
       {AFTER}
     </h2>
     <div className="ev2-f-panes">
-      <img
+      <InlineSvg
         className="ev2-anim"
         src="./architecture_evolution.svg"
-        alt="Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs"
+        label="Client - Server, then Clustered, then Cloud, Micro, or Dedicated Queues and APIs"
       />
       <ul className="ev2-points pane pitch-glass">
         {EVOLUTION.points.map((point) => (
